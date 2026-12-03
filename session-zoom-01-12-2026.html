@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoom live — 1er décembre 2026 : structurer, vendre et développer son projet musical</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#6C3AED; --primary-dark:#4C1D95; --primary-light:#EDE9FE;
+  --accent:#F59E0B; --accent-light:#FEF3C7;
+  --success:#10B981; --success-light:#D1FAE5;
+  --danger:#EF4444; --danger-light:#FEE2E2;
+  --info:#3B82F6; --info-light:#DBEAFE;
+  --ink:#1A1523; --muted:#5B5670; --line:#E7E4EF; --bg:#FAF9FC; --card:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(108,58,237,.12);z-index:999}
+#progress{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .1s linear}
+.wrap{max-width:940px;margin:0 auto;padding-inline:20px}
+
+.hero{background:linear-gradient(140deg,#3B1D80 0%,#6C3AED 55%,#8B5CF6 100%);color:#fff;padding-block:60px 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{content:"";position:absolute;left:-60px;bottom:-120px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.05)}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:700;margin-bottom:14px;position:relative;z-index:2}
+.hero .sub{font-size:17px;opacity:.92;max-width:690px;position:relative;z-index:2}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:2}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:10px;font-size:13.5px;font-weight:500}
+
+/* LECTEUR */
+.player-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:-32px;position:relative;z-index:6;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.vid{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chx{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#FBFAFE}
+.chx summary{cursor:pointer;padding:12px 16px;font-weight:650;font-size:14.5px;color:var(--primary-dark);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chx summary::-webkit-details-marker{display:none}
+.chx summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+.chx[open] summary::before{content:"▾ "}
+.chx summary em{font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}
+.chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:2px;max-height:330px;overflow-y:auto;padding:0 10px 12px}
+.chlist button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;line-height:1.45;transition:background .12s}
+.chlist button:hover{background:var(--primary-light);color:var(--primary-dark)}
+.chlist b{flex-shrink:0;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;min-width:54px}
+button.seek{background:var(--primary-light);border:1px solid #DDD3FA;color:var(--primary-dark);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;cursor:pointer;font-variant-numeric:tabular-nums;transition:all .12s}
+button.seek:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.player-wrap + .toc{margin-top:26px}
+
+.toc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:-32px;position:relative;z-index:5;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.toc h2{font-family:'Space Grotesk',sans-serif;font-size:18px;margin-bottom:16px;color:var(--primary-dark)}
+.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+.toc li{counter-increment:toc}
+.toc a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;font-size:14.5px;transition:background .15s}
+.toc a:hover{background:var(--primary-light);color:var(--primary-dark)}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--primary);font-size:13px;flex-shrink:0;padding-top:1px}
+
+section.chap{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+section.chap>.bar{height:5px;background:var(--primary)}
+.chap[data-c="a"]>.bar{background:var(--accent)} .chap[data-c="g"]>.bar{background:var(--success)}
+.chap[data-c="b"]>.bar{background:var(--info)} .chap[data-c="r"]>.bar{background:var(--danger)}
+.chead{padding:26px 28px 0;display:flex;gap:14px;align-items:center}
+.cnum{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.chap[data-c="a"] .cnum{background:var(--accent-light);color:#92400E}
+.chap[data-c="g"] .cnum{background:var(--success-light);color:#065F46}
+.chap[data-c="b"] .cnum{background:var(--info-light);color:#1E40AF}
+.chap[data-c="r"] .cnum{background:var(--danger-light);color:#991B1B}
+.chead h2{font-family:'Space Grotesk',sans-serif;font-size:22px;line-height:1.25;font-weight:700}
+.tc{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-top:3px}
+.cbody{padding:18px 28px 28px}
+.cbody p{margin-bottom:14px}
+.cbody h3{font-family:'Space Grotesk',sans-serif;font-size:16.5px;margin:22px 0 10px;color:var(--primary-dark)}
+.cbody ul,.cbody ol{margin:0 0 14px 20px}
+.cbody li{margin-bottom:7px}
+strong{font-weight:650;color:#2D2540}
+em.q{font-style:italic;color:#413655}
+
+.box{border-radius:12px;padding:16px 18px;margin:18px 0;border-left:4px solid;font-size:15px}
+.box .bt{display:block;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child{margin-bottom:0}
+.b-key{background:var(--primary-light);border-color:var(--primary)} .b-key .bt{color:var(--primary-dark)}
+.b-warn{background:var(--accent-light);border-color:var(--accent)} .b-warn .bt{color:#92400E}
+.b-tip{background:var(--success-light);border-color:var(--success)} .b-tip .bt{color:#065F46}
+.b-info{background:var(--info-light);border-color:var(--info)} .b-info .bt{color:#1E40AF}
+.b-danger{background:var(--danger-light);border-color:var(--danger)} .b-danger .bt{color:#991B1B}
+
+.tbl{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+thead th{background:var(--primary);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13.5px}
+tbody td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#FBFAFE}
+
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.pc>div{border-radius:12px;padding:16px 18px;font-size:14.5px}
+.pc .ok{background:var(--success-light);border:1px solid #A7F3D0}
+.pc .ko{background:var(--danger-light);border:1px solid #FECACA}
+.pc h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.pc .ok h4{color:#065F46} .pc .ko h4{color:#991B1B}
+.pc ul{margin:0 0 0 18px} .pc li{margin-bottom:5px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.card{background:#FBFAFE;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:6px;color:var(--primary-dark)}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.stat h4{font-size:22px;font-family:'Space Grotesk',sans-serif}
+
+.tl{list-style:none;margin:18px 0;padding-left:26px;border-left:2px dashed var(--line)}
+.tl li{position:relative;margin-bottom:16px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 2px var(--primary-light)}
+.tl b{display:block;font-family:'Space Grotesk',sans-serif;color:var(--primary-dark)}
+
+details{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#FBFAFE}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;color:var(--primary-dark);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+details[open] summary::before{content:"▾ "}
+details .dc{padding:0 18px 16px;font-size:14.5px}
+
+.pull{margin:22px 0;padding:20px 24px;border-radius:14px;background:linear-gradient(120deg,#2D1B69,#4C1D95);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.45;font-weight:600}
+.pull span{display:block;margin-top:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;opacity:.7;letter-spacing:.03em}
+
+.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+.faq>.bar{height:5px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.faqhead{padding:26px 28px 0}
+.faqhead h2{font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--primary-dark)}
+.faqhead p{color:var(--muted);font-size:15px;margin-top:4px}
+.faqbody{padding:18px 28px 28px}
+.faqcat{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.faqcat:first-child{margin-top:6px}
+.qa{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:#FDFCFF}
+.qa .q{background:linear-gradient(90deg,var(--primary-light),#F6F3FF);padding:13px 18px;font-weight:650;color:var(--primary-dark);font-size:15.5px;display:flex;gap:10px}
+.qa .q span{flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.qa .a{padding:15px 18px;font-size:15px}
+.qa .a p{margin-bottom:10px} .qa .a p:last-child{margin-bottom:0}
+
+.plan{background:linear-gradient(140deg,#0F172A,#1E1B4B);color:#fff;border-radius:18px;padding:30px 28px;margin-top:26px}
+.plan h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:8px}
+.plan>p{opacity:.8;margin-bottom:20px;font-size:15px}
+.phase{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:22px 0 10px}
+.phase:first-of-type{margin-top:0}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:11px;margin-bottom:9px;font-size:15px;cursor:pointer;transition:background .15s}
+.chk li:hover{background:rgba(255,255,255,.09)}
+.chk .bx{flex-shrink:0;width:20px;height:20px;border:2px solid rgba(255,255,255,.4);border-radius:6px;margin-top:3px;display:grid;place-items:center;font-size:13px;font-weight:700;color:transparent}
+.chk li.done .bx{background:var(--success);border-color:var(--success);color:#fff}
+.chk li.done .tx{opacity:.5;text-decoration:line-through}
+.chk .tx b{display:block;font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;margin-top:26px}
+.quiz h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:6px;color:var(--primary-dark)}
+.quiz>p{color:var(--muted);margin-bottom:22px;font-size:15px}
+.qz{margin-bottom:24px;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+.qz:last-of-type{border-bottom:none}
+.qz .qt{font-weight:650;margin-bottom:12px;font-size:15.5px}
+.opt{display:block;width:100%;text-align:left;background:#FBFAFE;border:1.5px solid var(--line);border-radius:10px;padding:11px 15px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:14.5px;color:var(--ink);transition:all .15s}
+.opt:hover{border-color:var(--primary);background:var(--primary-light)}
+.opt.good{background:var(--success-light);border-color:var(--success);font-weight:600}
+.opt.bad{background:var(--danger-light);border-color:var(--danger)}
+.fb{display:none;margin-top:10px;padding:12px 15px;border-radius:10px;font-size:14.5px;background:var(--info-light);border-left:4px solid var(--info)}
+.fb.show{display:block}
+.score{margin-top:20px;padding:16px;border-radius:12px;background:var(--primary-light);text-align:center;font-weight:650;color:var(--primary-dark);display:none}
+.score.show{display:block}
+
+footer{text-align:center;padding-block:40px 50px;color:var(--muted);font-size:14px}
+footer b{color:var(--primary-dark);font-family:'Space Grotesk',sans-serif}
+
+@media(max-width:640px){
+  .pc{grid-template-columns:1fr}
+  .chead,.faqhead{padding:22px 18px 0} .cbody,.faqbody{padding:16px 18px 22px}
+  .toc{padding:22px 18px} .plan,.quiz{padding:24px 18px}
+  .hero h1{font-size:27px} .pull{font-size:17px;padding:18px}
+  .player-wrap{padding:14px} .chlist{grid-template-columns:1fr;max-height:280px}
+}
+@media print{
+  .progress-wrap{display:none} body{background:#fff}
+  section.chap,.toc,.quiz,.faq{box-shadow:none;break-inside:avoid}
+  .opt{display:none}
+  .vid{display:none} .player-wrap{box-shadow:none;margin-top:20px}
+  .chlist{max-height:none;overflow:visible} .chlist button{padding:3px 0}
+  button.seek{background:none;border:0;padding:0;color:var(--primary-dark)}
+}
+</style>
+</head>
+
+<body>
+<div class="progress-wrap"><div id="progress"></div></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">Zoom live · mardi 1er décembre 2026</div>
+    <h1>Structurer, vendre<br>et développer son projet musical</h1>
+    <p class="sub">Une session live de deux heures et demie, en questions-réponses avec la promo : un mentor producteur répond, sans filtre, aux vraies questions des artistes, auteurs, compositeurs et producteurs indépendants. Au programme, le concret qui fait la différence — dispense de précompte et statut d'artiste-auteur, agrégateur contre distributeur, contrats de licence et droits voisins, répartition des droits et abattements, booking, playlists éditoriales et playlists payantes, budgets publicitaires, collecte d'emails et segmentation de la fan base, passage en radio — puis le mindset : concilier un travail et la musique, staffer son équipe, multiplier ses sources de revenus (jusqu'à la sous-édition), et surtout garder la motivation quand les sorties ne décollent pas.</p>
+    <div class="meta">
+      <span>⏱ 2 h 28</span>
+      <span>🎙 Tarik Hamiche</span>
+      <span>👥 Zoom live · questions de la promo</span>
+      <span>📌 211 chapitres</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="player-wrap">
+  <div class="vid">
+    <iframe id="vimeoPlayer"
+      src="https://player.vimeo.com/video/1251929824?h=2b7d0cbca6"
+      title="Zoom live du 1er décembre 2026"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <details class="chx" id="chx">
+    <summary><span>Les 211 chapitres de la session</span><em>Cliquez un chapitre pour y aller</em></summary>
+    <div class="chlist" id="chlist"></div>
+  </details>
+</div>
+
+<nav class="toc">
+  <h2>Au programme</h2>
+  <ol>
+    <li><a href="#s1">Comment lire ce support</a></li>
+    <li><a href="#s2">Dispense de précompte et statut d'artiste-auteur</a></li>
+    <li><a href="#s3">Agrégateur ou distributeur : la vraie différence</a></li>
+    <li><a href="#s4">Contrat de licence et droits voisins</a></li>
+    <li><a href="#s5">Accompagner un artiste : coacher, pas conseiller</a></li>
+    <li><a href="#s6">Changer de distributeur sans tout perdre</a></li>
+    <li><a href="#s7">Qui encaisse et répartit les droits</a></li>
+    <li><a href="#s8">Les abattements : le piège des contrats</a></li>
+    <li><a href="#s9">Booking : comment se partage une date</a></li>
+    <li><a href="#s10">Playlists éditoriales : la vérité</a></li>
+    <li><a href="#s11">Playlists payantes : repérer l'arnaque</a></li>
+    <li><a href="#s12">Budget pub : amplifier, pas faire des miracles</a></li>
+    <li><a href="#s13">Collecter les emails et segmenter sa fan base</a></li>
+    <li><a href="#s14">La pyramide des fans</a></li>
+    <li><a href="#s15">Passer en radio : la vraie mécanique</a></li>
+    <li><a href="#s16">Concilier un travail et la musique, puis staffer</a></li>
+    <li><a href="#s17">Multiplier ses sources de revenus</a></li>
+    <li><a href="#s18">Garder la motivation : parcours, pas carrière</a></li>
+  </ol>
+</nav>
+
+<section class="chap" id="s1" data-c="a">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">1</div>
+    <div><h2>Comment lire ce support</h2><div class="tc">00:00 — 07:40</div></div>
+  </div>
+  <div class="cbody">
+    <p>Cette session est un <b>live de questions-réponses</b> avec la promo. Le cadre est posé en ouverture : on suit la formation en entier, « au moins 90 % du cursus et 50 heures minimum », et l'accès reste à vie pour revenir sur les modules. Ce qui suit n'est pas un cours linéaire, mais une suite de réponses franches aux questions posées en direct.</p>
+
+    <div class="box b-info">
+      <span class="bt">Ce que ce support ne contient pas</span>
+      <p>Les participants ne sont pas nommés : <b>ni prénoms, ni noms de scène, ni projets ou régions cités</b> ne sont repris. Les exemples ont été généralisés.</p>
+      <p>Les montants, statuts et dispositifs sont des <b>repères donnés à l'oral, pas des avis juridiques, fiscaux ou comptables</b> : chaque cas se vérifie auprès de l'organisme concerné (URSSAF, SACEM, ADAMI, SPEDIDAM) ou d'un professionnel.</p>
+    </div>
+
+    <div class="box b-key">
+      <span class="bt">Le fil de la session</span>
+      <p>D'abord le <b>technique et l'administratif</b> (statut, distribution, contrats, droits, booking), puis la <b>stratégie</b> (playlists, pub, fan base, radio), et enfin le <b>mindset</b> (concilier travail et musique, modèles de revenus, motivation).</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s2" data-c="b">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">2</div>
+    <div><h2>Dispense de précompte et statut d'artiste-auteur</h2><div class="tc">07:40 — 15:09</div></div>
+  </div>
+  <div class="cbody">
+    <p>Première question : à quoi sert la dispense de précompte ? Le statut d'artiste-auteur est jugé « très sous-coté ». La <b>dispense de précompte</b>, à redemander chaque année à l'URSSAF, évite la <b>double ponction de charges</b> sur les revenus de droits à la source — un gain qui peut représenter jusqu'à dix-huit mois de trésorerie.</p>
+
+    <div class="box b-warn">
+      <span class="bt">Laisser la SACEM tout gérer, c'est perdre le statut</span>
+      <p>Si l'on laisse la SACEM précompter automatiquement, on passe à côté de l'intérêt du statut. L'idée est au contraire de <b>fonctionner comme en société, mais en nom propre</b> : déduire ses frais réels, lisser ses revenus sur cinq ans, et bénéficier d'une couverture sociale en plus de la SACEM.</p>
+    </div>
+
+    <div class="box b-danger">
+      <span class="bt">La micro-entreprise déguisée est illégale</span>
+      <p>Faire passer une activité d'artiste-auteur par une micro-entreprise est rejeté en commission : ce n'est pas le bon véhicule. On peut en revanche <b>cumuler</b> salarié, intermittent et artiste-auteur selon les cas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s3" data-c="g">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">3</div>
+    <div><h2>Agrégateur ou distributeur : la vraie différence</h2><div class="tc">15:09 — 25:34</div></div>
+  </div>
+  <div class="cbody">
+    <p>« DistroKid ou Music Secure ? » La question oppose en fait deux modèles : l'<b>agrégateur</b> et le <b>distributeur</b>.</p>
+
+    <div class="box b-key">
+      <span class="bt">100 % des sommes nettes, pas des ventes</span>
+      <p>Un agrégateur annonce « 100 % de vos revenus » — mais c'est 100 % des sommes nettes <b>après</b> une rétrocommission souvent cachée. Un vrai distributeur, lui, met un <b>humain dédié</b> en face du projet.</p>
+    </div>
+
+    <div class="box b-info">
+      <span class="bt">Ce que le contrat de distribution débloque</span>
+      <p>Au-delà du service, le <b>contrat de distribution ouvre l'accès aux aides</b> (il fait partie des pièces attendues). Un pack label peut couvrir jusqu'à une dizaine d'artistes, et l'on peut même ressortir un album sous un nouveau nom pour relancer son exploitation — à condition de tout <b>encadrer par un vrai contrat</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s4" data-c="b">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">4</div>
+    <div><h2>Contrat de licence et droits voisins</h2><div class="tc">23:00 — 25:34</div></div>
+  </div>
+  <div class="cbody">
+    <p>Ressortir un titre avec un partenaire, confier son master : tout cela se cadre par un <b>contrat de licence</b>. Qui le rédige ? Le plus souvent la partie qui exploite — d'où l'importance de vérifier soi-même les trois curseurs.</p>
+
+    <div class="box b-key">
+      <span class="bt">Durée, territoire, taux</span>
+      <p>Trois paramètres cadrent une licence : <b>la durée</b> (reconductible, pas éternelle), <b>le territoire</b>, et <b>le taux</b>. Et un point qu'on oublie souvent : <b>ne pas laisser de côté les droits voisins</b> (producteur, artistes-interprètes), qui se collectent séparément.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s5" data-c="a">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">5</div>
+    <div><h2>Accompagner un artiste : coacher, pas conseiller</h2><div class="tc">25:34 — 33:41</div></div>
+  </div>
+  <div class="cbody">
+    <p>Question d'un accompagnant : comment faire quand l'<b>image que l'artiste veut donner</b> ne colle pas avec <b>celle qu'il renvoie</b> ? Souvent, c'est un dialogue de sourds.</p>
+
+    <div class="box b-key">
+      <span class="bt">Un coach interroge, il ne conseille pas</span>
+      <p>La bonne posture n'est pas de donner des conseils, mais d'<b>accompagner par le questionnement</b> : faire émerger la prise de conscience, faire le ménage dans l'entourage, et devenir peu à peu le <b>conseiller de confiance</b>.</p>
+    </div>
+
+    <div class="box b-tip">
+      <span class="bt">Laisser faire l'erreur, puis débriefer</span>
+      <p>Parfois il faut <b>laisser l'artiste se tromper</b>, puis débriefer à froid. L'anecdote de l'immeuble refusé le résume : le déclic n'est venu que dix ans plus tard. On <b>n'impose jamais</b> ; on amène le déclic par l'exemple, pas par l'injonction.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s6" data-c="g">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">6</div>
+    <div><h2>Changer de distributeur sans tout perdre</h2><div class="tc">33:41 — 42:40</div></div>
+  </div>
+  <div class="cbody">
+    <p>« J'ai un agrégateur, par où aller ? » Le vrai piège des agrégateurs : <b>tout est retiré dès qu'on arrête de payer</b>. Mieux vaut basculer sur un distributeur dès que possible.</p>
+
+    <div class="box b-key">
+      <span class="bt">Le transfert garde l'historique</span>
+      <p>On change de distributeur <b>sans tout perdre</b> grâce aux codes <b>UPC et ISRC</b> : ils gardent l'historique d'écoute. Le risque à surveiller : le <b>doublon de profil</b> si le titre est ré-uploadé au lieu d'être transféré.</p>
+    </div>
+
+    <div class="box b-info">
+      <span class="bt">La bonne marche</span>
+      <p>D'abord <b>trouver le distributeur</b> (idéalement un figurant sur la liste des distributeurs reconnus par les aides), lui donner les accès et les logs : il fait le reste, y compris récupérer les sommes en attente après le départ de l'ancien.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s7" data-c="b">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">7</div>
+    <div><h2>Qui encaisse et répartit les droits</h2><div class="tc">42:40 — 49:05</div></div>
+  </div>
+  <div class="cbody">
+    <p>Comment circulent concrètement les sommes ? Il faut distinguer trois flux.</p>
+
+    <div class="box b-key">
+      <span class="bt">Droits d'auteur, droits voisins, recettes</span>
+      <p>Les <b>droits d'auteur</b> sont répartis à la source par la SACEM. L'<b>éditeur</b> reverse au moins une fois par an (sur note d'auteur ou facture). Les <b>recettes d'exploitation</b> sont reversées par le label, selon une répartition à la source (souvent 20/80). S'y ajoute un troisième revenu : <b>endorsement et merch</b>.</p>
+    </div>
+
+    <div class="box b-info">
+      <span class="bt">Droits voisins : ADAMI et SPEDIDAM</span>
+      <p>Les droits voisins (artistes-interprètes, producteurs) se collectent via l'<b>ADAMI et la SPEDIDAM</b> — un revenu distinct des droits d'auteur, souvent oublié.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s8" data-c="r">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">8</div>
+    <div><h2>Les abattements : le piège des contrats</h2><div class="tc">46:40 — 49:05</div></div>
+  </div>
+  <div class="cbody">
+    <p>Pourquoi un label reverse-t-il rarement sa juste part ? À cause des <b>abattements</b> : des pourcentages retranchés avant de calculer la part due à l'artiste.</p>
+
+    <div class="box b-danger">
+      <span class="bt">La méthode vicieuse du cumul</span>
+      <p>Le piège, c'est de <b>cumuler les abattements</b> (emballage, retours, promo…) jusqu'à vider la base de calcul. Le plus dangereux : un <b>abattement sans limite de temps</b>. Des abattements manifestement abusifs peuvent se <b>casser en justice</b> — mais mieux vaut les repérer avant de signer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s9" data-c="a">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">9</div>
+    <div><h2>Booking : comment se partage une date</h2><div class="tc">49:16 — 56:46</div></div>
+  </div>
+  <div class="cbody">
+    <p>Le booking : <b>cachet direct</b> ou <b>show vendu</b> par un producteur. Comment se partage réellement une date ?</p>
+
+    <div class="box b-key">
+      <span class="bt">La marge du producteur</span>
+      <p>Un producteur qui vend une date prend une marge. L'exemple donné est parlant : un artiste « numéro un » mais vendu <b>300 € la date</b>, parce que le partage n'a pas été cadré. D'où viennent les conflits artiste-producteur : d'un partage flou.</p>
+    </div>
+
+    <div class="box b-warn">
+      <span class="bt">Préférer des contrats faciles à rompre</span>
+      <p>Un artiste explosé mais <b>bloqué par son contrat</b>, c'est l'histoire du document « Où est passé l'argent ? ». La leçon : <b>préférer des contrats courts et faciles à rompre</b> plutôt que des engagements verrouillés.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s10" data-c="g">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">10</div>
+    <div><h2>Playlists éditoriales : la vérité</h2><div class="tc">56:46 — 66:39</div></div>
+  </div>
+  <div class="cbody">
+    <p>« Comment entrer dans les playlists éditoriales ? » Réponse franche : <b>tu ne peux pas</b> — moins de dix humains dans le monde décident des grosses éditos, et les viser trop tôt est même une mauvaise idée.</p>
+
+    <div class="box b-danger">
+      <span class="bt">Le seuil des 25 secondes</span>
+      <p>Mis en avant trop tôt, un titre qui n'accroche pas sous <b>25 secondes d'écoute</b> reçoit une <b>note algorithmique</b> basse qui le fait couler. Mieux vaut construire une <b>fan base prête à porter le titre</b> avant tout coup de projecteur.</p>
+    </div>
+
+    <div class="box b-tip">
+      <span class="bt">L'effet boule de neige</span>
+      <p>Quand un titre performe sur sa base, Spotify le repère et le fait monter : la <b>flagship</b>, puis l'explosion. Les algorithmes <b>suivent le raisonnement humain</b> — comme les salles, on commence petit pour bâtir une réputation, on n'entre pas d'emblée sur les gros festivals.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s11" data-c="r">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">11</div>
+    <div><h2>Playlists payantes : repérer l'arnaque</h2><div class="tc">66:39 — 69:54</div></div>
+  </div>
+  <div class="cbody">
+    <p>Les playlists payantes, est-ce une arnaque ? Souvent, oui.</p>
+
+    <div class="box b-danger">
+      <span class="bt">Le mot « garantir » est le signal</span>
+      <p>Dès qu'on vous <b>garantit</b> un nombre de streams, méfiance : un flux sans relation réelle avec l'auditeur, c'est du <b>fake stream</b> qui plombe la note algorithmique.</p>
+    </div>
+
+    <div class="box b-tip">
+      <span class="bt">Le seul cas honnête</span>
+      <p>Le seul montage sain : un <b>deal direct avec un curateur</b> dont la playlist a une vraie audience engagée, sans promesse de chiffres.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s12" data-c="b">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">12</div>
+    <div><h2>Budget pub : amplifier, pas faire des miracles</h2><div class="tc">69:54 — 74:35</div></div>
+  </div>
+  <div class="cbody">
+    <p>Quel budget pour démarrer la pub ? D'abord un principe : la <b>pub amplifie, elle ne fait pas de miracles</b>. Sur Internet, le trafic n'est jamais le problème — c'est l'offre et le produit qui le sont.</p>
+
+    <div class="box b-key">
+      <span class="bt">Démarrer petit, mesurer, monter</span>
+      <p>Commencer à <b>5 € par jour</b> pour mesurer, puis monter le budget jusqu'à la limite du marché. Attention : certaines régies sont plus traîtres que d'autres — <b>Meta inverse la courbe</b> quand on pousse trop, et <b>TikTok</b> amène beaucoup de clics de bots.</p>
+    </div>
+
+    <div class="box b-tip">
+      <span class="bt">Les plus fiables</span>
+      <p>Pour un artiste, <b>Meta et Google Ads</b> restent les régies les plus fiables pour mesurer un vrai retour.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s13" data-c="g">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">13</div>
+    <div><h2>Collecter les emails et segmenter sa fan base</h2><div class="tc">74:35 — 89:17</div></div>
+  </div>
+  <div class="cbody">
+    <p>À quoi sert de collecter les emails ? À <b>effacer les intermédiaires</b> : les réseaux n'atteignent qu'une fraction de votre public, alors qu'une liste vous appartient. L'exemple : une garden party remplie en trois jours grâce à la base.</p>
+
+    <div class="box b-key">
+      <span class="bt">Travailler en privé, par entonnoir</span>
+      <p>Rester <b>discret en public, actif en privé</b> : démarrer par un sondage pour ouvrir le dialogue, récupérer les coordonnées, puis utiliser les canaux (Insta, email) pour <b>sortir le public du bruit</b>. On multiplie les offres <b>sans saouler</b> en segmentant.</p>
+    </div>
+
+    <div class="box b-info">
+      <span class="bt">Monétiser sa fan base chaque mois</span>
+      <p>Des modèles comme Patreon ou un espace membres permettent de <b>monétiser la relation chaque mois</b> (l'exemple du DJ qui vend son process de création). La clé : <b>segmenter par centres d'intérêt</b>, comme le font les plus grandes entreprises — chaque public a un rôle (l'exemple Apple).</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s14" data-c="a">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">14</div>
+    <div><h2>La pyramide des fans</h2><div class="tc">89:17 — 98:58</div></div>
+  </div>
+  <div class="cbody">
+    <p>Un fan est un fan : ce qui compte, c'est <b>la relation, pas la notoriété</b>. Et la fan base se lit comme une pyramide.</p>
+
+    <div class="box b-key">
+      <span class="bt">Les trois étages</span>
+      <p>En haut, les <b>fans hardcore</b> — le moteur, à aller chercher en premier. Au milieu, les <b>early adopters</b>, amateurs de tendances. En bas, la <b>majorité silencieuse</b> qui vous connaît sans acheter. On <b>commence par les tout premiers fans</b>, pas par la masse.</p>
+    </div>
+
+    <div class="box b-tip">
+      <span class="bt">La conversion prend du temps</span>
+      <p>Un visiteur peut convertir <b>trois ans plus tard</b> (son propre exemple). Il faut chercher <b>les fans, pas l'argent ni les scores</b>. Aucun artiste ne sort de nulle part : derrière une révélation, dix ans de travail — valable partout, du foot à la musique.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s15" data-c="b">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">15</div>
+    <div><h2>Passer en radio : la vraie mécanique</h2><div class="tc">98:58 — 107:27</div></div>
+  </div>
+  <div class="cbody">
+    <p>Comment passer en radio ? Pas en appelant soi-même les radios : <b>l'attaché de presse vise les décideurs médias</b>, qui ne travaillent jamais avec les artistes en direct.</p>
+
+    <div class="box b-key">
+      <span class="bt">La recette</span>
+      <p>Un <b>envoi Music Center</b> (par où les morceaux se récupèrent) couplé au travail d'un <b>attaché de presse</b> connecté aux décideurs. Et une pyramide : d'abord un réseau, puis les indés, puis la masse — le faux plan étant de commencer par une radio locale.</p>
+    </div>
+
+    <div class="box b-warn">
+      <span class="bt">Produit radio n'est pas artiste validé</span>
+      <p>Attention à la confusion : être « produit radio » n'est pas être un <b>artiste validé par le public</b>. Les radios communautaires (par genre) peuvent marcher, mais un attaché de presse cher reste souvent rentable — et les stratégies varient selon le genre.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s16" data-c="g">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">16</div>
+    <div><h2>Concilier un travail et la musique, puis staffer</h2><div class="tc">107:27 — 119:46</div></div>
+  </div>
+  <div class="cbody">
+    <p>« Comment concilier un travail à côté de ma carrière musicale ? » Au départ, pas de secret : <b>cumuler deux jobs</b>, faire du son dans les coupures, composer ou vendre jusqu'à 3-4 h du matin. Et <b>garder son job</b> longtemps, même après les premiers succès.</p>
+
+    <div class="box b-key">
+      <span class="bt">Le point de bascule : staffer</span>
+      <p>Le déclic : embaucher quelqu'un pour <b>noter tout ce qu'on fait</b>. Constat — la moitié du temps ne servait à rien. En déléguant les contrats, les relances, les tâches répétitives, on <b>libère des heures</b> et on staffe l'équipe étape par étape.</p>
+    </div>
+
+    <div class="box b-tip">
+      <span class="bt">Recruter : faire du volume</span>
+      <p>Le regret : ne pas avoir staffé plus tôt. Recruter, c'est <b>faire du volume</b> avec des critères durs. Et garder un job reste prudent : l'industrie est instable (ses propres droits ont été <b>divisés par cinq</b> en un an), un programmateur change et tu dégages, une communauté peut se retourner.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s17" data-c="g">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">17</div>
+    <div><h2>Multiplier ses sources de revenus</h2><div class="tc">119:46 — 134:05</div></div>
+  </div>
+  <div class="cbody">
+    <p>« Hormis les streams et les ventes, quelles sources de revenus ? » Les meilleures viennent du <b>niveau d'information et de compétence</b> le plus élevé.</p>
+
+    <div class="box b-key">
+      <span class="bt">La sous-édition</span>
+      <p>Son revenu le plus rentable : créer une société d'édition et <b>administrer les catalogues d'éditeurs étrangers</b> moyennant commission. L'exemple d'un tube repris en France qui « blinde les poches », jusqu'à administrer près de <b>5 000 œuvres</b> — un revenu récurrent, à peu d'efforts.</p>
+    </div>
+
+    <div class="box b-info">
+      <span class="bt">D'autres leviers</span>
+      <p>La <b>paie des intermittents</b> comme service, un <b>studio en écosystème fermé</b> (crédit d'impôt phono, subventions), ou la vente directe (merch, dates). Tous demandent de l'implication — et beaucoup d'<b>appels</b> : 1 000 à 2 000 par mois, le travail ingrat mais payant qu'il n'a jamais délégué.</p>
+    </div>
+
+    <div class="pull">« Tu me retires tout ce que j'ai sauf mon cerveau, en un an je rebâtis un modèle d'affaires stable dans n'importe quelle direction. »<span>Ce n'est qu'une question de connaissance et de compétence.</span></div>
+  </div>
+</section>
+
+<section class="chap" id="s18" data-c="a">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">18</div>
+    <div><h2>Garder la motivation : parcours, pas carrière</h2><div class="tc">134:05 — 148:09</div></div>
+  </div>
+  <div class="cbody">
+    <p>Dernière question : « Comment garder la motivation quand mes sorties ne marchent pas ? » La réponse tient en un mot : la <b>vision</b>. On ne parle pas de carrière, mais de <b>parcours</b> — chaque sortie n'est qu'une étape.</p>
+
+    <div class="box b-key">
+      <span class="bt">Même les stars ont peu de tubes</span>
+      <p>L'exercice des titres de Michael Jackson le montre : plus de 200 titres, mais peu retenus. Sizzla, 2 000 morceaux, presque aucun cité. <b>Peu de tubes, beaucoup de titres oubliés</b> — et parfois 15 ans à galérer avant d'exploser. C'est aussi une question de chance.</p>
+    </div>
+
+    <div class="box b-tip">
+      <span class="bt">Proposer, et s'améliorer</span>
+      <p>Proposer ne suffit pas : il faut une <b>boucle d'auto-amélioration</b> et des actions marketing. Et <b>séparer l'artistique du business</b> : on crée par besoin, pas pour un retour (le mindset de John Travolta sur ses échecs). Soldat Louis vit longtemps grâce à sa fan base : trouver l'alignement avec le public, puis bien déployer.</p>
+    </div>
+
+    <div class="box b-info">
+      <span class="bt">L'industrie a changé</span>
+      <p>La façon de consommer la musique a basculé : la radio n'est plus le pilier d'avant, <b>tout part désormais du digital</b> (stats, Shazam). Les concerts, eux, resteront libres. Il faut se mettre à jour — c'est tout l'objet de la formation.</p>
+    </div>
+  </div>
+</section>
+
+<div class="faq">
+  <div class="bar"></div>
+  <div class="faqhead">
+    <h2>Questions / Réponses</h2>
+    <p>Les points traités pendant le live, regroupés par thème — généralisés, sans noms propres.</p>
+  </div>
+  <div class="faqbody">
+
+    <div class="faqcat">Statut et administratif</div>
+    <div class="qa"><div class="q"><span>Q1.</span>À quoi sert la dispense de précompte ?</div><div class="a"><p>À éviter la <strong>double ponction de charges</strong> sur les droits à la source. À redemander chaque année à l'URSSAF ; gain pouvant valoir jusqu'à dix-huit mois de trésorerie.</p></div></div>
+    <div class="qa"><div class="q"><span>Q2.</span>Pourquoi ne pas laisser la SACEM tout gérer ?</div><div class="a"><p>Parce qu'on perd l'intérêt du statut. Mieux vaut <strong>fonctionner comme en société, en nom propre</strong> : déduire ses frais, lisser ses revenus, avoir une couverture sociale en plus.</p></div></div>
+    <div class="qa"><div class="q"><span>Q3.</span>Peut-on passer l'artiste-auteur par une micro-entreprise ?</div><div class="a"><p>Non : la <strong>micro déguisée est illégale</strong> et rejetée en commission. On peut en revanche cumuler salarié, intermittent et artiste-auteur.</p></div></div>
+
+    <div class="faqcat">Distribution</div>
+    <div class="qa"><div class="q"><span>Q4.</span>Agrégateur ou distributeur ?</div><div class="a"><p>Un agrégateur annonce « 100 % » mais sur les <strong>sommes nettes après rétrocommission</strong>. Un distributeur met un <strong>humain dédié</strong> et son contrat ouvre l'accès aux aides.</p></div></div>
+    <div class="qa"><div class="q"><span>Q5.</span>Comment changer de distributeur sans tout perdre ?</div><div class="a"><p>Par le <strong>transfert via UPC et ISRC</strong>, qui garde l'historique d'écoute. Attention au doublon de profil si le titre est ré-uploadé au lieu d'être transféré.</p></div></div>
+    <div class="qa"><div class="q"><span>Q6.</span>Quel est le piège des agrégateurs ?</div><div class="a"><p><strong>Tout est retiré dès qu'on arrête de payer.</strong> D'où l'intérêt de basculer sur un distributeur dès que possible.</p></div></div>
+
+    <div class="faqcat">Contrats et droits</div>
+    <div class="qa"><div class="q"><span>Q7.</span>Que vérifier dans un contrat de licence ?</div><div class="a"><p><strong>Durée, territoire, taux</strong> — et ne pas oublier les <strong>droits voisins</strong> (producteur, interprètes).</p></div></div>
+    <div class="qa"><div class="q"><span>Q8.</span>Qui encaisse et répartit les droits ?</div><div class="a"><p>Droits d'auteur à la source (SACEM), <strong>éditeur</strong> au moins une fois par an, recettes reversées par le label (souvent 20/80), et droits voisins via <strong>ADAMI et SPEDIDAM</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q9.</span>C'est quoi le piège des abattements ?</div><div class="a"><p><strong>Les cumuler</strong> jusqu'à vider la base de calcul, surtout sans limite de temps. Des abattements abusifs peuvent se casser en justice.</p></div></div>
+    <div class="qa"><div class="q"><span>Q10.</span>Comment se partage une date de concert ?</div><div class="a"><p>Le producteur prend une marge. Sans partage cadré, on finit « numéro un à 300 € la date ». <strong>Préférer des contrats faciles à rompre.</strong></p></div></div>
+
+    <div class="faqcat">Streaming et promotion</div>
+    <div class="qa"><div class="q"><span>Q11.</span>Comment entrer dans les playlists éditoriales ?</div><div class="a"><p>Réponse franche : <strong>tu ne peux pas</strong> (moins de dix décideurs mondiaux), et les viser trop tôt est risqué à cause de la note algorithmique.</p></div></div>
+    <div class="qa"><div class="q"><span>Q12.</span>C'est quoi le seuil des 25 secondes ?</div><div class="a"><p>Sous <strong>25 secondes d'écoute</strong>, un titre reçoit une note basse qui le fait couler. Mieux vaut une fan base prête à le porter.</p></div></div>
+    <div class="qa"><div class="q"><span>Q13.</span>Les playlists payantes, est-ce une arnaque ?</div><div class="a"><p>Dès qu'on <strong>garantit</strong> des streams, c'est du fake stream. Seul cas sain : un <strong>deal direct avec un curateur</strong> à vraie audience.</p></div></div>
+    <div class="qa"><div class="q"><span>Q14.</span>Quel budget pour démarrer la pub ?</div><div class="a"><p>Démarrer à <strong>5 € par jour</strong> pour mesurer, puis monter. La pub <strong>amplifie</strong>, elle ne fait pas de miracles.</p></div></div>
+    <div class="qa"><div class="q"><span>Q15.</span>Quelles régies sont fiables ?</div><div class="a"><p><strong>Meta et Google Ads.</strong> Meta inverse la courbe si on pousse trop ; TikTok amène des clics de bots.</p></div></div>
+
+    <div class="faqcat">Fan base et radio</div>
+    <div class="qa"><div class="q"><span>Q16.</span>Pourquoi collecter les emails ?</div><div class="a"><p>Pour <strong>effacer les intermédiaires</strong> : les réseaux n'atteignent qu'une fraction du public, une liste vous appartient.</p></div></div>
+    <div class="qa"><div class="q"><span>Q17.</span>Comment travailler sa fan base ?</div><div class="a"><p>Rester <strong>discret en public, actif en privé</strong> : sondage, récupération des coordonnées, offres segmentées par centre d'intérêt.</p></div></div>
+    <div class="qa"><div class="q"><span>Q18.</span>Par qui commencer ?</div><div class="a"><p>Par les <strong>fans hardcore</strong>, pas la masse. La conversion peut prendre des années ; on cherche les fans, pas les scores.</p></div></div>
+    <div class="qa"><div class="q"><span>Q19.</span>Comment passer en radio ?</div><div class="a"><p>Via un <strong>attaché de presse</strong> connecté aux décideurs et un <strong>envoi Music Center</strong> — jamais en direct. Pyramide : réseau, puis indés, puis masse.</p></div></div>
+
+    <div class="faqcat">Mindset et revenus</div>
+    <div class="qa"><div class="q"><span>Q20.</span>Comment concilier un travail et la musique ?</div><div class="a"><p>Au départ, <strong>cumuler</strong> et libérer du temps. Puis <strong>staffer</strong> : déléguer les tâches répétitives étape par étape.</p></div></div>
+    <div class="qa"><div class="q"><span>Q21.</span>Quelles autres sources de revenus ?</div><div class="a"><p>La <strong>sous-édition</strong> (administrer des catalogues étrangers), la paie d'intermittents, un studio en écosystème fermé, le merch et les dates.</p></div></div>
+    <div class="qa"><div class="q"><span>Q22.</span>Comment garder la motivation sans succès ?</div><div class="a"><p>Par la <strong>vision</strong> : raisonner en <strong>parcours</strong>, chaque sortie n'étant qu'une étape. Même les stars ont peu de tubes.</p></div></div>
+    <div class="qa"><div class="q"><span>Q23.</span>Faut-il séparer l'artistique du business ?</div><div class="a"><p>Oui : on <strong>crée par besoin</strong>, pas pour un retour ; le business vient ensuite amplifier ce qui prend auprès du public.</p></div></div>
+
+  </div>
+</div>
+
+<div class="plan">
+  <h2>Plan d'action</h2>
+  <p>Cochez au fur et à mesure. Quatre phases qui suivent la logique du live : sécuriser l'administratif, cadrer les contrats et les droits, développer l'audience, puis tenir sur la durée.</p>
+
+  <div class="phase">Phase 1 — Sécuriser l'administratif</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Précompte</b>Redemander la dispense de précompte URSSAF chaque année, et ne pas laisser la SACEM tout précompter</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Statut</b>Exploiter le statut d'artiste-auteur (frais réels, lissage sur cinq ans) sans passer par une micro</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Distribution</b>Choisir un vrai distributeur (idéalement reconnu par les aides) plutôt qu'un simple agrégateur</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Transfert</b>En cas de changement, transférer par UPC/ISRC pour garder l'historique et éviter le doublon de profil</span></li>
+  </ul>
+
+  <div class="phase">Phase 2 — Cadrer contrats et droits</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Licence</b>Vérifier durée, territoire et taux, et ne pas oublier les droits voisins</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Droits voisins</b>S'inscrire à l'ADAMI et à la SPEDIDAM pour collecter sa part d'interprète / producteur</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Abattements</b>Traquer les abattements cumulés et sans limite de temps avant de signer quoi que ce soit</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Booking</b>Cadrer le partage d'une date par écrit, et préférer des contrats faciles à rompre</span></li>
+  </ul>
+
+  <div class="phase">Phase 3 — Développer l'audience</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Playlists</b>Oublier les grosses éditos au départ ; bâtir une fan base qui passe le seuil des 25 secondes</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Payantes</b>Fuir toute playlist qui « garantit » des streams ; ne traiter qu'avec de vrais curateurs</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Pub</b>Démarrer à 5 €/jour sur Meta ou Google Ads, mesurer, puis monter jusqu'à la limite du marché</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Emails</b>Collecter les coordonnées, travailler en privé par entonnoir, segmenter par centre d'intérêt</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Radio</b>Passer par un attaché de presse connecté aux décideurs + un envoi Music Center</span></li>
+  </ul>
+
+  <div class="phase">Phase 4 — Tenir sur la durée</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Temps</b>Libérer du temps au départ, puis staffer : déléguer les tâches répétitives une à une</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Revenus</b>Multiplier les sources (sous-édition, paie, studio, merch) pour ne pas dépendre des seuls streams</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Mindset</b>Raisonner en parcours : chaque sortie est une étape, pas un verdict</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Amélioration</b>Installer une boucle d'auto-amélioration d'un projet à l'autre et séparer artistique et business</span></li>
+  </ul>
+</div>
+
+<div class="quiz">
+  <h2>Quiz — 8 questions</h2>
+  <p>Pour vérifier que les mécanismes du live sont bien assimilés.</p>
+
+  <div class="qz" data-g="1">
+    <p class="qt">1. À quoi sert la dispense de précompte ?</p>
+    <div class="opt">À être payé plus vite par les plateformes de streaming</div>
+    <div class="opt">À éviter la double ponction de charges sur les droits à la source</div>
+    <div class="opt">À exonérer totalement l'artiste d'impôt sur ses droits</div>
+    <div class="fb">La dispense de précompte, à redemander chaque année à l'URSSAF, évite d'être chargé des deux côtés sur les droits à la source. C'est un gain de trésorerie, pas une exonération d'impôt.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">2. Quelle est la vraie différence entre agrégateur et distributeur ?</p>
+    <div class="opt">Le distributeur est toujours moins cher que l'agrégateur</div>
+    <div class="opt">Il n'y a aucune différence, ce sont deux mots pour la même chose</div>
+    <div class="opt">Le distributeur met un humain dédié et son contrat ouvre l'accès aux aides</div>
+    <div class="fb">L'agrégateur annonce « 100 % de vos revenus » mais sur les sommes nettes après une rétrocommission souvent cachée. Le distributeur met un humain dédié, et son contrat fait partie des pièces attendues pour les aides.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">3. Comment change-t-on de distributeur sans tout perdre ?</p>
+    <div class="opt">Par un transfert via les codes UPC et ISRC, qui gardent l'historique</div>
+    <div class="opt">En ré-uploadant les titres chez le nouveau distributeur</div>
+    <div class="opt">C'est impossible : il faut tout recommencer de zéro</div>
+    <div class="fb">Le transfert via UPC et ISRC conserve l'historique d'écoute. Ré-uploader les titres crée au contraire un doublon de profil qui disperse les statistiques.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">4. Pourquoi les grosses playlists éditoriales ne sont pas une cible au départ ?</p>
+    <div class="opt">Parce qu'elles sont réservées aux artistes signés en major</div>
+    <div class="opt">Parce qu'elles coûtent trop cher à acheter</div>
+    <div class="opt">Parce qu'un titre mis en avant trop tôt peut couler sous le seuil des 25 s</div>
+    <div class="fb">Moins de dix humains décident des grosses éditos, et un titre poussé trop tôt qui n'accroche pas sous 25 secondes reçoit une note algorithmique basse qui le fait couler. Mieux vaut bâtir une fan base d'abord.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">5. Quel mot doit alerter sur une playlist payante ?</p>
+    <div class="opt">« Curateur »</div>
+    <div class="opt">« Garantir » un nombre de streams</div>
+    <div class="opt">« Playlist thématique »</div>
+    <div class="fb">Dès qu'on vous garantit un nombre de streams, c'est un flux sans relation réelle — du fake stream qui plombe la note algorithmique. Le seul cas sain : un deal direct avec un curateur à vraie audience, sans promesse de chiffres.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">6. Comment passe-t-on réellement en radio ?</p>
+    <div class="opt">Via un attaché de presse connecté aux décideurs et un envoi Music Center</div>
+    <div class="opt">En appelant soi-même les programmateurs des radios</div>
+    <div class="opt">En commençant par une petite radio locale, puis en remontant</div>
+    <div class="fb">Les décideurs médias ne travaillent jamais avec les artistes en direct : il faut un attaché de presse connecté, couplé à un envoi Music Center. La pyramide va du réseau aux indés puis à la masse — commencer par une radio locale est un faux plan.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">7. Quel est le point de bascule pour tenir sur la durée ?</p>
+    <div class="opt">Travailler plus d'heures tout seul chaque jour</div>
+    <div class="opt">Arrêter son job dès les premiers succès</div>
+    <div class="opt">Staffer : déléguer les tâches répétitives étape par étape</div>
+    <div class="fb">Le déclic est venu en faisant noter tout ce qu'il faisait : la moitié du temps ne servait à rien. En déléguant contrats, relances et tâches répétitives une à une, on libère des heures — le regret étant de ne pas l'avoir fait plus tôt.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">8. Quelle est la bonne façon de garder la motivation ?</p>
+    <div class="opt">Attendre qu'une sortie devienne la huitième merveille du monde</div>
+    <div class="opt">Raisonner en parcours : chaque sortie est une étape, pas un verdict</div>
+    <div class="opt">Arrêter de sortir des titres tant qu'on n'a pas de tube garanti</div>
+    <div class="fb">On parle de parcours, pas de carrière. Même les plus grandes stars ont peu de tubes retenus et ont parfois mis 15 ans à percer. Chaque sortie est une étape ; il faut proposer, s'améliorer, et laisser le public disposer.</div>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="wrap">
+    <p><b>Producteur à Succès</b> — Zoom live du 1er décembre 2026</p>
+    <p>211 chapitres · 18 sections · 23 questions-réponses · plan d'action en 4 phases</p>
+    <p>Les participants ne sont pas nommés : ni prénoms, ni noms de scène, ni projets cités ne sont repris. Les montants et dispositifs sont des repères donnés à l'oral, pas des avis juridiques, fiscaux ou comptables : chaque cas se vérifie auprès de l'organisme concerné ou d'un professionnel.</p>
+  </div>
+</footer>
+<script>
+var CH = [[7, "Ouverture de la session de rattrapage"], [75, "Le d\u00e9roul\u00e9 : priorit\u00e9 aux questions"], [131, "Les trois volets d'une session"], [188, "Replay chapitr\u00e9 et r\u00e9sum\u00e9 envoy\u00e9s ensuite"], [217, "Pr\u00e9sentation des nouveaux arrivants"], [354, "Rappel : suivre la formation en entier"], [361, "90 % du cursus et 50 heures minimum"], [403, "Un acc\u00e8s \u00e0 vie pour revenir sur les modules"], [460, "Question : l'int\u00e9r\u00eat de la dispense de pr\u00e9compte"], [478, "Le statut d'artiste-auteur, tr\u00e8s sous-cot\u00e9"], [526, "La dispense de pr\u00e9compte, chaque ann\u00e9e"], [591, "\u00c9viter la double ponction de charges"], [617, "Un gain de 18 mois de tr\u00e9sorerie"], [638, "Laisser la SACEM tout g\u00e9rer : perdre le statut"], [669, "Lisser ses revenus sur cinq ans"], [689, "D\u00e9duire ses frais r\u00e9els"], [722, "Une couverture sociale, en plus de la SACEM"], [742, "Fonctionner comme en soci\u00e9t\u00e9, en nom propre"], [771, "La micro-entreprise d\u00e9guis\u00e9e, ill\u00e9gale"], [822, "Pourquoi la micro est rejet\u00e9e en commission"], [867, "Cumuler salari\u00e9, intermittent et artiste-auteur"], [909, "Question : DistroKid ou Music Secure ?"], [919, "Agr\u00e9gateurs contre distributeur"], [1044, "100 % des sommes nettes, pas des ventes"], [1052, "La r\u00e9trocommission cach\u00e9e des agr\u00e9gateurs"], [1126, "Un vrai distributeur : un humain d\u00e9di\u00e9"], [1213, "Le pack label jusqu'\u00e0 10 artistes"], [1257, "Le contrat de distribution ouvre les aides"], [1312, "Ressortir un album sous un nouveau nom"], [1397, "Encadrer par un vrai contrat de licence"], [1444, "Qui r\u00e9dige le contrat de licence"], [1470, "Dur\u00e9e, territoire, taux : cadrer la licence"], [1478, "Ne pas oublier les droits voisins"], [1534, "Question : image voulue contre image per\u00e7ue"], [1591, "Le dialogue de sourds artiste / accompagnant"], [1604, "Accompagner par le coaching, pas par les conseils"], [1635, "Un coach interroge, il ne conseille pas"], [1674, "Faire le m\u00e9nage dans l'entourage de l'artiste"], [1732, "Devenir le conseiller de confiance de l'artiste"], [1755, "Laisser faire l'erreur, puis d\u00e9briefer"], [1844, "L'immeuble refus\u00e9 : le d\u00e9clic dix ans apr\u00e8s"], [1885, "Ne jamais forcer ni imposer \u00e0 un artiste"], [1913, "Amener le d\u00e9clic par l'exemple, pas l'injonction"], [2021, "Quitter un agr\u00e9gateur : par o\u00f9 aller ?"], [2024, "Le pi\u00e8ge : tout retir\u00e9 d\u00e8s qu'on arr\u00eate de payer"], [2044, "Une liste de distributeurs valid\u00e9s par les aides"], [2122, "Changer de distributeur sans tout perdre"], [2144, "Le transfert via UPC et ISRC garde l'historique"], [2166, "Le risque du doublon de profil en changeant"], [2203, "Basculer sur un distributeur d\u00e8s que possible"], [2219, "Ce qu'on te demande : qui entoure l'artiste"], [2292, "Agr\u00e9gateur vend, distributeur se commissionne"], [2312, "Se m\u00e9fier des distributeurs \u00e0 frais fixes"], [2384, "Le process humain de v\u00e9rification d'une sortie"], [2448, "La bonne marche : trouver le distributeur d'abord"], [2466, "Donner les logs, le distributeur fait le reste"], [2528, "R\u00e9cup\u00e9rer les sommes en attente apr\u00e8s le d\u00e9part"], [2560, "Qui encaisse et redistribue les droits ?"], [2594, "Droits d'auteur r\u00e9partis \u00e0 la source"], [2643, "L'\u00e9diteur reverse au moins une fois par an"], [2663, "Note d'auteur ou facture pour encaisser"], [2681, "Les recettes d'exploitation revers\u00e9es par le label"], [2716, "R\u00e9partir les recettes \u00e0 la source (20/80)"], [2741, "Le troisi\u00e8me revenu : l'endorsement et le merch"], [2788, "Pourquoi le label reverse rarement sa juste part"], [2800, "Les abattements : r\u00e9duire la part due \u00e0 l'artiste"], [2863, "Cumuler les abattements : la m\u00e9thode vicieuse"], [2893, "L'abattement sans limite de temps, le pi\u00e8ge ultime"], [2923, "Des abattements abusifs, cassables en justice"], [2945, "Droits voisins : ADAMI et SPEDIDAM"], [2956, "Booking : cachet direct ou show vendu"], [2997, "La marge du producteur sur une date vendue"], [3019, "L'exemple : num\u00e9ro un, mais 300 \u20ac la date"], [3095, "Comment se partage une date vendue"], [3142, "D'o\u00f9 naissent les conflits artiste-producteur"], [3190, "Un artiste explos\u00e9, bloqu\u00e9 par son contrat"], [3295, "\u00ab O\u00f9 est pass\u00e9 l'argent ? \u00bb, un doc parlant"], [3349, "Pr\u00e9f\u00e9rer des contrats faciles \u00e0 rompre"], [3406, "Question : entrer dans les playlists \u00e9ditoriales ?"], [3437, "Moins de dix humains pour les \u00e9ditos dans le monde"], [3449, "R\u00e9ponse franche : tu ne peux pas"], [3502, "Pire : les viser trop t\u00f4t est une mauvaise id\u00e9e"], [3547, "Le seuil des 25 secondes d'\u00e9coute"], [3603, "La note algorithmique qui fait couler le titre"], [3666, "La construction long terme plut\u00f4t que les chiffres"], [3723, "Une fan base pr\u00eate \u00e0 porter le prochain titre"], [3750, "L'effet boule de neige rep\u00e9r\u00e9 par Spotify"], [3782, "Comment Spotify fait monter un titre qui performe"], [3795, "La flagship, et l'explosion qui suit"], [3831, "Les algorithmes suivent le raisonnement humain"], [3879, "Le parall\u00e8le des salles : commencer petit"], [3906, "Les salles qui b\u00e2tissent une r\u00e9putation"], [3962, "On n'entre pas d'embl\u00e9e sur les gros festivals"], [3999, "Question : les playlists payantes, une arnaque ?"], [4009, "Le mot \u00ab garantir \u00bb est le signal d'arnaque"], [4067, "Le flux sans relation = du fake stream"], [4105, "Le seul cas honn\u00eate : un deal avec un curateur"], [4194, "Question : quel budget pour d\u00e9marrer la pub ?"], [4210, "La pub amplifie, elle ne fait pas de miracles"], [4228, "Sur Internet, le trafic n'est jamais le probl\u00e8me"], [4286, "D\u00e9marrer \u00e0 5 \u20ac par jour pour mesurer"], [4309, "Monter le budget jusqu'\u00e0 la limite du march\u00e9"], [4341, "Les r\u00e9gies plus tra\u00eetres que d'autres"], [4361, "Meta inverse la courbe quand on pousse trop"], [4400, "TikTok et les clics de bots"], [4431, "Meta et Google Ads, les plus fiables"], [4475, "Question : \u00e0 quoi sert de collecter les emails ?"], [4498, "Collecter pour effacer les interm\u00e9diaires"], [4506, "La garden party remplie en trois jours"], [4552, "Les r\u00e9seaux n'atteignent qu'une fraction du public"], [4617, "Multiplier les offres sans saouler son public"], [4670, "Travailler en priv\u00e9, par entonnoir"], [4681, "D\u00e9marrer par un sondage pour ouvrir le dialogue"], [4744, "Rester discret en public, actif en priv\u00e9"], [4808, "R\u00e9cup\u00e9rer les coordonn\u00e9es, le vrai point de d\u00e9part"], [4849, "Les canaux Insta : sortir le public du bruit"], [4922, "L'exemple du DJ qui vend son process de cr\u00e9ation"], [4964, "Le mod\u00e8le Patreon / School comme offre"], [5032, "Mon\u00e9tiser sa fan base chaque mois"], [5116, "Construire des offres toute l'ann\u00e9e, en priv\u00e9"], [5135, "Segmenter sa fan base par centres d'int\u00e9r\u00eat"], [5181, "La m\u00e9thode des plus grandes entreprises"], [5190, "L'exemple Apple : chaque public, un r\u00f4le"], [5357, "Un fan est fan : la relation, pas la notori\u00e9t\u00e9"], [5399, "La pyramide des fans d'un artiste"], [5444, "Les fans hardcore, le moteur \u00e0 chercher"], [5462, "Les early adopters, amateurs de tendances"], [5517, "La majorit\u00e9 silencieuse qui conna\u00eet sans acheter"], [5553, "Commencer par les tout premiers fans"], [5683, "Un visiteur peut convertir trois ans plus tard"], [5715, "Son propre exemple de conversion tardive"], [5768, "Chercher les fans, pas l'argent ni les scores"], [5824, "Aucun artiste ne sort de nulle part"], [5826, "Derri\u00e8re une r\u00e9v\u00e9lation, dix ans de travail"], [5882, "Valable partout, du foot \u00e0 la musique"], [5938, "Question : comment passer en radio ?"], [5995, "L'attach\u00e9 de presse vise les d\u00e9cideurs m\u00e9dias"], [6026, "Produit radio n'est pas artiste valid\u00e9"], [6050, "La recette radio : envoi + attach\u00e9 de presse"], [6135, "La pyramide radio : d'abord un r\u00e9seau"], [6189, "Du r\u00e9seau aux ind\u00e9s, puis \u00e0 la masse"], [6207, "Le faux plan : commencer par une radio locale"], [6219, "Les radios communautaires, par genre"], [6269, "Pourquoi tout passe par l'attach\u00e9 de presse"], [6307, "Un attach\u00e9 de presse cher, mais rentable"], [6355, "Des strat\u00e9gies radio selon le genre"], [6447, "Question : concilier un travail et la musique"], [6478, "Au d\u00e9part : cumuler deux jobs"], [6519, "Faire du son dans la coupure du midi"], [6539, "La fan base appliqu\u00e9e \u00e0 ses compos"], [6552, "Composer ou vendre jusqu'\u00e0 3-4h"], [6594, "Garder son job malgr\u00e9 les premiers succ\u00e8s"], [6600, "Le jour o\u00f9 il a quitt\u00e9 la restauration"], [6649, "La pression des deadlines et de la promo"], [6693, "Le point de bascule : le road manager qui note"], [6725, "La moiti\u00e9 du temps ne servait \u00e0 rien"], [6766, "D\u00e9l\u00e9guer les contrats, lib\u00e9rer du temps"], [6828, "Mireille, la recrue d'exception"], [6844, "Staffer l'\u00e9quipe, \u00e9tape par \u00e9tape"], [6923, "Regret : ne pas avoir staff\u00e9 plus t\u00f4t"], [6983, "Recruter : faire du volume, des crit\u00e8res durs"], [7024, "Ses droits divis\u00e9s par cinq en un an"], [7079, "Un programmateur remplac\u00e9 et tu d\u00e9gages"], [7089, "Une communaut\u00e9 peut se retourner d'un coup"], [7117, "Garder un job : l'industrie est instable"], [7186, "La sous-\u00e9dition : son revenu le plus rentable"], [7213, "Administrer des catalogues d'\u00e9diteurs \u00e9trangers"], [7279, "Le tube Stereo Love qui l'a blind\u00e9"], [7333, "Administrer pr\u00e8s de 5 000 \u0153uvres"], [7374, "Un revenu r\u00e9current \u00e0 peu d'efforts"], [7408, "La paie des intermittents comme business"], [7455, "Le studio en \u00e9cosyst\u00e8me ferm\u00e9"], [7479, "Cr\u00e9dit d'imp\u00f4t phono et subventions"], [7512, "Tout reconstruire en un an : connaissance"], [7556, "1 000 \u00e0 2 000 appels par mois"], [7573, "Les appels : ce qu'il n'a jamais d\u00e9l\u00e9gu\u00e9"], [7585, "Un travail ingrat mais payant"], [7614, "Lo\u00efc choqu\u00e9 par le nombre d'appels"], [7657, "Vendre le merch en se d\u00e9pla\u00e7ant"], [7691, "On trouve toujours une fa\u00e7on de vendre"], [7704, "Tous les mod\u00e8les exigent de l'implication"], [7741, "Devenir distributeur : dur mais payant"], [7773, "Le booking : tr\u00e8s dur, puis \u00e7a roule"], [7803, "Les artistes : rien de pire que de percer"], [7833, "Le succ\u00e8s qui te crame sans t'en rendre compte"], [7845, "Le succ\u00e8s, comme un mariage, tu ne le vis pas"], [7893, "Double platine et deux semaines aux Maldives"], [7932, "S'ennuyer au paradis des Maldives"], [7971, "Pourquoi c'\u00e9taient ses meilleures vacances"], [8012, "On met 10 ans \u00e0 percer du jour au lendemain"], [8045, "Question : garder la motivation sans succ\u00e8s"], [8067, "Garder la motivation par la vision"], [8098, "Parler de parcours plut\u00f4t que de carri\u00e8re"], [8156, "L'exercice des titres de Michael Jackson"], [8238, "200 titres, mais peu retenus"], [8276, "Sizzla et ses 2 000 morceaux"], [8346, "Peu de tubes, beaucoup de titres oubli\u00e9s"], [8366, "15 ans \u00e0 gal\u00e9rer avant d'exploser"], [8394, "Chaque sortie est une \u00e9tape du parcours"], [8456, "Proposer ne suffit pas : le marketing"], [8468, "La boucle d'auto-am\u00e9lioration qui finit par payer"], [8487, "S\u00e9parer l'artistique et le business"], [8533, "On cr\u00e9e par besoin, pas pour un retour"], [8551, "Le mindset de John Travolta sur ses \u00e9checs"], [8623, "Soldat Louis : vivre longtemps gr\u00e2ce \u00e0 la fan base"], [8718, "Trouver l'alignement avec le public"], [8736, "Bien d\u00e9ployer un titre qui prend"], [8771, "L'industrie a chang\u00e9, se mettre \u00e0 jour"], [8819, "La radio n'est plus le pilier d'avant"], [8878, "Tout part d\u00e9sormais du digital"], [8889, "Les concerts resteront libres : fin de session"]];
+
+var frame = document.getElementById('vimeoPlayer');
+
+function fmt(s){ var m = Math.floor(s/60), x = s%60; return m + ':' + (x<10?'0':'') + x; }
+
+function seek(sec){
+  if (!frame || !frame.contentWindow) return;
+  try {
+    frame.contentWindow.postMessage(JSON.stringify({method:'setCurrentTime', value: sec}), '*');
+    frame.contentWindow.postMessage(JSON.stringify({method:'play'}), '*');
+  } catch(e){}
+  var top = frame.getBoundingClientRect().top + window.pageYOffset - 20;
+  window.scrollTo({top: top < 0 ? 0 : top, behavior:'smooth'});
+}
+
+(function(){
+  var host = document.getElementById('chlist');
+  if (!host) return;
+  CH.forEach(function(c){
+    var b = document.createElement('button');
+    var t = document.createElement('b'); t.textContent = fmt(c[0]);
+    var s = document.createElement('span'); s.textContent = c[1];
+    b.appendChild(t); b.appendChild(s);
+    b.addEventListener('click', function(){ seek(c[0]); });
+    host.appendChild(b);
+  });
+})();
+
+(function(){
+  document.querySelectorAll('.tc').forEach(function(el){
+    var parts = el.textContent.split(/(\d+:\d{2})/);
+    if (parts.length < 2) return;
+    el.textContent = '';
+    parts.forEach(function(p){
+      if (/^\d+:\d{2}$/.test(p)) {
+        var mm = p.split(':');
+        var sec = parseInt(mm[0],10)*60 + parseInt(mm[1],10);
+        var btn = document.createElement('button');
+        btn.className = 'seek'; btn.textContent = p;
+        btn.addEventListener('click', function(){ seek(sec); });
+        el.appendChild(btn);
+      } else {
+        el.appendChild(document.createTextNode(p));
+      }
+    });
+  });
+})();
+
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  document.getElementById('progress').style.width = p + '%';
+});
+
+document.querySelectorAll('.chk li').forEach(function(li){
+  li.addEventListener('click', function(){ li.classList.toggle('done'); });
+});
+
+(function(){
+  var total = document.querySelectorAll('.qz').length, answered = 0, good = 0;
+  document.querySelectorAll('.qz').forEach(function(qz){
+    var g = parseInt(qz.getAttribute('data-g'), 10);
+    var opts = qz.querySelectorAll('.opt');
+    var fb = qz.querySelector('.fb');
+    opts.forEach(function(opt, i){
+      opt.addEventListener('click', function(){
+        if (qz.classList.contains('answered')) return;
+        qz.classList.add('answered');
+        answered++;
+        if (i === g) { opt.classList.add('good'); good++; }
+        else { opt.classList.add('bad'); opts[g].classList.add('good'); }
+        fb.classList.add('show');
+        if (answered === total) {
+          var sc = document.getElementById('score');
+          sc.textContent = 'Score : ' + good + ' / ' + total + (good === total ? ' — parfait.' : ' — relisez les chapitres concernés.');
+          sc.classList.add('show');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

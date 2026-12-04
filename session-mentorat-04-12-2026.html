@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session de mentorat — 4 décembre 2026 : visibilité, prospection booking et automatisation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#6C3AED; --primary-dark:#4C1D95; --primary-light:#EDE9FE;
+  --accent:#F59E0B; --accent-light:#FEF3C7;
+  --success:#10B981; --success-light:#D1FAE5;
+  --danger:#EF4444; --danger-light:#FEE2E2;
+  --info:#3B82F6; --info-light:#DBEAFE;
+  --ink:#1A1523; --muted:#5B5670; --line:#E7E4EF; --bg:#FAF9FC; --card:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(108,58,237,.12);z-index:999}
+#progress{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .1s linear}
+.wrap{max-width:940px;margin:0 auto;padding-inline:20px}
+
+.hero{background:linear-gradient(140deg,#3B1D80 0%,#6C3AED 55%,#8B5CF6 100%);color:#fff;padding-block:60px 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{content:"";position:absolute;left:-60px;bottom:-120px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.05)}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:700;margin-bottom:14px;position:relative;z-index:2}
+.hero .sub{font-size:17px;opacity:.92;max-width:690px;position:relative;z-index:2}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:2}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:10px;font-size:13.5px;font-weight:500}
+
+/* LECTEUR */
+.player-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:-32px;position:relative;z-index:6;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.vid{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chx{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#FBFAFE}
+.chx summary{cursor:pointer;padding:12px 16px;font-weight:650;font-size:14.5px;color:var(--primary-dark);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chx summary::-webkit-details-marker{display:none}
+.chx summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+.chx[open] summary::before{content:"▾ "}
+.chx summary em{font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}
+.chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:2px;max-height:330px;overflow-y:auto;padding:0 10px 12px}
+.chlist button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;line-height:1.45;transition:background .12s}
+.chlist button:hover{background:var(--primary-light);color:var(--primary-dark)}
+.chlist b{flex-shrink:0;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;min-width:54px}
+button.seek{background:var(--primary-light);border:1px solid #DDD3FA;color:var(--primary-dark);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;cursor:pointer;font-variant-numeric:tabular-nums;transition:all .12s}
+button.seek:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.player-wrap + .toc{margin-top:26px}
+
+.toc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:-32px;position:relative;z-index:5;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.toc h2{font-family:'Space Grotesk',sans-serif;font-size:18px;margin-bottom:16px;color:var(--primary-dark)}
+.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+.toc li{counter-increment:toc}
+.toc a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;font-size:14.5px;transition:background .15s}
+.toc a:hover{background:var(--primary-light);color:var(--primary-dark)}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--primary);font-size:13px;flex-shrink:0;padding-top:1px}
+
+section.chap{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+section.chap>.bar{height:5px;background:var(--primary)}
+.chap[data-c="a"]>.bar{background:var(--accent)} .chap[data-c="g"]>.bar{background:var(--success)}
+.chap[data-c="b"]>.bar{background:var(--info)} .chap[data-c="r"]>.bar{background:var(--danger)}
+.chead{padding:26px 28px 0;display:flex;gap:14px;align-items:center}
+.cnum{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.chap[data-c="a"] .cnum{background:var(--accent-light);color:#92400E}
+.chap[data-c="g"] .cnum{background:var(--success-light);color:#065F46}
+.chap[data-c="b"] .cnum{background:var(--info-light);color:#1E40AF}
+.chap[data-c="r"] .cnum{background:var(--danger-light);color:#991B1B}
+.chead h2{font-family:'Space Grotesk',sans-serif;font-size:22px;line-height:1.25;font-weight:700}
+.tc{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-top:3px}
+.cbody{padding:18px 28px 28px}
+.cbody p{margin-bottom:14px}
+.cbody h3{font-family:'Space Grotesk',sans-serif;font-size:16.5px;margin:22px 0 10px;color:var(--primary-dark)}
+.cbody ul,.cbody ol{margin:0 0 14px 20px}
+.cbody li{margin-bottom:7px}
+strong{font-weight:650;color:#2D2540}
+em.q{font-style:italic;color:#413655}
+
+.box{border-radius:12px;padding:16px 18px;margin:18px 0;border-left:4px solid;font-size:15px}
+.box .bt{display:block;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child{margin-bottom:0}
+.b-key{background:var(--primary-light);border-color:var(--primary)} .b-key .bt{color:var(--primary-dark)}
+.b-warn{background:var(--accent-light);border-color:var(--accent)} .b-warn .bt{color:#92400E}
+.b-tip{background:var(--success-light);border-color:var(--success)} .b-tip .bt{color:#065F46}
+.b-info{background:var(--info-light);border-color:var(--info)} .b-info .bt{color:#1E40AF}
+.b-danger{background:var(--danger-light);border-color:var(--danger)} .b-danger .bt{color:#991B1B}
+
+.tbl{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+thead th{background:var(--primary);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13.5px}
+tbody td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#FBFAFE}
+
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.pc>div{border-radius:12px;padding:16px 18px;font-size:14.5px}
+.pc .ok{background:var(--success-light);border:1px solid #A7F3D0}
+.pc .ko{background:var(--danger-light);border:1px solid #FECACA}
+.pc h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.pc .ok h4{color:#065F46} .pc .ko h4{color:#991B1B}
+.pc ul{margin:0 0 0 18px} .pc li{margin-bottom:5px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.card{background:#FBFAFE;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:6px;color:var(--primary-dark)}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.stat h4{font-size:22px;font-family:'Space Grotesk',sans-serif}
+
+.tl{list-style:none;margin:18px 0;padding-left:26px;border-left:2px dashed var(--line)}
+.tl li{position:relative;margin-bottom:16px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 2px var(--primary-light)}
+.tl b{display:block;font-family:'Space Grotesk',sans-serif;color:var(--primary-dark)}
+
+details{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#FBFAFE}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;color:var(--primary-dark);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+details[open] summary::before{content:"▾ "}
+details .dc{padding:0 18px 16px;font-size:14.5px}
+
+.pull{margin:22px 0;padding:20px 24px;border-radius:14px;background:linear-gradient(120deg,#2D1B69,#4C1D95);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.45;font-weight:600}
+.pull span{display:block;margin-top:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;opacity:.7;letter-spacing:.03em}
+
+.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+.faq>.bar{height:5px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.faqhead{padding:26px 28px 0}
+.faqhead h2{font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--primary-dark)}
+.faqhead p{color:var(--muted);font-size:15px;margin-top:4px}
+.faqbody{padding:18px 28px 28px}
+.faqcat{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.faqcat:first-child{margin-top:6px}
+.qa{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:#FDFCFF}
+.qa .q{background:linear-gradient(90deg,var(--primary-light),#F6F3FF);padding:13px 18px;font-weight:650;color:var(--primary-dark);font-size:15.5px;display:flex;gap:10px}
+.qa .q span{flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.qa .a{padding:15px 18px;font-size:15px}
+.qa .a p{margin-bottom:10px} .qa .a p:last-child{margin-bottom:0}
+
+.plan{background:linear-gradient(140deg,#0F172A,#1E1B4B);color:#fff;border-radius:18px;padding:30px 28px;margin-top:26px}
+.plan h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:8px}
+.plan>p{opacity:.8;margin-bottom:20px;font-size:15px}
+.phase{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:22px 0 10px}
+.phase:first-of-type{margin-top:0}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:11px;margin-bottom:9px;font-size:15px;cursor:pointer;transition:background .15s}
+.chk li:hover{background:rgba(255,255,255,.09)}
+.chk .bx{flex-shrink:0;width:20px;height:20px;border:2px solid rgba(255,255,255,.4);border-radius:6px;margin-top:3px;display:grid;place-items:center;font-size:13px;font-weight:700;color:transparent}
+.chk li.done .bx{background:var(--success);border-color:var(--success);color:#fff}
+.chk li.done .tx{opacity:.5;text-decoration:line-through}
+.chk .tx b{display:block;font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;margin-top:26px}
+.quiz h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:6px;color:var(--primary-dark)}
+.quiz>p{color:var(--muted);margin-bottom:22px;font-size:15px}
+.qz{margin-bottom:24px;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+.qz:last-of-type{border-bottom:none}
+.qz .qt{font-weight:650;margin-bottom:12px;font-size:15.5px}
+.opt{display:block;width:100%;text-align:left;background:#FBFAFE;border:1.5px solid var(--line);border-radius:10px;padding:11px 15px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:14.5px;color:var(--ink);transition:all .15s}
+.opt:hover{border-color:var(--primary);background:var(--primary-light)}
+.opt.good{background:var(--success-light);border-color:var(--success);font-weight:600}
+.opt.bad{background:var(--danger-light);border-color:var(--danger)}
+.fb{display:none;margin-top:10px;padding:12px 15px;border-radius:10px;font-size:14.5px;background:var(--info-light);border-left:4px solid var(--info)}
+.fb.show{display:block}
+.score{margin-top:20px;padding:16px;border-radius:12px;background:var(--primary-light);text-align:center;font-weight:650;color:var(--primary-dark);display:none}
+.score.show{display:block}
+
+footer{text-align:center;padding-block:40px 50px;color:var(--muted);font-size:14px}
+footer b{color:var(--primary-dark);font-family:'Space Grotesk',sans-serif}
+
+@media(max-width:640px){
+  .pc{grid-template-columns:1fr}
+  .chead,.faqhead{padding:22px 18px 0} .cbody,.faqbody{padding:16px 18px 22px}
+  .toc{padding:22px 18px} .plan,.quiz{padding:24px 18px}
+  .hero h1{font-size:27px} .pull{font-size:17px;padding:18px}
+  .player-wrap{padding:14px} .chlist{grid-template-columns:1fr;max-height:280px}
+}
+@media print{
+  .progress-wrap{display:none} body{background:#fff}
+  section.chap,.toc,.quiz,.faq{box-shadow:none;break-inside:avoid}
+  .opt{display:none}
+  .vid{display:none} .player-wrap{box-shadow:none;margin-top:20px}
+  .chlist{max-height:none;overflow:visible} .chlist button{padding:3px 0}
+  button.seek{background:none;border:0;padding:0;color:var(--primary-dark)}
+}
+</style>
+</head>
+
+<body>
+<div class="progress-wrap"><div id="progress"></div></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">Session de mentorat · 4 décembre 2026</div>
+    <h1>Visibilité, prospection booking<br>et automatisation</h1>
+    <p class="sub">Une session de mentorat privée de deux heures et demie, en partage d'écran, qui passe du diagnostic à l'exécution. Au programme : prendre en main une plateforme de gestion de droits (import du catalogue SACEM, Spotify et SPPF, droits dormants, adhésions), diagnostiquer une chute de visibilité sur les réseaux (lire ses stats Meta, distinguer un bannissement d'une simple baisse mécanique après un pic), ré-exploiter une vidéo virale par variations, puis une vraie masterclass d'écriture : construire un email de prospection booking qui accroche (slippery slide, preuve sociale, A/B test), bâtir sa base de contacts avec l'IA, la paramétrer dans un auto-répondeur, et enfin tout automatiser via une clé API.</p>
+    <div class="meta">
+      <span>⏱ 2 h 20</span>
+      <span>🎙 Tarik Hamiche</span>
+      <span>👤 Mentorat privé</span>
+      <span>📌 164 chapitres</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="player-wrap">
+  <div class="vid">
+    <iframe id="vimeoPlayer"
+      src="https://player.vimeo.com/video/1252613541?h=a9d0871e00"
+      title="Session de mentorat du 4 décembre 2026"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <details class="chx" id="chx">
+    <summary><span>Les 164 chapitres de la session</span><em>Cliquez un chapitre pour y aller</em></summary>
+    <div class="chlist" id="chlist"></div>
+  </details>
+</div>
+
+<nav class="toc">
+  <h2>Au programme</h2>
+  <ol>
+    <li><a href="#s1">Comment lire ce support</a></li>
+    <li><a href="#s2">Prendre en main sa plateforme de droits</a></li>
+    <li><a href="#s3">Diagnostiquer une chute de visibilité</a></li>
+    <li><a href="#s4">Ré-exploiter une vidéo virale</a></li>
+    <li><a href="#s5">L'email de prospection booking</a></li>
+    <li><a href="#s6">La psychologie de l'accroche</a></li>
+    <li><a href="#s7">Construire sa base de contacts avec l'IA</a></li>
+    <li><a href="#s8">Paramétrer l'envoi et mesurer</a></li>
+    <li><a href="#s9">Automatiser toute la chaîne</a></li>
+  </ol>
+</nav>
+
+<section class="chap" id="s1" data-c="a">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">1</div>
+    <div><h2>Comment lire ce support</h2><div class="tc">00:00 — 00:15</div></div>
+  </div>
+  <div class="cbody">
+    <p>Cette session est un <b>mentorat privé en partage d'écran</b> : un accompagnement individuel qui alterne diagnostic, conseil et manipulation en direct. Ce qui suit n'est pas un cours linéaire, mais le fil réel d'une séance de travail, réorganisé pour en tirer les méthodes réutilisables.</p>
+
+    <div class="box b-info">
+      <span class="bt">Ce que ce support ne contient pas</span>
+      <p>Les personnes accompagnées ne sont pas nommées : <b>ni prénoms, ni nom de projet, ni coordonnées, ni données personnelles</b> ne sont repris. Les exemples ont été généralisés.</p>
+      <p>Les montants, outils et réglages sont des <b>repères donnés à l'oral</b> : chaque cas se vérifie selon sa propre situation.</p>
+    </div>
+
+    <div class="box b-key">
+      <span class="bt">Le fil de la session</span>
+      <p>Trois temps : <b>l'outillage</b> (plateforme de droits), <b>le diagnostic</b> (chute de visibilité, ré-exploitation de contenu), puis <b>l'exécution</b> (email de prospection, base de contacts, envoi et automatisation).</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s2" data-c="b">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">2</div>
+    <div><h2>Prendre en main sa plateforme de droits</h2><div class="tc">02:00 — 16:00</div></div>
+  </div>
+  <div class="cbody">
+    <p>La séance s'ouvre sur la prise en main d'une plateforme de gestion de droits et d'administration (type Music Secure). L'essentiel n'est pas l'interface, mais <b>ce qu'un recoupement de données permet de récupérer</b>.</p>
+
+    <div class="box b-key">
+      <span class="bt">Importer et recouper</span>
+      <p>On importe son <b>catalogue SACEM</b>, ses <b>sorties depuis Spotify</b> (avec les UPC et ISRC) et son catalogue <b>SPPF</b>. La plateforme recoupe alors les trois sources pour montrer <b>où des droits sont déposés d'un côté mais pas de l'autre</b>.</p>
+    </div>
+
+    <div class="box b-tip">
+      <span class="bt">Les droits dormants</span>
+      <p>Ce recoupement révèle les <b>droits dormants</b> : des œuvres déclarées en SACEM et en droits voisins mais pas partout, donc des sommes qui n'ont jamais été réclamées. S'y ajoutent la génération automatique des <b>contrats et bulletins de déclaration</b>, les demandes d'aides et les <b>adhésions</b> (ADAMI, SPEDIDAM, etc.) faites directement depuis l'outil.</p>
+    </div>
+
+    <div class="box b-info">
+      <span class="bt">Débloquer les fonctions</span>
+      <p>Les fonctionnalités s'ouvrent une fois le profil complété et <b>au moins un mandat de représentation signé</b> ; un appel d'onboarding guide la mise en route.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s3" data-c="r">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">3</div>
+    <div><h2>Diagnostiquer une chute de visibilité</h2><div class="tc">16:00 — 38:00</div></div>
+  </div>
+  <div class="cbody">
+    <p>Le constat apporté en séance : les réseaux « diminuent », surtout Facebook, avec des désabonnements et presque aucun nouvel abonné. La méthode consiste à <b>écarter les fausses pistes une à une</b>.</p>
+
+    <div class="box b-warn">
+      <span class="bt">Ce que ce n'est pas</span>
+      <p>Pas l'algorithme (il a changé en début d'année, l'impact aurait été immédiat) ; <b>pas un bannissement</b> — l'onglet <em class="q">Qualité du compte</em> de Meta Business Suite affiche « aucune infraction, aucune restriction ». Le rappel sur la monétisation non configurée n'a aucun lien.</p>
+    </div>
+
+    <div class="box b-key">
+      <span class="bt">Ce que c'est : une baisse mécanique</span>
+      <p>En étendant la période des stats sur plusieurs mois, l'explication saute aux yeux : un <b>pic de visibilité massif en été</b> (une vidéo à plusieurs millions de vues), suivi d'un reflux mécanique. Les <b>vues baissent, pas les abonnés</b>. Ce n'est « ni bien ni mal, c'est une suite logique ».</p>
+    </div>
+
+    <div class="box b-tip">
+      <span class="bt">La bonne lecture des stats</span>
+      <p>Toujours comparer sur une <b>fenêtre assez large</b> : une baisse de 88 % sur 28 jours après un buzz est normale. Et continuer de produire au même rythme (les réels restent le format de prédilection) en visant un nouveau mouvement.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s4" data-c="g">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">4</div>
+    <div><h2>Ré-exploiter une vidéo virale</h2><div class="tc">38:00 — 46:00</div></div>
+  </div>
+  <div class="cbody">
+    <p>Puisqu'un format a déjà cartonné, la vraie question est : comment le <b>réexploiter sans le copier bêtement</b> ?</p>
+
+    <div class="box b-key">
+      <span class="bt">Garder le concept, changer le décor</span>
+      <p>On conserve le <b>ressort émotionnel</b> (ici, une chute inattendue qui retourne le cerveau) et on fait varier le contexte : version <b>Noël</b>, version hiver, un autre lieu (voiture, train, avion), un clin d'œil à l'actualité, l'entrée de <b>nouveaux personnages</b>. En période de fêtes, l'algo relaie davantage les contenus saisonniers.</p>
+    </div>
+
+    <div class="box b-tip">
+      <span class="bt">Le secret : tout tester</span>
+      <p>« Assumez-le direct. Ça passe, ça passe ; ça ne passe pas, vous dégagez. » Un concept qui a eu un fort impact mérite plusieurs déclinaisons — <b>ce serait dommage de le laisser mourir sur une seule vidéo</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s5" data-c="b">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">5</div>
+    <div><h2>L'email de prospection booking</h2><div class="tc">46:00 — 58:00</div></div>
+  </div>
+  <div class="cbody">
+    <p>Objectif suivant : décrocher des dates en démarchant de petites salles et festivals. Le cœur de la séance devient une <b>réécriture collaborative</b> d'un email de prospection à froid.</p>
+
+    <div class="box b-key">
+      <span class="bt">Le bon angle : le risque du programmateur</span>
+      <p>L'email ne parle pas de l'artiste, mais du <b>programmateur</b> : « Programmer un groupe peu connu, c'est un pari risqué pour lui. » On met de l'empathie — « les centaines d'artistes qui vous contactent ne réalisent pas à quel point c'est risqué pour vous » — avant de proposer quoi que ce soit.</p>
+    </div>
+
+    <div class="box b-warn">
+      <span class="bt">Chaque ligne doit amener la suivante</span>
+      <p>La règle est le <b>slippery slide effect</b> : la première ligne doit donner envie de lire la deuxième, et ainsi de suite. On <b>raccourcit sans perdre l'essence</b> : combiner trois lignes en une, idéalement sous forme de question, pour que le lecteur « n'ait pas peur de lire jusqu'au bout ».</p>
+    </div>
+
+    <div class="pull">« La première phrase d'un email de prospection à froid doit vraiment avoir de l'impact. »<span>Tout se joue sur l'accroche et sur l'objet.</span></div>
+  </div>
+</section>
+
+<section class="chap" id="s6" data-c="a">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">6</div>
+    <div><h2>La psychologie de l'accroche</h2><div class="tc">63:00 — 80:00</div></div>
+  </div>
+  <div class="cbody">
+    <p>Une fois l'email rédigé, chaque choix est justifié par un <b>mécanisme psychologique</b>.</p>
+
+    <h3>Les leviers de l'accroche</h3>
+    <ul>
+      <li><b>Écrire comme on parle</b> : la plupart des gens n'aiment pas lire ; un ton conversationnel s'assimile plus vite.</li>
+      <li><b>Ouvrir une boucle</b> avec une question dès le départ, avec une pointe de verbe cru qui accroche le cerveau.</li>
+      <li><b>Une « faute » volontaire</b> (un présent là où on attendrait un passé) pour faire relire la phrase deux fois.</li>
+      <li><b>Le mot « extrait »</b> plutôt que « vidéo » : il promet quelque chose de court, donc facile à cliquer.</li>
+      <li><b>Un titre honorifique</b> dans la signature (« rédacteur en chef » plutôt que « rédacteur ») pour pousser à la réponse.</li>
+      <li><b>La preuve sociale en PS</b> (« nos vidéos cumulent plus de X millions de vues ») : le post-scriptum est la ligne la plus lue d'un email, l'endroit où placer l'appel à l'action.</li>
+    </ul>
+
+    <div class="box b-warn">
+      <span class="bt">Le ton dépend de l'avatar</span>
+      <p>La vulgarité maîtrisée fonctionne dans un milieu où « tout le monde parle comme ça » et prend le <b>contrepied du corporate</b>. Mais selon la cible (élus, salles conventionnées), elle peut heurter : d'où l'intérêt d'un <b>A/B test</b> avec une variante forte mais non vulgaire.</p>
+    </div>
+
+    <div class="box b-tip">
+      <span class="bt">Mesurer sur trois axes</span>
+      <p>On teste sur <b>100 contacts d'abord</b> et on mesure : <b>1) la délivrabilité</b> (l'email arrive-t-il ?), <b>2) l'ouverture</b> (c'est l'objet qui travaille), <b>3) le clic</b> (l'accroche est bonne si le lien est cliqué). Repère : <b>plus de 25 % d'ouverture à froid, c'est excellent</b> ; pour débuter, 2 à 4 % de clics est déjà une bonne moyenne.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s7" data-c="g">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">7</div>
+    <div><h2>Construire sa base de contacts avec l'IA</h2><div class="tc">80:00 — 103:00</div></div>
+  </div>
+  <div class="cbody">
+    <p>Place à la pratique : bâtir la base de salles à démarcher avec l'IA, méthodiquement.</p>
+
+    <div class="box b-key">
+      <span class="bt">Le prompt en deux temps</span>
+      <p>On ne demande pas 100 salles d'un coup : <b>d'abord 10</b>, pour vérifier que l'IA construit la base au bon format. On précise les <b>champs voulus</b> (prénom, nom, email, téléphone, nom de la salle) et on exige <b>deux ou trois références d'artistes proches</b> de son univers, pour ne pas démarcher à vide.</p>
+    </div>
+
+    <div class="box b-tip">
+      <span class="bt">Cibler les salles « faciles »</span>
+      <p>On demande de <b>prioriser les salles qui programment massivement de nouveaux artistes</b> : plus faciles à convaincre, plus à l'écoute. Mieux vaut des cibles accessibles pour bien tester la prospection que des contacts prestigieux qui n'ouvriront pas.</p>
+    </div>
+
+    <div class="box b-info">
+      <span class="bt">La recherche approfondie</span>
+      <p>Pour chaque contact, on demande à l'IA une <b>recherche web approfondie</b> (page Facebook, site, blog du lieu) afin de trouver le <b>bon email</b> plutôt qu'une adresse générique. On peut <b>déployer plusieurs agents en parallèle</b> pour accélérer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s8" data-c="b">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">8</div>
+    <div><h2>Paramétrer l'envoi et mesurer</h2><div class="tc">103:00 — 138:00</div></div>
+  </div>
+  <div class="cbody">
+    <p>La base prête, on la fait partir proprement depuis un auto-répondeur (type Brevo).</p>
+
+    <div class="box b-key">
+      <span class="bt">Un email qui ressemble à un vrai email</span>
+      <p>Le secret de la délivrabilité : que le message <b>ressemble le plus possible à un email normal envoyé depuis Gmail</b> — texte aligné à gauche, police courante (<b>Arial 12</b>), pas de design « campagne ». On <b>s'envoie toujours un test</b>, car l'aperçu de l'éditeur ne correspond pas à ce qui est reçu.</p>
+    </div>
+
+    <div class="box b-tip">
+      <span class="bt">Le texte d'aperçu</span>
+      <p>Ce qui s'affiche avant l'ouverture (le <em class="q">preview</em>) se travaille : on peut reprendre l'objet, ou le <b>laisser vide</b> pour mesurer la seule force de l'objet. Les espaces ne suffisent pas à le vider — <b>trois points de suspension</b> font l'affaire.</p>
+    </div>
+
+    <div class="box b-warn">
+      <span class="bt">Envoyer par petits lots</span>
+      <p>Importer le CSV, créer une liste, <b>retirer les contacts déjà connus</b>, puis envoyer par <b>lots de 20 à 25</b>, en espaçant, et <b>sans dépasser 100 par semaine</b> au début — le temps de mesurer le taux de rebond. Sur neuf emails, les stats ne veulent rien dire : il faut en envoyer une bonne centaine avant de juger.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s9" data-c="g">
+  <div class="bar"></div>
+  <div class="chead">
+    <div class="cnum">9</div>
+    <div><h2>Automatiser toute la chaîne</h2><div class="tc">138:00 — 140:00</div></div>
+  </div>
+  <div class="cbody">
+    <p>Tout ce qui a été fait à la main peut être confié à l'IA.</p>
+
+    <div class="box b-key">
+      <span class="bt">Une clé API et c'est parti</span>
+      <p>En ouvrant une session dans un environnement de code et en donnant à l'IA une <b>clé API</b> (de l'auto-répondeur) plus la base, on lui fait <b>importer les contacts et lancer l'envoi</b>. On peut ensuite lui demander : <b>« Analyse les stats d'ouverture du lot 1 et fais-moi un compte rendu. »</b></p>
+    </div>
+
+    <div class="box b-tip">
+      <span class="bt">Les prochaines étapes</span>
+      <p>Enchaîner les lots, suivre les statistiques, et transmettre un premier retour dès les premières ouvertures — sans se fier aux chiffres d'un trop petit envoi.</p>
+    </div>
+  </div>
+</section>
+
+<div class="faq">
+  <div class="bar"></div>
+  <div class="faqhead">
+    <h2>Questions / Réponses</h2>
+    <p>Les points traités pendant la session, regroupés par thème — généralisés, sans noms propres.</p>
+  </div>
+  <div class="faqbody">
+
+    <div class="faqcat">Plateforme de droits</div>
+    <div class="qa"><div class="q"><span>Q1.</span>Que permet de recouper une plateforme de gestion de droits ?</div><div class="a"><p>Elle croise le <strong>catalogue SACEM, les sorties Spotify et le catalogue SPPF</strong> pour montrer où une œuvre est déposée d'un côté mais pas de l'autre.</p></div></div>
+    <div class="qa"><div class="q"><span>Q2.</span>C'est quoi des droits dormants ?</div><div class="a"><p>Des <strong>sommes jamais réclamées</strong>, faute d'avoir déclaré une œuvre partout (SACEM, droits voisins, plateformes). Le recoupement les fait apparaître.</p></div></div>
+    <div class="qa"><div class="q"><span>Q3.</span>Comment débloquer toutes les fonctions ?</div><div class="a"><p>En complétant son profil et en signant <strong>au moins un mandat de représentation</strong> ; un appel d'onboarding guide la mise en route.</p></div></div>
+
+    <div class="faqcat">Visibilité et réseaux</div>
+    <div class="qa"><div class="q"><span>Q4.</span>Mes vues chutent : est-ce un bannissement ?</div><div class="a"><p>Rarement. On le vérifie dans <strong>Qualité du compte</strong> (Meta Business Suite). « Aucune infraction, aucune restriction » = pas de ban.</p></div></div>
+    <div class="qa"><div class="q"><span>Q5.</span>Alors pourquoi ça baisse ?</div><div class="a"><p>Le plus souvent, c'est <strong>mécanique</strong> : après un gros pic (une vidéo virale), le reflux est normal. Les vues baissent, pas forcément les abonnés.</p></div></div>
+    <div class="qa"><div class="q"><span>Q6.</span>Comment bien lire ses stats ?</div><div class="a"><p>Sur une <strong>fenêtre large</strong> (plusieurs mois) : une baisse de 88 % sur 28 jours après un buzz n'a rien d'alarmant.</p></div></div>
+    <div class="qa"><div class="q"><span>Q7.</span>Faut-il refaire une vidéo qui a buzzé ?</div><div class="a"><p>Oui, mais <strong>recontextualisée</strong> (Noël, autre lieu, nouveaux personnages). On garde le ressort émotionnel, on change le décor.</p></div></div>
+
+    <div class="faqcat">Email de prospection</div>
+    <div class="qa"><div class="q"><span>Q8.</span>Quel angle pour démarcher un programmateur ?</div><div class="a"><p>Parler de <strong>son risque</strong> à lui : « programmer un inconnu est un pari risqué ». On met de l'empathie avant toute proposition.</p></div></div>
+    <div class="qa"><div class="q"><span>Q9.</span>C'est quoi le slippery slide effect ?</div><div class="a"><p>Chaque ligne doit <strong>donner envie de lire la suivante</strong>. On raccourcit et on ouvre une boucle, idéalement par une question.</p></div></div>
+    <div class="qa"><div class="q"><span>Q10.</span>Pourquoi une pointe de vulgarité ?</div><div class="a"><p>Un verbe cru <strong>accroche le cerveau</strong> et prend le contrepied du ton corporate. À adapter à la cible, via un A/B test si besoin.</p></div></div>
+    <div class="qa"><div class="q"><span>Q11.</span>Où mettre la preuve sociale ?</div><div class="a"><p>En <strong>PS</strong> : c'est la ligne la plus lue d'un email, l'endroit idéal pour un chiffre fort et l'appel à l'action.</p></div></div>
+    <div class="qa"><div class="q"><span>Q12.</span>Comment signer ?</div><div class="a"><p>Plutôt <strong>deux prénoms</strong> qu'un nom de groupe inconnu (le prénom crée plus de lien), avec un titre qui pousse à la réponse.</p></div></div>
+
+    <div class="faqcat">Mesure et base de contacts</div>
+    <div class="qa"><div class="q"><span>Q13.</span>Quels indicateurs suivre ?</div><div class="a"><p>Trois : <strong>délivrabilité, taux d'ouverture, taux de clic</strong>. Plus de 25 % d'ouverture à froid, c'est excellent.</p></div></div>
+    <div class="qa"><div class="q"><span>Q14.</span>Comment construire sa base avec l'IA ?</div><div class="a"><p>Demander <strong>d'abord 10 contacts</strong> pour valider le format, préciser les champs et exiger des références d'artistes proches.</p></div></div>
+    <div class="qa"><div class="q"><span>Q15.</span>Comment trouver le bon email ?</div><div class="a"><p>Faire faire à l'IA une <strong>recherche web approfondie</strong> (Facebook, site, blog du lieu) plutôt que de se contenter d'une adresse générique.</p></div></div>
+    <div class="qa"><div class="q"><span>Q16.</span>Quelles cibles viser en premier ?</div><div class="a"><p>Les salles qui <strong>programment beaucoup de nouveaux artistes</strong> : plus faciles à convaincre, idéales pour tester.</p></div></div>
+
+    <div class="faqcat">Envoi et automatisation</div>
+    <div class="qa"><div class="q"><span>Q17.</span>Comment assurer la délivrabilité ?</div><div class="a"><p>Que l'email <strong>ressemble à un vrai email Gmail</strong> : texte à gauche, Arial 12, pas de design campagne. Et toujours s'envoyer un test.</p></div></div>
+    <div class="qa"><div class="q"><span>Q18.</span>À quel rythme envoyer ?</div><div class="a"><p>Par <strong>lots de 20 à 25</strong>, espacés, sans dépasser 100 par semaine au début, le temps de mesurer le taux de rebond.</p></div></div>
+    <div class="qa"><div class="q"><span>Q19.</span>Le texte d'aperçu, on en fait quoi ?</div><div class="a"><p>On peut le <strong>laisser vide</strong> (ou mettre trois points de suspension) pour mesurer la seule force de l'objet.</p></div></div>
+    <div class="qa"><div class="q"><span>Q20.</span>Peut-on tout automatiser ?</div><div class="a"><p>Oui : avec une <strong>clé API</strong> et la base, l'IA importe les contacts, lance les envois et analyse ensuite les statistiques.</p></div></div>
+
+  </div>
+</div>
+
+<div class="plan">
+  <h2>Plan d'action</h2>
+  <p>Cochez au fur et à mesure. Quatre phases qui suivent la logique de la session : outiller, diagnostiquer, écrire, puis envoyer et mesurer.</p>
+
+  <div class="phase">Phase 1 — Outiller</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Import</b>Importer son catalogue SACEM, ses sorties Spotify et son catalogue SPPF dans sa plateforme de droits</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Droits dormants</b>Lancer le recoupement pour repérer les œuvres non déclarées partout et récupérer les sommes</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Adhésions</b>Faire ses adhésions (ADAMI, SPEDIDAM…) et signer un premier mandat pour débloquer les fonctions</span></li>
+  </ul>
+
+  <div class="phase">Phase 2 — Diagnostiquer</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Qualité du compte</b>Vérifier dans Meta Business Suite qu'il n'y a ni infraction ni restriction avant de s'inquiéter</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Fenêtre large</b>Lire ses stats sur plusieurs mois pour distinguer une baisse mécanique d'un vrai problème</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Ré-exploiter</b>Reprendre un format viral en le recontextualisant (saison, lieu, personnages) et tester plusieurs variantes</span></li>
+  </ul>
+
+  <div class="phase">Phase 3 — Écrire l'email</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Angle</b>Parler du risque du programmateur, pas de soi ; ouvrir par une question qui accroche</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Slippery slide</b>Raccourcir pour que chaque ligne amène la suivante ; soigner l'objet par-dessus tout</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Preuve sociale</b>Placer un chiffre fort en PS et signer avec deux prénoms plutôt qu'un nom inconnu</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>A/B test</b>Prévoir une variante moins vulgaire selon la cible</span></li>
+  </ul>
+
+  <div class="phase">Phase 4 — Envoyer et mesurer</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Base IA</b>Demander d'abord 10 contacts au bon format, avec recherche web approfondie et références d'artistes</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Email naturel</b>Mettre en forme un email qui ressemble à un vrai Gmail (Arial 12, aligné à gauche) et s'envoyer un test</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Lots</b>Envoyer par lots de 20-25, sans dépasser 100 par semaine, et suivre les trois taux (délivrabilité, ouverture, clic)</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Automatiser</b>Confier l'import, l'envoi et l'analyse des stats à l'IA via une clé API</span></li>
+  </ul>
+</div>
+
+<div class="quiz">
+  <h2>Quiz — 8 questions</h2>
+  <p>Pour vérifier que les méthodes de la session sont bien assimilées.</p>
+
+  <div class="qz" data-g="2">
+    <p class="qt">1. À quoi sert le recoupement de données dans une plateforme de droits ?</p>
+    <div class="opt">À publier automatiquement sa musique sur les plateformes</div>
+    <div class="opt">À remplacer la SACEM</div>
+    <div class="opt">À repérer les droits dormants, déposés d'un côté mais pas de l'autre</div>
+    <div class="fb">En croisant catalogue SACEM, sorties Spotify et catalogue SPPF, la plateforme montre où une œuvre est déclarée d'un côté mais pas de l'autre — donc des sommes jamais réclamées.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">2. Mes vues chutent brutalement sur Facebook. Premier réflexe ?</p>
+    <div class="opt">Conclure à un shadow ban et tout arrêter</div>
+    <div class="opt">Vérifier l'onglet « Qualité du compte » et lire les stats sur une fenêtre large</div>
+    <div class="opt">Relancer immédiatement une campagne publicitaire</div>
+    <div class="fb">On vérifie d'abord « Qualité du compte » (aucune infraction = pas de ban), puis on étend la période des stats sur plusieurs mois : une chute après un gros pic est mécanique, pas un problème.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">3. Comment ré-exploiter une vidéo qui a buzzé ?</p>
+    <div class="opt">Garder le concept et le recontextualiser (saison, lieu, personnages)</div>
+    <div class="opt">Reposter exactement la même, à l'identique</div>
+    <div class="opt">Ne jamais y revenir pour ne pas lasser</div>
+    <div class="fb">On conserve le ressort émotionnel qui a marché et on fait varier le décor (version Noël, autre lieu, nouveaux personnages). Un bon concept mérite plusieurs déclinaisons testées.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">4. Quel angle adopter dans un email de prospection booking ?</p>
+    <div class="opt">Lister ses propres mérites artistiques</div>
+    <div class="opt">Mettre la pression avec une offre limitée</div>
+    <div class="opt">Parler du risque que prend le programmateur à programmer un inconnu</div>
+    <div class="fb">L'email parle du programmateur, pas de l'artiste : « programmer un groupe peu connu est un pari risqué pour vous ». On crée de l'empathie avant toute proposition.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">5. C'est quoi le slippery slide effect ?</p>
+    <div class="opt">Envoyer le même email plusieurs fois jusqu'à réponse</div>
+    <div class="opt">Chaque ligne doit donner envie de lire la suivante</div>
+    <div class="opt">Glisser des liens cachés dans l'email</div>
+    <div class="fb">La première ligne amène la deuxième, et ainsi de suite. On raccourcit et on ouvre une boucle (souvent une question) pour que le lecteur n'ait pas peur de lire jusqu'au bout.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">6. Où placer la preuve sociale dans l'email ?</p>
+    <div class="opt">En PS, la ligne la plus lue d'un email</div>
+    <div class="opt">Dans l'objet, pour être vu en premier</div>
+    <div class="opt">Nulle part, ça fait vantard</div>
+    <div class="fb">Le post-scriptum est la ligne la plus lue d'un email : c'est là qu'on place un chiffre fort (« plus de X millions de vues ») et l'appel à l'action.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">7. Quel taux d'ouverture est excellent à froid ?</p>
+    <div class="opt">Plus de 5 %</div>
+    <div class="opt">Plus de 10 %</div>
+    <div class="opt">Plus de 25 %</div>
+    <div class="fb">À froid, dépasser 25 % d'ouverture est excellent. Pour débuter, 2 à 4 % de clics est déjà une bonne moyenne. On mesure sur trois axes : délivrabilité, ouverture, clic.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">8. Comment assurer la délivrabilité d'un email de prospection ?</p>
+    <div class="opt">Le rendre le plus graphique possible, avec un beau design campagne</div>
+    <div class="opt">Qu'il ressemble à un vrai email Gmail (texte à gauche, Arial 12) et s'envoyer un test</div>
+    <div class="opt">Envoyer 1 000 emails d'un coup pour aller vite</div>
+    <div class="fb">Un email naturel, qui ressemble à un message envoyé depuis Gmail, passe mieux qu'une campagne design. On s'envoie toujours un test, et on envoie par petits lots (20-25, max 100/semaine) pour surveiller le rebond.</div>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="wrap">
+    <p><b>Producteur à Succès</b> — Session de mentorat du 4 décembre 2026</p>
+    <p>164 chapitres · 9 sections · 20 questions-réponses · plan d'action en 4 phases</p>
+    <p>Les personnes accompagnées ne sont pas nommées : ni prénoms, ni nom de projet, ni coordonnées ne sont repris. Les montants, outils et réglages sont des repères donnés à l'oral, pas des avis professionnels : chaque cas se vérifie selon sa propre situation.</p>
+  </div>
+</footer>
+<script>
+var CH = [[15, "Ouverture de la session de mentorat"], [69, "\u00c9margement plut\u00f4t que logs Zoom"], [102, "Un cadeau pour bien d\u00e9marrer"], [178, "Un compte Music Secure \u00e0 vie offert"], [261, "Cr\u00e9er le bon : le pack label complet"], [311, "Cr\u00e9er son compte sur l'espace membre"], [418, "Appliquer le code promo \u00e0 l'abonnement"], [598, "Valider l'abonnement \u00e0 vie"], [719, "R\u00e9server l'appel d'onboarding"], [739, "D\u00e9bloquer les fonctions via un mandat"], [837, "Importer son catalogue SACEM"], [844, "Importer ses sorties depuis Spotify"], [896, "Recouper SACEM, plateformes et SPPF"], [917, "Rep\u00e9rer ses droits dormants"], [936, "Cr\u00e9dits, contrats et d\u00e9clarations auto"], [960, "Faire ses adh\u00e9sions depuis la plateforme"], [1010, "Point de la semaine : les r\u00e9seaux"], [1016, "Une impression de chute sur les r\u00e9seaux"], [1034, "Facebook : surtout des d\u00e9sabonnements"], [1049, "La technique du follow and follow"], [1081, "Insta repart, Facebook stagne"], [1139, "Le pr\u00e9c\u00e9dent du compte Insta bloqu\u00e9"], [1228, "Une centaine d'abonn\u00e9s perdus"], [1261, "Des pics de visibilit\u00e9 irr\u00e9guliers"], [1278, "Pourquoi ce n'est pas l'algorithme"], [1288, "Les r\u00e9els, format roi sur Facebook"], [1303, "Black Friday, No\u00ebl : des causes organiques"], [1331, "Un vrai changement d'algo serait brutal"], [1357, "Mesurer la baisse de nouveaux abonn\u00e9s"], [1414, "Lire les chiffres sur 28 jours"], [1450, "\u00c9carter une cause publicitaire"], [1480, "Un gros pic de vues en septembre"], [1495, "Ouvrir Meta Business Suite"], [1534, "V\u00e9rifier l'usage de sa musique"], [1578, "Chercher l'onglet Qualit\u00e9 du compte"], [1798, "Verdict : aucune infraction, aucun ban"], [1826, "Le rappel mon\u00e9tisation \u00e0 ignorer"], [1859, "La baisse m\u00e9canique apr\u00e8s un pic"], [1903, "Ouvrir les statistiques d\u00e9taill\u00e9es"], [2000, "Les vues baissent, pas les abonn\u00e9s"], [2040, "\u00c9tendre la p\u00e9riode pour voir le pic"], [2098, "Un pic monstrueux, puis le reflux"], [2161, "Pas de shadow ban : un tsunami d'\u00e9t\u00e9"], [2229, "M\u00eame tendance c\u00f4t\u00e9 Instagram"], [2266, "Continuer et viser un nouveau buzz"], [2341, "Faut-il refaire la vid\u00e9o virale ?"], [2349, "Refaire dans un autre contexte"], [2402, "Recontextualiser pour No\u00ebl"], [2428, "Tester des variantes du concept"], [2579, "Garder le concept, changer le lieu"], [2672, "Le secret : tout tester"], [2699, "Ce que le cerveau adore : la surprise"], [2730, "Faire entrer de nouveaux personnages"], [2763, "Ne pas laisser mourir un bon concept"], [2807, "Objectif suivant : d\u00e9crocher des dates"], [2822, "Cibler des petites salles avec de l'\u00e9coute"], [2838, "Retravailler le premier mail"], [2915, "L'angle : le risque pour le programmateur"], [2947, "Montrer qu'on comprend le programmateur"], [3052, "Soigner la premi\u00e8re phrase \u00e0 froid"], [3140, "Jouer sur le pari risqu\u00e9"], [3165, "Un objet d'email qui accroche"], [3178, "Le slippery slide effect"], [3214, "Raccourcir sans perdre l'essence"], [3326, "Combiner les premi\u00e8res lignes en une"], [3416, "R\u00e9\u00e9crire l'accroche en direct"], [3546, "Laisser venir l'id\u00e9e"], [3772, "Soumettre le mail \u00e0 relecture"], [3879, "\u00c9crire comme on parle"], [3899, "Ouvrir une boucle d\u00e8s la question"], [3901, "Une pointe de vulgarit\u00e9 qui accroche"], [3939, "Une faute volontaire pour faire relire"], [3964, "Le mot \u00ab extrait \u00bb \u00e9veille la curiosit\u00e9"], [3980, "Un titre honorifique dans la signature"], [4012, "Pourquoi cette structure fonctionne"], [4074, "Signer en nom d'artiste ou de personnes"], [4122, "Deux pr\u00e9noms cr\u00e9ent plus de lien"], [4170, "Ajouter une preuve sociale en PS"], [4210, "Le PS, la ligne la plus lue"], [4259, "Placer son appel \u00e0 l'action en PS"], [4279, "Le ressenti : un ton conversationnel"], [4311, "Le blocage sur la vulgarit\u00e9"], [4338, "Pourquoi une formule crue marque"], [4441, "Adapter le ton \u00e0 la cible"], [4466, "Tout d\u00e9pend de l'avatar vis\u00e9"], [4525, "Fuir le ton corporate"], [4565, "Pr\u00e9voir un A/B test sur le ton"], [4582, "Un mot fort sans \u00eatre vulgaire"], [4623, "Le culot qui finit par payer"], [4682, "Tester sur 100 contacts d'abord"], [4710, "Mesurer sur trois axes"], [4744, "25 % d'ouverture \u00e0 froid, c'est excellent"], [4768, "Lire le taux de clic sur les ouvreurs"], [4804, "Les rep\u00e8res r\u00e9alistes pour d\u00e9buter"], [4822, "Passer \u00e0 la pratique : construire la base"], [4837, "Choisir un auto-r\u00e9pondeur"], [4878, "Commencer par constituer la base"], [4920, "La m\u00e9thode : 100 contacts puis mesurer"], [4968, "D\u00e9finir la cible : salles et festivals"], [5005, "Petites salles jusqu'\u00e0 500 places"], [5021, "Fixer sa zone g\u00e9ographique"], [5052, "Le prompt : d'abord 10 pour valider"], [5089, "D\u00e9finir les champs voulus"], [5103, "Exiger des r\u00e9f\u00e9rences d'artistes proches"], [5117, "Pr\u00e9ciser qui vous \u00eates \u00e0 l'IA"], [5168, "Prioriser les salles faciles \u00e0 convaincre"], [5253, "Lancer sur les 10 premi\u00e8res"], [5406, "D\u00e9ployer plusieurs agents en parall\u00e8le"], [5476, "Cr\u00e9er la campagne dans Brevo"], [5642, "La balle f\u00e9tiche rapport\u00e9e de New York"], [5798, "V\u00e9rifier les salles propos\u00e9es"], [5838, "Demander une recherche web approfondie"], [5881, "Trouver le bon contact via les r\u00e9seaux"], [5911, "Affiner avec ses artistes de r\u00e9f\u00e9rence"], [5956, "Relancer avec dix agents"], [5986, "Confirmer ou corriger la s\u00e9lection"], [6083, "Pourquoi viser d'abord des cibles faciles"], [6130, "V\u00e9rifier la d\u00e9livrabilit\u00e9 du domaine"], [6173, "Quand l'IA bute sur Facebook"], [6278, "Concevoir l'email"], [6315, "Ressembler \u00e0 un email Gmail normal"], [6325, "Caler l'alignement \u00e0 gauche"], [6412, "Toujours s'envoyer un test"], [6420, "Ne pas oublier le vrai lien EPK"], [6464, "L'aper\u00e7u ment : tester en vrai"], [6487, "Ajouter le PS de preuve sociale"], [6548, "Mettre un chiffre qui fait autorit\u00e9"], [6661, "Choisir le bon chiffre de vues"], [6682, "D\u00e9clencher le clic de la derni\u00e8re chance"], [6733, "Soigner la mise en forme du chiffre"], [6751, "Choisir une police d'email courante"], [6777, "Arial 12, la valeur s\u00fbre"], [6862, "R\u00e9gler les espacements"], [6959, "Un \u00ab bonjour \u00bb discret pour la politesse"], [7028, "D\u00e9tail : pas de majuscule apr\u00e8s deux points"], [7041, "Attention \u00e0 ne pas envoyer le test"], [7110, "R\u00e9cup\u00e9rer la base pr\u00e9par\u00e9e par l'IA"], [7146, "Proc\u00e9der par petits lots"], [7177, "Pas plus de 100 envois par semaine"], [7190, "Exporter la base au format Brevo"], [7207, "Passer outre l'avertissement de l'IA"], [7270, "Importer le CSV dans Brevo"], [7330, "Mapper les colonnes import\u00e9es"], [7409, "Ne garder que les champs utiles"], [7453, "Cr\u00e9er la liste Booking Lot 1"], [7513, "Retirer les contacts d\u00e9j\u00e0 connus"], [7574, "300 mails par jour sans abonnement"], [7623, "Payer pour retirer le logo Brevo"], [7786, "La facturation \u00e9lectronique obligatoire"], [7820, "Ce qu'impose la r\u00e9forme e-invoicing"], [7890, "Ajouter les destinataires \u00e0 la campagne"], [7938, "Le texte d'aper\u00e7u, ce qui s'affiche avant"], [7985, "Ne pas ouvrir son propre test"], [8058, "Laisser l'aper\u00e7u vide pour tester l'objet"], [8143, "Pourquoi les espaces ne suffisent pas"], [8155, "Trois points de suspension dans l'aper\u00e7u"], [8226, "Programmer l'envoi"], [8235, "\u00c0 quelle heure envoyer ?"], [8281, "Encha\u00eener les lots de 20-25"], [8306, "Suivre les statistiques d'envoi"], [8327, "Tout automatiser via une cl\u00e9 API"], [8352, "Faire analyser les stats par l'IA"], [8371, "Cl\u00f4ture et prochaines \u00e9tapes"], [8393, "Attendre ~100 envois pour juger"]];
+
+var frame = document.getElementById('vimeoPlayer');
+
+function fmt(s){ var m = Math.floor(s/60), x = s%60; return m + ':' + (x<10?'0':'') + x; }
+
+function seek(sec){
+  if (!frame || !frame.contentWindow) return;
+  try {
+    frame.contentWindow.postMessage(JSON.stringify({method:'setCurrentTime', value: sec}), '*');
+    frame.contentWindow.postMessage(JSON.stringify({method:'play'}), '*');
+  } catch(e){}
+  var top = frame.getBoundingClientRect().top + window.pageYOffset - 20;
+  window.scrollTo({top: top < 0 ? 0 : top, behavior:'smooth'});
+}
+
+(function(){
+  var host = document.getElementById('chlist');
+  if (!host) return;
+  CH.forEach(function(c){
+    var b = document.createElement('button');
+    var t = document.createElement('b'); t.textContent = fmt(c[0]);
+    var s = document.createElement('span'); s.textContent = c[1];
+    b.appendChild(t); b.appendChild(s);
+    b.addEventListener('click', function(){ seek(c[0]); });
+    host.appendChild(b);
+  });
+})();
+
+(function(){
+  document.querySelectorAll('.tc').forEach(function(el){
+    var parts = el.textContent.split(/(\d+:\d{2})/);
+    if (parts.length < 2) return;
+    el.textContent = '';
+    parts.forEach(function(p){
+      if (/^\d+:\d{2}$/.test(p)) {
+        var mm = p.split(':');
+        var sec = parseInt(mm[0],10)*60 + parseInt(mm[1],10);
+        var btn = document.createElement('button');
+        btn.className = 'seek'; btn.textContent = p;
+        btn.addEventListener('click', function(){ seek(sec); });
+        el.appendChild(btn);
+      } else {
+        el.appendChild(document.createTextNode(p));
+      }
+    });
+  });
+})();
+
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  document.getElementById('progress').style.width = p + '%';
+});
+
+document.querySelectorAll('.chk li').forEach(function(li){
+  li.addEventListener('click', function(){ li.classList.toggle('done'); });
+});
+
+(function(){
+  var total = document.querySelectorAll('.qz').length, answered = 0, good = 0;
+  document.querySelectorAll('.qz').forEach(function(qz){
+    var g = parseInt(qz.getAttribute('data-g'), 10);
+    var opts = qz.querySelectorAll('.opt');
+    var fb = qz.querySelector('.fb');
+    opts.forEach(function(opt, i){
+      opt.addEventListener('click', function(){
+        if (qz.classList.contains('answered')) return;
+        qz.classList.add('answered');
+        answered++;
+        if (i === g) { opt.classList.add('good'); good++; }
+        else { opt.classList.add('bad'); opts[g].classList.add('good'); }
+        fb.classList.add('show');
+        if (answered === total) {
+          var sc = document.getElementById('score');
+          sc.textContent = 'Score : ' + good + ' / ' + total + (good === total ? ' — parfait.' : ' — relisez les chapitres concernés.');
+          sc.classList.add('show');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

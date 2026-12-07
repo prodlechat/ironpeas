@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session individuelle — 7 décembre 2026 : droits voisins, booking et statuts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#6C3AED; --primary-dark:#4C1D95; --primary-light:#EDE9FE;
+  --accent:#F59E0B; --accent-light:#FEF3C7;
+  --success:#10B981; --success-light:#D1FAE5;
+  --danger:#EF4444; --danger-light:#FEE2E2;
+  --info:#3B82F6; --info-light:#DBEAFE;
+  --ink:#1A1523; --muted:#5B5670; --line:#E7E4EF; --bg:#FAF9FC; --card:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(108,58,237,.12);z-index:999}
+#progress{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .1s linear}
+.wrap{max-width:940px;margin:0 auto;padding-inline:20px}
+
+.hero{background:linear-gradient(140deg,#3B1D80 0%,#6C3AED 55%,#8B5CF6 100%);color:#fff;padding-block:60px 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{content:"";position:absolute;left:-60px;bottom:-120px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.05)}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:700;margin-bottom:14px;position:relative;z-index:2}
+.hero .sub{font-size:17px;opacity:.92;max-width:690px;position:relative;z-index:2}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:2}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:10px;font-size:13.5px;font-weight:500}
+
+/* LECTEUR */
+.player-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:-32px;position:relative;z-index:6;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.vid{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chx{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#FBFAFE}
+.chx summary{cursor:pointer;padding:12px 16px;font-weight:650;font-size:14.5px;color:var(--primary-dark);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chx summary::-webkit-details-marker{display:none}
+.chx summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+.chx[open] summary::before{content:"▾ "}
+.chx summary em{font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}
+.chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:2px;max-height:330px;overflow-y:auto;padding:0 10px 12px}
+.chlist button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;line-height:1.45;transition:background .12s}
+.chlist button:hover{background:var(--primary-light);color:var(--primary-dark)}
+.chlist b{flex-shrink:0;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;min-width:54px}
+button.seek{background:var(--primary-light);border:1px solid #DDD3FA;color:var(--primary-dark);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;cursor:pointer;font-variant-numeric:tabular-nums;transition:all .12s}
+button.seek:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.player-wrap + .toc{margin-top:26px}
+
+.toc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:-32px;position:relative;z-index:5;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.toc h2{font-family:'Space Grotesk',sans-serif;font-size:18px;margin-bottom:16px;color:var(--primary-dark)}
+.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+.toc li{counter-increment:toc}
+.toc a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;font-size:14.5px;transition:background .15s}
+.toc a:hover{background:var(--primary-light);color:var(--primary-dark)}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--primary);font-size:13px;flex-shrink:0;padding-top:1px}
+
+section.chap{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+section.chap>.bar{height:5px;background:var(--primary)}
+.chap[data-c="a"]>.bar{background:var(--accent)} .chap[data-c="g"]>.bar{background:var(--success)}
+.chap[data-c="b"]>.bar{background:var(--info)} .chap[data-c="r"]>.bar{background:var(--danger)}
+.chead{padding:26px 28px 0;display:flex;gap:14px;align-items:center}
+.cnum{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.chap[data-c="a"] .cnum{background:var(--accent-light);color:#92400E}
+.chap[data-c="g"] .cnum{background:var(--success-light);color:#065F46}
+.chap[data-c="b"] .cnum{background:var(--info-light);color:#1E40AF}
+.chap[data-c="r"] .cnum{background:var(--danger-light);color:#991B1B}
+.chead h2{font-family:'Space Grotesk',sans-serif;font-size:22px;line-height:1.25;font-weight:700}
+.tc{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-top:3px}
+.cbody{padding:18px 28px 28px}
+.cbody p{margin-bottom:14px}
+.cbody h3{font-family:'Space Grotesk',sans-serif;font-size:16.5px;margin:22px 0 10px;color:var(--primary-dark)}
+.cbody ul,.cbody ol{margin:0 0 14px 20px}
+.cbody li{margin-bottom:7px}
+strong{font-weight:650;color:#2D2540}
+em.q{font-style:italic;color:#413655}
+
+.box{border-radius:12px;padding:16px 18px;margin:18px 0;border-left:4px solid;font-size:15px}
+.box .bt{display:block;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child{margin-bottom:0}
+.b-key{background:var(--primary-light);border-color:var(--primary)} .b-key .bt{color:var(--primary-dark)}
+.b-warn{background:var(--accent-light);border-color:var(--accent)} .b-warn .bt{color:#92400E}
+.b-tip{background:var(--success-light);border-color:var(--success)} .b-tip .bt{color:#065F46}
+.b-info{background:var(--info-light);border-color:var(--info)} .b-info .bt{color:#1E40AF}
+.b-danger{background:var(--danger-light);border-color:var(--danger)} .b-danger .bt{color:#991B1B}
+
+.tbl{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+thead th{background:var(--primary);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13.5px}
+tbody td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#FBFAFE}
+
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.pc>div{border-radius:12px;padding:16px 18px;font-size:14.5px}
+.pc .ok{background:var(--success-light);border:1px solid #A7F3D0}
+.pc .ko{background:var(--danger-light);border:1px solid #FECACA}
+.pc h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.pc .ok h4{color:#065F46} .pc .ko h4{color:#991B1B}
+.pc ul{margin:0 0 0 18px} .pc li{margin-bottom:5px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.card{background:#FBFAFE;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:6px;color:var(--primary-dark)}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.stat h4{font-size:22px;font-family:'Space Grotesk',sans-serif}
+
+.tl{list-style:none;margin:18px 0;padding-left:26px;border-left:2px dashed var(--line)}
+.tl li{position:relative;margin-bottom:16px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 2px var(--primary-light)}
+.tl b{display:block;font-family:'Space Grotesk',sans-serif;color:var(--primary-dark)}
+
+details{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#FBFAFE}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;color:var(--primary-dark);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+details[open] summary::before{content:"▾ "}
+details .dc{padding:0 18px 16px;font-size:14.5px}
+
+.pull{margin:22px 0;padding:20px 24px;border-radius:14px;background:linear-gradient(120deg,#2D1B69,#4C1D95);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.45;font-weight:600}
+.pull span{display:block;margin-top:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;opacity:.7;letter-spacing:.03em}
+
+.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+.faq>.bar{height:5px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.faqhead{padding:26px 28px 0}
+.faqhead h2{font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--primary-dark)}
+.faqhead p{color:var(--muted);font-size:15px;margin-top:4px}
+.faqbody{padding:18px 28px 28px}
+.faqcat{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.faqcat:first-child{margin-top:6px}
+.qa{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:#FDFCFF}
+.qa .q{background:linear-gradient(90deg,var(--primary-light),#F6F3FF);padding:13px 18px;font-weight:650;color:var(--primary-dark);font-size:15.5px;display:flex;gap:10px}
+.qa .q span{flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.qa .a{padding:15px 18px;font-size:15px}
+.qa .a p{margin-bottom:10px} .qa .a p:last-child{margin-bottom:0}
+
+.plan{background:linear-gradient(140deg,#0F172A,#1E1B4B);color:#fff;border-radius:18px;padding:30px 28px;margin-top:26px}
+.plan h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:8px}
+.plan>p{opacity:.8;margin-bottom:20px;font-size:15px}
+.phase{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:22px 0 10px}
+.phase:first-of-type{margin-top:0}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:11px;margin-bottom:9px;font-size:15px;cursor:pointer;transition:background .15s}
+.chk li:hover{background:rgba(255,255,255,.09)}
+.chk .bx{flex-shrink:0;width:20px;height:20px;border:2px solid rgba(255,255,255,.4);border-radius:6px;margin-top:3px;display:grid;place-items:center;font-size:13px;font-weight:700;color:transparent}
+.chk li.done .bx{background:var(--success);border-color:var(--success);color:#fff}
+.chk li.done .tx{opacity:.5;text-decoration:line-through}
+.chk .tx b{display:block;font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;margin-top:26px}
+.quiz h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:6px;color:var(--primary-dark)}
+.quiz>p{color:var(--muted);margin-bottom:22px;font-size:15px}
+.qz{margin-bottom:24px;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+.qz:last-of-type{border-bottom:none}
+.qz .qt{font-weight:650;margin-bottom:12px;font-size:15.5px}
+.opt{display:block;width:100%;text-align:left;background:#FBFAFE;border:1.5px solid var(--line);border-radius:10px;padding:11px 15px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:14.5px;color:var(--ink);transition:all .15s}
+.opt:hover{border-color:var(--primary);background:var(--primary-light)}
+.opt.good{background:var(--success-light);border-color:var(--success);font-weight:600}
+.opt.bad{background:var(--danger-light);border-color:var(--danger)}
+.fb{display:none;margin-top:10px;padding:12px 15px;border-radius:10px;font-size:14.5px;background:var(--info-light);border-left:4px solid var(--info)}
+.fb.show{display:block}
+.score{margin-top:20px;padding:16px;border-radius:12px;background:var(--primary-light);text-align:center;font-weight:650;color:var(--primary-dark);display:none}
+.score.show{display:block}
+
+footer{text-align:center;padding-block:40px 50px;color:var(--muted);font-size:14px}
+footer b{color:var(--primary-dark);font-family:'Space Grotesk',sans-serif}
+
+@media(max-width:640px){
+  .pc{grid-template-columns:1fr}
+  .chead,.faqhead{padding:22px 18px 0} .cbody,.faqbody{padding:16px 18px 22px}
+  .toc{padding:22px 18px} .plan,.quiz{padding:24px 18px}
+  .hero h1{font-size:27px} .pull{font-size:17px;padding:18px}
+  .player-wrap{padding:14px} .chlist{grid-template-columns:1fr;max-height:280px}
+}
+@media print{
+  .progress-wrap{display:none} body{background:#fff}
+  section.chap,.toc,.quiz,.faq{box-shadow:none;break-inside:avoid}
+  .opt{display:none}
+  .vid{display:none} .player-wrap{box-shadow:none;margin-top:20px}
+  .chlist{max-height:none;overflow:visible} .chlist button{padding:3px 0}
+  button.seek{background:none;border:0;padding:0;color:var(--primary-dark)}
+}
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div id="progress"></div></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">Session individuelle · 7 décembre 2026</div>
+    <h1>Droits voisins, booking<br>et choix de statut</h1>
+    <p class="sub">Deux heures d'accompagnement individuel pour quelqu'un qui veut se lancer dans le booking et structurer son activité. La session déroule d'abord les fondamentaux des droits — SCPP ou SPPF pour le producteur, ADAMI et SPEDIDAM pour l'artiste, répartition des droits d'auteur, rôle réel de l'éditeur, contrat de cession et d'édition, ISWC et ISRC, durée des droits et domaine public — puis bascule sur le métier de booker : construire ses deux réseaux (artistes et organisateurs), pitcher sans exclusivité avec une grille éthique, réseauter vraiment (méthode Tapie, groupements, CSE, agences événementielles, salons comme le BIS), choisir entre micro-entreprise et société, et comprendre les frais déductibles. Elle se clôt sur la différence beatmaker / producteur et la préparation de l'examen de certification.</p>
+    <div class="meta">
+      <span>⏱ 1 h 41</span>
+      <span>🎙 Tarik Hamiche</span>
+      <span>👤 Session individuelle</span>
+      <span>📌 184 chapitres</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="player-wrap">
+  <div class="vid">
+    <iframe id="vimeoPlayer"
+      src="https://player.vimeo.com/video/1253216146?h=212b6e7398"
+      title="Session individuelle du 7 décembre 2026"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <details class="chx" id="chx">
+    <summary><span>Les 184 chapitres de la session</span><em>Cliquez un chapitre pour y aller</em></summary>
+    <div class="chlist" id="chlist"></div>
+  </details>
+</div>
+
+<nav class="toc">
+  <h2>Au programme</h2>
+  <ol>
+    <li><a href="#s1">Comment lire ce support</a></li>
+    <li><a href="#s2">SCPP ou SPPF : les droits voisins du producteur</a></li>
+    <li><a href="#s3">ADAMI et SPEDIDAM : les droits voisins de l'artiste</a></li>
+    <li><a href="#s4">Répartir les droits d'auteur et comprendre l'éditeur</a></li>
+    <li><a href="#s5">Le contrat de cession et d'édition</a></li>
+    <li><a href="#s6">Devenir booker : le métier d'intermédiaire</a></li>
+    <li><a href="#s7">Bâtir son réseau d'artistes</a></li>
+    <li><a href="#s8">Bâtir son réseau de clients</a></li>
+    <li><a href="#s9">Avec qui travailler : l'humain d'abord</a></li>
+    <li><a href="#s10">ISWC et ISRC : les deux cartes d'identité</a></li>
+    <li><a href="#s11">Fin de formation et certification</a></li>
+    <li><a href="#s12">Durée des droits et domaine public</a></li>
+    <li><a href="#s13">Micro-entreprise ou société</a></li>
+    <li><a href="#s14">Agences, salons et travail à distance</a></li>
+    <li><a href="#s15">Beatmaker ou producteur</a></li>
+  </ol>
+</nav>
+
+<section class="chap" id="s1" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">1</div><div><h2>Comment lire ce support</h2><div class="tc">00:00 — 04:41</div></div></div>
+  <div class="cbody">
+    <p>Cette session est un <b>accompagnement individuel</b> : une suite de réponses aux questions d'une personne qui veut se lancer, surtout dans le booking. Le cadre est posé d'emblée : « Cette session, elle est faite pour toi. »</p>
+    <div class="box b-info">
+      <span class="bt">Ce que ce support ne contient pas</span>
+      <p>La personne accompagnée n'est pas nommée (ni prénom, ni région, ni contacts cités). Les exemples sont généralisés, et les points juridiques ou fiscaux sont des <b>repères donnés à l'oral</b>, à vérifier auprès de l'organisme concerné ou d'un professionnel.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s2" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">2</div><div><h2>SCPP ou SPPF : les droits voisins du producteur</h2><div class="tc">04:41 — 10:16</div></div></div>
+  <div class="cbody">
+    <p>Les deux sociétés gèrent les <b>droits voisins du producteur</b>. Nées dans les années 1980 — la SCPP côté majors, la SPPF côté indépendants — elles se distinguaient sur trois points.</p>
+    <div class="box b-key">
+      <span class="bt">Trois différences, aujourd'hui gommées</span>
+      <p><b>1) Le taux de retenue</b> (jadis ~10 % contre ~6 %, aujourd'hui alignés autour de 6 %). <b>2) Le conseil d'administration</b> (majors contre indés ; depuis 2021, des indés y siègent côté SCPP, mais souvent affiliés majors). <b>3) L'ADN</b> (pro-major contre pro-indépendant) — le seul qui demeure.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Le conseil pratique</span>
+      <p>Au fond, les deux font la même chose et se sont bien digitalisées. <b>Appelle les deux, teste les interfaces</b>, vois comment tu es reçu. On ne peut être représenté que par <b>un seul</b> organisme (même si des morceaux peuvent exister des deux côtés).</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s3" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">3</div><div><h2>ADAMI et SPEDIDAM : les droits voisins de l'artiste</h2><div class="tc">10:16 — 11:26</div></div></div>
+  <div class="cbody">
+    <p>Côté artiste-interprète, c'est l'inverse : <b>il faut être aux deux.</b></p>
+    <div class="box b-key">
+      <span class="bt">Deux rôles complémentaires</span>
+      <p>L'<b>ADAMI</b> administre les droits de l'<b>artiste principal</b> ; la <b>SPEDIDAM</b> accrédite le <b>musicien d'accompagnement</b> (chœurs, instrument, même sur ses propres titres). Il y a donc de l'argent à prendre des deux côtés — l'ADAMI payant souvent mieux.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s4" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">4</div><div><h2>Répartir les droits d'auteur et comprendre l'éditeur</h2><div class="tc">11:26 — 16:07</div></div></div>
+  <div class="cbody">
+    <p>Pour une œuvre inédite à plusieurs auteurs, <b>il n'y a aucune règle imposée</b> : chacun décide. Une méthode qui marche souvent entre habitués : partager à <b>parts égales entre tous les présents</b>, car ça s'équilibre dans le temps.</p>
+    <div class="box b-tip">
+      <span class="bt">En one-shot, cadrer avant le studio</span>
+      <p>Définir des règles claires, quitte à ajuster selon qui fait quoi — et le faire <b>avant de mettre un pied en studio</b>, ou au plus tard avant de se quitter.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">L'éditeur prend sa part</span>
+      <p>Par convention, un éditeur demande <b>50 % des parts</b> : la clé de répartition se divise d'autant. C'est négociable (c'est un ayant droit comme un autre). Surtout, un <b>bon</b> éditeur travaille vraiment — réseautage, recherche d'opportunités, financement, administration, claiming — et se repère à ses réseaux pros (SNEP, Merlin…). Beaucoup s'improvisent éditeurs sans rien apporter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s5" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">5</div><div><h2>Le contrat de cession et d'édition</h2><div class="tc">16:07 — 22:52</div></div></div>
+  <div class="cbody">
+    <p>C'est le contrat par lequel on <b>cède à un éditeur le droit de représenter et d'exploiter une œuvre</b>. Il est très favorable à l'éditeur : on cède un pouvoir ferme et irrévocable, en général pour <b>toute la durée du copyright et pour le monde</b>.</p>
+    <div class="box b-key">
+      <span class="bt">L'intérêt, quand ça marche</span>
+      <p>Un titre qui dort peut, bien placé, générer énormément : « de zéro à un million de droits ». L'intérêt est <b>financier, de visibilité, parfois stratégique</b> (une synchro sur la bonne pub peut ouvrir d'autres portes).</p>
+    </div>
+    <div class="box b-danger">
+      <span class="bt">Le risque, quand on signe mal</span>
+      <p>Un titre peut se retrouver <b>enfermé dans un catalogue</b> qui ne le travaille pas : on ne peut plus l'arranger ni s'auto-sampler sans autorisation. L'atout : sur un contrat isolé, <b>au pire on ne perd qu'une œuvre</b> — mais pas la mauvaise.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s6" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">6</div><div><h2>Devenir booker : le métier d'intermédiaire</h2><div class="tc">22:52 — 26:34</div></div></div>
+  <div class="cbody">
+    <p>Le cachet, c'est le <b>prix fixé pour la prestation</b>, payé par <b>l'organisateur</b>. Le booker est un <b>intermédiaire entre un artiste et un organisateur</b> : il vend l'artiste à un prix, le paie moins cher (charges comprises), et garde la <b>marge différentielle</b>.</p>
+    <div class="box b-key">
+      <span class="bt">Deux réseaux à construire</span>
+      <p>Pour réussir, il faut bâtir <b>deux réseaux</b> : d'un côté des artistes à potentiel commercial, de l'autre des clients (organisateurs). C'est le cœur du métier.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s7" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">7</div><div><h2>Bâtir son réseau d'artistes</h2><div class="tc">26:34 — 29:55</div></div></div>
+  <div class="cbody">
+    <p>Le bon profil : un artiste <b>déjà amorcé</b> — une fan base naissante, des sorties régulières, une date ou deux, pas encore de booker. Se constituer un <b>petit roster</b>, puis se concentrer sur un ou deux.</p>
+    <div class="box b-key">
+      <span class="bt">Le pitch « sans exclu »</span>
+      <p>« Donne-moi juste l'autorisation de te proposer et évalue mon travail. Si je t'apporte des dates, on continue ; sinon, ça ne t'a rien coûté. » Aucun artiste n'y résiste.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Une grille transparente et éthique</span>
+      <p>Annoncer une commission claire (ex. <b>20 %</b>) et un <b>prix plafond</b> qu'on ne dépasse pas, pour ne pas vendre le même artiste à des prix différents selon le client.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s8" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">8</div><div><h2>Bâtir son réseau de clients</h2><div class="tc">29:55 — 43:24</div></div></div>
+  <div class="cbody">
+    <p>Les meilleurs payeurs : <b>l'État</b> (mairies, régions, ministères, jusqu'à l'Élysée) et les <b>corpos</b> (banques, assurances, grandes entreprises), puis festivals, salles conventionnées et SMAC.</p>
+    <div class="box b-key">
+      <span class="bt">La méthode « Bernard Tapie »</span>
+      <p>Ne pas réseauter uniquement pour vendre : <b>se rendre utile d'abord</b>. Exemple vécu : une newsletter sur le cadre légal de l'événementiel pour entrer en contact avec les mairies, puis, une fois la confiance installée, glisser discrètement ses artistes dans un « top 3 ».</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Groupements, CSE et agences</span>
+      <p>Rejoindre les <b>groupements</b> locaux (quelques dizaines d'euros/an) — le vrai gain, c'est le contact rare qui change tout. Se présenter aux <b>CSE</b> comme un conseiller de confiance. Et viser les <b>agences événementielles</b> : une fois référencé, elles rappellent sans cesse.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Ne pas attendre d'avoir un artiste</span>
+      <p>Prospecter et réseauter <b>dès maintenant</b>, pour qu'au moment où l'artiste est là, il soit facile à placer. Résoudre les problèmes des gens crée une forme de dette qui ouvre les portes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s9" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">9</div><div><h2>Avec qui travailler : l'humain d'abord</h2><div class="tc">43:24 — 49:15</div></div></div>
+  <div class="cbody">
+    <p>Faut-il travailler avec un artiste qu'on n'aime pas, ou un style qui n'est pas le sien ? C'est propre à chacun — mais ici la valeur numéro un, c'est <b>l'humain</b>.</p>
+    <div class="box b-key">
+      <span class="bt">La réputation avant le goût</span>
+      <p>Mieux vaut un artiste moins à son goût mais <b>humainement en or et bon sur scène</b> : ça bâtit la réputation. À l'inverse, une salle irrespectueuse se raye de la base — « je dors tranquille ».</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Pourquoi ça compte</span>
+      <p>Un artiste mal reçu joue mal (comme un sportif), et un mauvais client peut casser une réputation. L'exception : si l'opérationnel, celui avec qui on gère vraiment, est quelqu'un de bien, ça passe.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s10" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">10</div><div><h2>ISWC et ISRC : les deux cartes d'identité</h2><div class="tc">49:15 — 54:29</div></div></div>
+  <div class="cbody">
+    <p>Deux codes à ne pas confondre.</p>
+    <div class="box b-key">
+      <span class="bt">ISRC vs ISWC</span>
+      <p>L'<b>ISRC</b> identifie un <b>enregistrement</b> (le master) : un nouvel enregistrement = un nouvel ISRC. L'<b>ISWC</b> identifie l'<b>œuvre de l'esprit</b> (texte + composition) : il ne change pas, même réenregistrée par un autre interprète.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">La racine unique</span>
+      <p>L'ISWC est <b>la racine qui ne change jamais</b> : à l'étranger (GEMA, etc.), c'est lui qui sert à répartir les droits sans se perdre dans les noms ou les titres en langues différentes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s11" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">11</div><div><h2>Fin de formation et certification</h2><div class="tc">54:29 — 64:03</div></div></div>
+  <div class="cbody">
+    <p>Le déroulé de fin de parcours : valider ses <b>50 heures</b> et viser 100 % de complétion, récupérer les <b>feuilles d'émargement</b> (la preuve en cas de contrôle), remplir un <b>QCM de satisfaction</b> et une évaluation finale.</p>
+    <div class="box b-key">
+      <span class="bt">Un examen balisé</span>
+      <p>Un formulaire sert à préparer un <b>livrable écrit et une présentation</b> à 80 % ; il suffit de les personnaliser et de <b>lire sa présentation à l'oral</b>. Le jury (des formateurs) pose au plus une ou deux questions, préparées d'avance. Un critère clé : avoir <b>comparé deux statuts</b> possibles.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Pourquoi le faire</span>
+      <p>L'examen est volontairement accessible (séquelle de la lutte anti-fraude CPF). L'intérêt : demain, <b>aides et subventions pourraient être conditionnées</b> à une formation certifiante. Après, le suivi continue à vie (Zoom, WhatsApp).</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s12" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">12</div><div><h2>Durée des droits et domaine public</h2><div class="tc">64:03 — 69:35</div></div></div>
+  <div class="cbody">
+    <p>Le producteur d'un master en reste propriétaire <b>à vie, puis 70 ans</b> après sa mort. Mais l'<b>exclusivité</b> d'un contrat d'enregistrement avec un artiste est, elle, <b>limitée</b> (souvent 5 ans + une phase de <b>sell-off</b> de 18-24 mois).</p>
+    <div class="box b-key">
+      <span class="bt">70 ans, puis le domaine public</span>
+      <p>Les droits d'auteur courent jusqu'à <b>70 ans après la mort du dernier ayant droit</b>, puis l'œuvre tombe dans le <b>domaine public</b> : chacun peut la reprendre, mais il n'y a <b>plus de droits voisins</b> en face. La durée varie selon les pays ; c'est le <b>droit du pays de création</b> qui s'applique.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s13" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">13</div><div><h2>Micro-entreprise ou société</h2><div class="tc">69:35 — 86:15</div></div></div>
+  <div class="cbody">
+    <p>La micro-entreprise fait-elle courir un risque ? Au contraire, elle est <b>moins risquée</b> pour tester : déclaration en ligne, ~22 % de cotisations sur ce qu'on encaisse, zéro si on n'encaisse rien.</p>
+    <div class="box b-warn">
+      <span class="bt">La limite de la micro</span>
+      <p>On ne peut encaisser <b>que ce que l'artiste a encaissé</b> : impossible de prendre toute la marge d'un plateau multi-artistes. Et au-delà d'un plafond, on facture la TVA. La micro mélange aussi patrimoine perso et pro.</p>
+    </div>
+    <div class="box b-key">
+      <span class="bt">La société (SASU) et ses atouts</span>
+      <p>Avec la <b>responsabilité limitée</b>, les dettes sont celles de la société, pas les siennes (sauf dettes d'État — URSSAF, TVA, impôts — et caution bancaire perso). On peut <b>déduire</b> transport, hébergement, restauration, internet, téléphone… et <b>vivre sur de l'argent avant impôt</b>, à condition que ce soit justifiable.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Créer tout en gardant le chômage</span>
+      <p>En créant une société avec un <b>président non rémunéré</b>, un dispositif France Travail (ACRE / ARCE) permet de toucher une aide à l'amorçage <b>tout en conservant ses indemnités</b> — de quoi tester sereinement. Prévoir ~1 000 à 2 000 €/an de comptable.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s14" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">14</div><div><h2>Agences, salons et travail à distance</h2><div class="tc">86:15 — 92:53</div></div></div>
+  <div class="cbody">
+    <p>Un marché méconnu : les <b>agences événementielles</b> (mariages, soirées d'entreprise). Une fois référencé, elles rappellent en continu. Et c'est un métier qu'on peut exercer <b>de n'importe où</b> — à condition de venir serrer les mains régulièrement.</p>
+    <div class="box b-key">
+      <span class="bt">Le salon à ne pas manquer</span>
+      <p>Le <b>BIS de Nantes</b> (biennale, prochaine en 2028) réunit tout le spectacle vivant et fournit un <b>carnet de tous les contacts</b>. Le secret : préparer ses rendez-vous <b>avant</b>, car sur place on réseaute mal — les vrais moments sont le <b>petit-déjeuner et l'apéro</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s15" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">15</div><div><h2>Beatmaker ou producteur</h2><div class="tc">92:53 — 100:51</div></div></div>
+  <div class="cbody">
+    <p>Un doublon dû aux anglicismes. Le <b>beatmaker</b> compose un beat et le vend, point. Le <b>producteur</b> « à la française » <b>finance</b> l'enregistrement. Le <b>« producer »</b> anglo-saxon, lui, <b>forge le titre dans sa forme finale</b>.</p>
+    <div class="box b-key">
+      <span class="bt">Le producer, chef d'orchestre</span>
+      <p>Il trie, arrange, fait rejouer la basse à 2 h du matin, change le pattern de batterie — à la fin, c'est un son qu'on n'aurait jamais eu seul. L'exemple ultime : <b>Quincy Jones</b>. C'est pourquoi les gros producers s'appuient sur un <b>pool de beatmakers</b>.</p>
+    </div>
+  </div>
+</section>
+
+<div class="faq">
+  <div class="bar"></div>
+  <div class="faqhead">
+    <h2>Questions / Réponses</h2>
+    <p>Les points traités pendant la session, regroupés par thème — généralisés, sans noms propres.</p>
+  </div>
+  <div class="faqbody">
+
+    <div class="faqcat">Droits voisins et droits d'auteur</div>
+    <div class="qa"><div class="q"><span>Q1.</span>SCPP ou SPPF pour un producteur ?</div><div class="a"><p>Les deux font aujourd'hui la même chose (taux alignés ~6 %). On ne peut être représenté que par <strong>un seul</strong> : tester les deux et choisir au feeling.</p></div></div>
+    <div class="qa"><div class="q"><span>Q2.</span>ADAMI ou SPEDIDAM pour un artiste ?</div><div class="a"><p><strong>Les deux.</strong> L'ADAMI gère l'artiste principal, la SPEDIDAM le musicien d'accompagnement. Il y a de l'argent des deux côtés.</p></div></div>
+    <div class="qa"><div class="q"><span>Q3.</span>Comment répartir les droits d'auteur à plusieurs ?</div><div class="a"><p>Aucune règle imposée. Entre habitués, le partage <strong>à parts égales</strong> marche bien ; en one-shot, on cadre avant le studio.</p></div></div>
+    <div class="qa"><div class="q"><span>Q4.</span>Pourquoi l'éditeur touche-t-il des droits ?</div><div class="a"><p>Par convention, il prend <strong>50 %</strong> — mais un bon éditeur travaille vraiment (réseau, opportunités, financement, admin). C'est négociable.</p></div></div>
+    <div class="qa"><div class="q"><span>Q5.</span>ISWC ou ISRC ?</div><div class="a"><p>L'<strong>ISRC</strong> identifie l'enregistrement (change à chaque réenregistrement) ; l'<strong>ISWC</strong> identifie l'œuvre et ne change jamais.</p></div></div>
+    <div class="qa"><div class="q"><span>Q6.</span>Combien de temps durent les droits ?</div><div class="a"><p><strong>70 ans après la mort du dernier ayant droit</strong>, puis domaine public (plus de droits voisins). La durée varie selon le pays de création.</p></div></div>
+
+    <div class="faqcat">Le contrat de cession et d'édition</div>
+    <div class="qa"><div class="q"><span>Q7.</span>Que cède-t-on exactement ?</div><div class="a"><p>Le droit de <strong>représenter et exploiter</strong> l'œuvre, souvent pour toute la durée du copyright et pour le monde. Contrat très favorable à l'éditeur.</p></div></div>
+    <div class="qa"><div class="q"><span>Q8.</span>Quel intérêt pour l'artiste ?</div><div class="a"><p>Bien placé, un titre qui dort peut rapporter énormément (visibilité, synchro, stratégie). Mal signé, il reste <strong>enfermé dans un catalogue</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q9.</span>Quel est le risque réel ?</div><div class="a"><p>Sur un contrat isolé, <strong>au pire on perd une œuvre</strong> — donc ne pas céder la mauvaise.</p></div></div>
+
+    <div class="faqcat">Le métier de booker</div>
+    <div class="qa"><div class="q"><span>Q10.</span>D'où vient le cachet ?</div><div class="a"><p>C'est le prix de la prestation, payé par <strong>l'organisateur</strong>. Le booker vend l'artiste, le paie moins, garde la marge.</p></div></div>
+    <div class="qa"><div class="q"><span>Q11.</span>Par où commencer ?</div><div class="a"><p>Construire <strong>deux réseaux</strong> : des artistes déjà amorcés d'un côté, des organisateurs de l'autre — dès maintenant, sans attendre.</p></div></div>
+    <div class="qa"><div class="q"><span>Q12.</span>Comment convaincre un artiste ?</div><div class="a"><p>En mode <strong>« sans exclu »</strong> : « juge-moi sur mes résultats, ça ne te coûte rien ». Avec une grille transparente (ex. 20 %, prix plafond).</p></div></div>
+    <div class="qa"><div class="q"><span>Q13.</span>Quels clients viser ?</div><div class="a"><p>L'<strong>État</strong> et les <strong>corpos</strong> paient le mieux ; puis festivals, salles conventionnées, SMAC, agences événementielles.</p></div></div>
+    <div class="qa"><div class="q"><span>Q14.</span>Comment réseauter utilement ?</div><div class="a"><p>Se <strong>rendre utile d'abord</strong> (méthode « Tapie »), rejoindre les groupements, se présenter aux CSE en conseiller de confiance.</p></div></div>
+    <div class="qa"><div class="q"><span>Q15.</span>Faut-il aimer ce que fait l'artiste ?</div><div class="a"><p>Pas forcément : ici c'est <strong>l'humain avant tout</strong>. Un artiste en or humainement et sur scène bâtit la réputation.</p></div></div>
+    <div class="qa"><div class="q"><span>Q16.</span>Quel salon ne pas manquer ?</div><div class="a"><p>Le <strong>BIS de Nantes</strong> : tout le spectacle vivant et un carnet de contacts. Préparer ses rendez-vous avant ; réseauter au petit-déj et à l'apéro.</p></div></div>
+
+    <div class="faqcat">Statut et certification</div>
+    <div class="qa"><div class="q"><span>Q17.</span>Micro-entreprise ou société ?</div><div class="a"><p>La micro est <strong>moins risquée</strong> pour tester (mais on n'encaisse que la part de l'artiste). La société permet de déduire ses charges et offre la responsabilité limitée.</p></div></div>
+    <div class="qa"><div class="q"><span>Q18.</span>Peut-on créer tout en gardant le chômage ?</div><div class="a"><p>Oui : une société avec <strong>président non rémunéré</strong> ouvre l'ACRE/ARCE et laisse toucher ses indemnités le temps de tester.</p></div></div>
+    <div class="qa"><div class="q"><span>Q19.</span>Quels frais passer en société ?</div><div class="a"><p>Transport, hébergement, restauration, internet, téléphone… tout ce qui est <strong>justifiable</strong> professionnellement — pour vivre sur de l'argent avant impôt.</p></div></div>
+    <div class="qa"><div class="q"><span>Q20.</span>Pourquoi passer la certification ?</div><div class="a"><p>Examen volontairement accessible (livrable + présentation préparés) ; demain, les <strong>aides pourraient être conditionnées</strong> à une formation certifiante.</p></div></div>
+
+    <div class="faqcat">Création musicale</div>
+    <div class="qa"><div class="q"><span>Q21.</span>Beatmaker ou producteur ?</div><div class="a"><p>Le beatmaker compose et vend un beat. Le producteur « à la française » finance ; le « producer » anglo-saxon <strong>forge le titre dans sa forme finale</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q22.</span>Que fait vraiment un producer ?</div><div class="a"><p>Il trie, arrange, fait rejouer les parties, change les patterns — <strong>chef d'orchestre</strong> du son (l'exemple de Quincy Jones), appuyé sur un pool de beatmakers.</p></div></div>
+
+  </div>
+</div>
+
+<div class="plan">
+  <h2>Plan d'action</h2>
+  <p>Cochez au fur et à mesure. Quatre phases : sécuriser ses droits, lancer le booking, bâtir ses réseaux, choisir son statut.</p>
+
+  <div class="phase">Phase 1 — Sécuriser ses droits</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Producteur</b>Choisir la SCPP ou la SPPF après avoir testé les deux interfaces</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Artiste</b>S'inscrire à l'ADAMI et à la SPEDIDAM (artiste principal + accompagnement)</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Répartition</b>Cadrer le partage des droits d'auteur avant le studio, et vérifier ce qu'apporte un éditeur avant de céder une œuvre</span></li>
+  </ul>
+
+  <div class="phase">Phase 2 — Lancer le booking</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Roster</b>Repérer un ou deux artistes déjà amorcés et les approcher « sans exclu », avec une grille transparente</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Grille</b>Fixer une commission claire (ex. 20 %) et un prix plafond qu'on ne dépasse pas</span></li>
+  </ul>
+
+  <div class="phase">Phase 3 — Bâtir ses réseaux</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Clients</b>Cibler l'État, les corpos, festivals, salles, agences événementielles — et prospecter dès maintenant</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Utilité</b>Se rendre utile avant de vendre (méthode « Tapie »), intégrer les groupements et les CSE</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Salons</b>Bloquer le BIS de Nantes, préparer ses rendez-vous en amont, réseauter au petit-déj et à l'apéro</span></li>
+  </ul>
+
+  <div class="phase">Phase 4 — Choisir son statut et certifier</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Statut</b>Comparer micro-entreprise (test simple) et société (déduction, responsabilité limitée)</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Chômage</b>Si société : président non rémunéré pour garder ses indemnités via l'ACRE/ARCE</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Certif</b>Finir ses heures, personnaliser le livrable et la présentation, réserver une date d'examen</span></li>
+  </ul>
+</div>
+
+<div class="quiz">
+  <h2>Quiz — 8 questions</h2>
+  <p>Pour vérifier que les notions de la session sont bien assimilées.</p>
+
+  <div class="qz" data-g="2">
+    <p class="qt">1. Un producteur peut-il être à la fois à la SCPP et à la SPPF ?</p>
+    <div class="opt">Oui, il faut même être aux deux</div>
+    <div class="opt">Oui, mais seulement au-delà d'un certain chiffre</div>
+    <div class="opt">Non : on ne peut être représenté que par un seul</div>
+    <div class="fb">Pour les droits voisins du producteur, on choisit un seul organisme. On peut avoir des morceaux des deux côtés, mais être représenté par un seul. (À l'inverse, l'artiste doit être à l'ADAMI ET à la SPEDIDAM.)</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">2. L'ADAMI et la SPEDIDAM, c'est pour qui ?</p>
+    <div class="opt">Les producteurs, au choix</div>
+    <div class="opt">L'artiste : ADAMI pour le principal, SPEDIDAM pour l'accompagnement</div>
+    <div class="opt">Uniquement les éditeurs</div>
+    <div class="fb">Ce sont les droits voisins de l'artiste-interprète. L'ADAMI administre l'artiste principal, la SPEDIDAM le musicien d'accompagnement (chœurs, instrument). Il faut être aux deux.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">3. Quelle part un éditeur prend-il par convention ?</p>
+    <div class="opt">La moitié des parts de l'œuvre</div>
+    <div class="opt">10 %</div>
+    <div class="opt">Rien, il est juste administratif</div>
+    <div class="fb">Par convention (pas par loi), un éditeur demande 50 %. C'est négociable : c'est un ayant droit comme un autre. Mais un bon éditeur travaille vraiment l'œuvre.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">4. Quelle est la différence entre ISRC et ISWC ?</p>
+    <div class="opt">Ils sont identiques, deux noms pour le même code</div>
+    <div class="opt">L'ISRC identifie l'œuvre, l'ISWC l'enregistrement</div>
+    <div class="opt">L'ISRC identifie l'enregistrement, l'ISWC l'œuvre</div>
+    <div class="fb">L'ISRC est la carte d'identité d'un enregistrement (un nouveau master = un nouvel ISRC). L'ISWC identifie l'œuvre de l'esprit et ne change jamais — c'est la racine unique utilisée à l'étranger.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">5. Comment se rémunère un booker ?</p>
+    <div class="opt">Il est salarié de la salle</div>
+    <div class="opt">Il garde la marge entre le prix de vente et le coût de l'artiste</div>
+    <div class="opt">Il touche une subvention de l'État</div>
+    <div class="fb">Le booker est un intermédiaire : il vend l'artiste à un organisateur, paie l'artiste moins cher (charges comprises) et conserve la marge différentielle.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">6. Comment approcher un artiste quand on débute ?</p>
+    <div class="opt">En mode « sans exclu » : juge-moi sur mes résultats, ça ne te coûte rien</div>
+    <div class="opt">En exigeant une exclusivité signée dès le départ</div>
+    <div class="opt">En promettant un nombre de dates garanti</div>
+    <div class="fb">Le pitch « sans exclu » lève tous les freins : l'artiste ne risque rien, c'est le booker qui fait ses preuves. Avec une grille transparente (commission claire, prix plafond).</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">7. Pour tester son activité, quel statut est le moins risqué ?</p>
+    <div class="opt">La SAS avec plusieurs associés</div>
+    <div class="opt">Aucun, il faut attendre d'avoir des clients</div>
+    <div class="opt">La micro-entreprise</div>
+    <div class="fb">La micro est la moins risquée pour tester : déclaration simple, cotisations seulement sur ce qu'on encaisse. Sa limite : on ne peut encaisser que la part de l'artiste, et pas déduire ses charges comme en société.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">8. Comment créer une société tout en gardant le chômage ?</p>
+    <div class="opt">C'est impossible, les deux sont incompatibles</div>
+    <div class="opt">En étant président non rémunéré, via l'ACRE/ARCE</div>
+    <div class="opt">En fermant la société pendant la période d'indemnisation</div>
+    <div class="fb">Avec un président non rémunéré (bénévole), un dispositif France Travail permet une aide à l'amorçage tout en conservant ses indemnités — de quoi tester sereinement.</div>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="wrap">
+    <p><b>Producteur à Succès</b> — Session individuelle du 7 décembre 2026</p>
+    <p>184 chapitres · 15 sections · 22 questions-réponses · plan d'action en 4 phases</p>
+    <p>La personne accompagnée n'est pas nommée : ni prénom, ni région, ni contacts cités ne sont repris. Les points juridiques, fiscaux et sociaux sont des repères donnés à l'oral, pas des avis professionnels : chaque cas se vérifie auprès de l'organisme concerné ou d'un professionnel.</p>
+  </div>
+</footer>
+
+<script>
+var CH = [[4, "Ouverture de la session"], [95, "Le cadre : deux heures de questions"], [152, "Se lancer enfin dans l'industrie musicale"], [281, "Droits voisins producteurs : SCPP ou SPPF ?"], [313, "L'origine des droits voisins en 1985"], [319, "La SCPP, cr\u00e9\u00e9e par les majors"], [362, "La SPPF, la r\u00e9ponse des ind\u00e9pendants"], [391, "Premi\u00e8re diff\u00e9rence : le taux de retenue"], [423, "On ne peut en choisir qu'un seul"], [432, "Deuxi\u00e8me diff\u00e9rence : le conseil d'administration"], [458, "Troisi\u00e8me diff\u00e9rence : l'ADN"], [478, "Aujourd'hui, des taux align\u00e9s"], [492, "Des ind\u00e9s au conseil, mais affili\u00e9s majors"], [551, "Au final, peu de diff\u00e9rences"], [561, "Son conseil : tester les deux"], [581, "Un seul organisme de repr\u00e9sentation"], [616, "ADAMI et SPEDIDAM : les deux \u00e0 la fois"], [625, "L'ADAMI : les artistes principaux"], [645, "La SPEDIDAM : le musicien d'accompagnement"], [667, "L'ADAMI paye souvent mieux"], [686, "R\u00e9partir les droits d'auteur \u00e0 plusieurs"], [717, "\u0152uvre in\u00e9dite : aucune r\u00e8gle impos\u00e9e"], [727, "Partager \u00e0 parts \u00e9gales entre pr\u00e9sents"], [750, "En one-shot : d\u00e9finir des r\u00e8gles"], [775, "Fixer le partage avant le studio"], [794, "L'\u00e9diteur demande 50 % par convention"], [805, "Comment l'\u00e9diteur dilue la r\u00e9partition"], [845, "L'\u00e9diteur touche des droits d'auteur"], [860, "Beaucoup s'improvisent \u00e9diteurs"], [883, "Le vrai travail d'un \u00e9diteur"], [908, "Un bon \u00e9diteur se rep\u00e8re \u00e0 ses r\u00e9seaux"], [955, "Producteur et \u00e9diteur : la distinction"], [967, "Le contrat de cession et d'\u00e9dition"], [981, "Quel int\u00e9r\u00eat pour l'artiste ?"], [1043, "C\u00e9der le droit de repr\u00e9sentation"], [1053, "Un contrat d\u00e9s\u00e9quilibr\u00e9 vers l'\u00e9diteur"], [1072, "L'exemple : de la chambre \u00e0 un million"], [1207, "C\u00e9der pour toute la dur\u00e9e du copyright"], [1260, "L'\u00e9diteur pr\u00e9l\u00e8ve la moiti\u00e9"], [1264, "Le risque : un titre enferm\u00e9"], [1278, "Ne plus pouvoir toucher son propre titre"], [1297, "Au pire, on ne perd qu'une \u0153uvre"], [1318, "Mais pas la mauvaise \u0153uvre"], [1372, "Quel objectif dans le booking ?"], [1392, "Beaucoup d'artistes n'ont pas la fibre booking"], [1485, "D'o\u00f9 vient l'argent du cachet ?"], [1499, "Le cachet : le prix de la prestation"], [1505, "C'est l'organisateur qui paie"], [1522, "Le booker, interm\u00e9diaire artiste / organisateur"], [1578, "La marge diff\u00e9rentielle pour le booker"], [1594, "Construire deux r\u00e9seaux"], [1604, "Premier r\u00e9seau : des artistes \u00e0 potentiel"], [1625, "Viser un artiste d\u00e9j\u00e0 amorc\u00e9"], [1642, "Se constituer un petit roster"], [1656, "Le profil id\u00e9al d'artiste"], [1686, "Convaincre en mode \u00ab sans exclu \u00bb"], [1701, "Le pitch : juge-moi sur mes r\u00e9sultats"], [1733, "Une grille tarifaire transparente"], [1746, "La commission de 20 %"], [1791, "Un prix plafond, par \u00e9thique"], [1795, "Deuxi\u00e8me r\u00e9seau : les organisateurs"], [1808, "Le meilleur client : l'\u00c9tat"], [1838, "L'exemple des cachets publics"], [1871, "Corpos, banques, comit\u00e9s d'entreprise"], [1882, "Festivals, salles conventionn\u00e9es, SMAC"], [1901, "R\u00e9seauter sans vendre d'abord"], [1914, "La m\u00e9thode Bernard Tapie"], [1928, "Donner d'abord pour vendre ensuite"], [1963, "Se rendre utile : la veille r\u00e9glementaire"], [1987, "La newsletter comme porte d'entr\u00e9e"], [2040, "Des campagnes email cibl\u00e9es"], [2094, "Glisser ses artistes dans un top 3"], [2144, "Deuxi\u00e8me technique : les groupements"], [2183, "Rejoindre un groupement pour quelques euros"], [2223, "La patience du r\u00e9seautage"], [2230, "Un seul contact peut tout changer"], [2285, "Se faire remarquer en aidant"], [2333, "Un objet qui ouvre la conversation"], [2360, "Cibler les CSE des entreprises"], [2378, "Se pr\u00e9senter en conseiller de confiance"], [2400, "Jouer du flou d'un r\u00e9seau pour rassurer"], [2449, "R\u00e9soudre ses probl\u00e8mes cr\u00e9e la dette"], [2476, "L'exemple : r\u00e9soudre un besoin de mat\u00e9riel"], [2517, "Connecter les gens, puis r\u00e9colter"], [2555, "Le job : relier artistes et r\u00e9seaux"], [2565, "Prospecter avant m\u00eame d'avoir un artiste"], [2604, "Travailler avec n'importe quel artiste ?"], [2636, "L'humain avant tout"], [2673, "Peu importe le style, si l'humain suit"], [2707, "Rayer une salle irrespectueuse"], [2733, "Au final, tes valeurs d\u00e9cident"], [2756, "Un mauvais client ab\u00eeme l'artiste"], [2760, "L'artiste mal re\u00e7u joue mal"], [2807, "Les gens bien travaillent entre eux"], [2822, "L'exception : l'op\u00e9rationnel compte"], [2865, "L'approche par opportunit\u00e9"], [2888, "Le one-shot \u00e0 commission plus forte"], [2955, "Quinze dates vendues en un apr\u00e8s-midi"], [3004, "ISWC et ISRC : la diff\u00e9rence"], [3014, "L'ISRC : la carte d'identit\u00e9 du master"], [3059, "L'ISWC : l'identit\u00e9 de l'\u0153uvre"], [3072, "L'exemple \u00ab La vie en rose \u00bb"], [3122, "Un nouvel enregistrement, un nouvel ISRC"], [3128, "Mais le m\u00eame ISWC pour l'\u0153uvre"], [3174, "L'ISWC pour l'exploitation \u00e0 l'\u00e9tranger"], [3215, "La racine unique qui ne change jamais"], [3269, "Comment se passe la fin de formation"], [3292, "Les 50 heures et la compl\u00e9tion"], [3307, "Les feuilles d'\u00e9margement, preuve de contr\u00f4le"], [3327, "Le QCM de satisfaction et l'\u00e9valuation"], [3349, "Le formulaire pour pr\u00e9parer l'examen"], [3360, "L'examen : viser la moyenne"], [3430, "Livrable \u00e9crit et pr\u00e9sentation"], [3440, "Lire sa pr\u00e9sentation \u00e0 l'oral"], [3472, "Qui compose le jury ?"], [3518, "Un crit\u00e8re cl\u00e9 : comparer deux statuts"], [3568, "Croiser ses futurs clients dans les r\u00e9seaux"], [3594, "Pourquoi un examen en face \u00e0 face"], [3632, "Un examen volontairement accessible"], [3672, "Pourquoi la certif sera utile demain"], [3685, "Apr\u00e8s la formation : un suivi \u00e0 vie"], [3704, "L'objectif : devenir un tourneur majeur"], [3727, "Des parcours qui ont d\u00e9coll\u00e9"], [3843, "La dur\u00e9e des droits : 70 ans"], [3862, "Producteur de master : \u00e0 vie, puis 70 ans"], [3886, "L'exclusivit\u00e9, elle, est limit\u00e9e"], [3889, "La phase de sell-off"], [3920, "Des ann\u00e9es avant de pouvoir r\u00e9enregistrer"], [3952, "Le producteur garde le master \u00e0 vie"], [3959, "Droits d'auteur : 70 ans apr\u00e8s l'ayant droit"], [3982, "La bascule dans le domaine public"], [4020, "Domaine public : plus de droits voisins"], [4037, "L'exemple des droits \u00e0 tr\u00e8s long terme"], [4081, "Une dur\u00e9e diff\u00e9rente selon les pays"], [4137, "Le droit du pays de cr\u00e9ation s'applique"], [4175, "La peur de se lancer seul"], [4202, "La micro-entreprise est-elle dangereuse ?"], [4263, "Soci\u00e9t\u00e9 : viser l'ACRE ou l'ARCE"], [4279, "Garder ses indemnit\u00e9s en cr\u00e9ant"], [4289, "La cl\u00e9 : pr\u00e9sident non r\u00e9mun\u00e9r\u00e9"], [4310, "Le co\u00fbt : un comptable chaque ann\u00e9e"], [4358, "Un risque limit\u00e9 en France"], [4362, "Les fautes \u00e0 ne jamais commettre"], [4382, "La responsabilit\u00e9 limit\u00e9e de la soci\u00e9t\u00e9"], [4405, "La micro : confusion de patrimoine"], [4427, "Le pi\u00e8ge de la caution personnelle"], [4445, "Le pire cas : une liquidation"], [4480, "De la SASU \u00e0 la SAS : faire entrer un associ\u00e9"], [4509, "Chaque formalit\u00e9 a un co\u00fbt"], [4531, "La SASU, un bon choix ici"], [4557, "La micro d'agent commercial comme test"], [4629, "Le plafond de TVA de la micro"], [4682, "La micro ne peut pas tout encaisser"], [4729, "La soci\u00e9t\u00e9 : d\u00e9duire ses charges"], [4765, "Loyer, internet, transport en frais pro"], [4778, "Justifier un frais professionnel"], [4849, "Vivre sur de l'argent avant imp\u00f4t"], [4874, "La base des frais professionnels"], [4890, "Les limites \u00e0 ne pas franchir"], [4962, "Garder quand m\u00eame du revenu perso"], [4988, "Cr\u00e9er et garder le ch\u00f4mage : le dispositif"], [5020, "Capital d'amor\u00e7age ou versements mensuels"], [5058, "L'aide pour constituer un capital"], [5175, "Un march\u00e9 m\u00e9connu : les agences \u00e9v\u00e9nementielles"], [5207, "Un client qui rappelle sans cesse"], [5307, "Un m\u00e9tier qu'on exerce de partout"], [5350, "Mais venir serrer les mains r\u00e9guli\u00e8rement"], [5353, "Le salon incontournable : le BIS \u00e0 Nantes"], [5392, "Le carnet de contacts du salon"], [5460, "Pr\u00e9parer ses rendez-vous avant le salon"], [5512, "Pourquoi on r\u00e9seaute mal sur un salon"], [5524, "Les vrais moments : petit-d\u00e9j et ap\u00e9ro"], [5573, "Beatmaker ou producteur ?"], [5591, "Le beatmaker : composer et vendre un beat"], [5609, "Producteur \u00ab \u00e0 la fran\u00e7aise \u00bb : le financeur"], [5615, "Le \u00ab producer \u00bb anglo-saxon"], [5630, "L'anecdote du studio \u00e0 New York"], [5690, "Le producer, chef d'orchestre du son"], [5741, "L'exemple de Quincy Jones"], [5789, "Pourquoi les producers \u00e9clipsent les beatmakers"], [5796, "Derri\u00e8re un producer, un pool de beatmakers"], [5852, "Fin des questions"], [5935, "Prochain rendez-vous et pr\u00e9paration"], [6014, "Cl\u00f4ture de la session"]];
+
+var frame = document.getElementById('vimeoPlayer');
+
+function fmt(s){ var m = Math.floor(s/60), x = s%60; return m + ':' + (x<10?'0':'') + x; }
+
+function seek(sec){
+  if (!frame || !frame.contentWindow) return;
+  try {
+    frame.contentWindow.postMessage(JSON.stringify({method:'setCurrentTime', value: sec}), '*');
+    frame.contentWindow.postMessage(JSON.stringify({method:'play'}), '*');
+  } catch(e){}
+  var top = frame.getBoundingClientRect().top + window.pageYOffset - 20;
+  window.scrollTo({top: top < 0 ? 0 : top, behavior:'smooth'});
+}
+
+(function(){
+  var host = document.getElementById('chlist');
+  if (!host) return;
+  CH.forEach(function(c){
+    var b = document.createElement('button');
+    var t = document.createElement('b'); t.textContent = fmt(c[0]);
+    var s = document.createElement('span'); s.textContent = c[1];
+    b.appendChild(t); b.appendChild(s);
+    b.addEventListener('click', function(){ seek(c[0]); });
+    host.appendChild(b);
+  });
+})();
+
+(function(){
+  document.querySelectorAll('.tc').forEach(function(el){
+    var parts = el.textContent.split(/(\d+:\d{2})/);
+    if (parts.length < 2) return;
+    el.textContent = '';
+    parts.forEach(function(p){
+      if (/^\d+:\d{2}$/.test(p)) {
+        var mm = p.split(':');
+        var sec = parseInt(mm[0],10)*60 + parseInt(mm[1],10);
+        var btn = document.createElement('button');
+        btn.className = 'seek'; btn.textContent = p;
+        btn.addEventListener('click', function(){ seek(sec); });
+        el.appendChild(btn);
+      } else {
+        el.appendChild(document.createTextNode(p));
+      }
+    });
+  });
+})();
+
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  document.getElementById('progress').style.width = p + '%';
+});
+
+document.querySelectorAll('.chk li').forEach(function(li){
+  li.addEventListener('click', function(){ li.classList.toggle('done'); });
+});
+
+(function(){
+  var total = document.querySelectorAll('.qz').length, answered = 0, good = 0;
+  document.querySelectorAll('.qz').forEach(function(qz){
+    var g = parseInt(qz.getAttribute('data-g'), 10);
+    var opts = qz.querySelectorAll('.opt');
+    var fb = qz.querySelector('.fb');
+    opts.forEach(function(opt, i){
+      opt.addEventListener('click', function(){
+        if (qz.classList.contains('answered')) return;
+        qz.classList.add('answered');
+        answered++;
+        if (i === g) { opt.classList.add('good'); good++; }
+        else { opt.classList.add('bad'); opts[g].classList.add('good'); }
+        fb.classList.add('show');
+        if (answered === total) {
+          var sc = document.getElementById('score');
+          sc.textContent = 'Score : ' + good + ' / ' + total + (good === total ? ' — parfait.' : ' — relisez les chapitres concernés.');
+          sc.classList.add('show');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

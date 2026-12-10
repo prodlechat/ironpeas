@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session individuelle — 9 décembre 2026 : prospection, financement et EPK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#6C3AED; --primary-dark:#4C1D95; --primary-light:#EDE9FE;
+  --accent:#F59E0B; --accent-light:#FEF3C7;
+  --success:#10B981; --success-light:#D1FAE5;
+  --danger:#EF4444; --danger-light:#FEE2E2;
+  --info:#3B82F6; --info-light:#DBEAFE;
+  --ink:#1A1523; --muted:#5B5670; --line:#E7E4EF; --bg:#FAF9FC; --card:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(108,58,237,.12);z-index:999}
+#progress{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .1s linear}
+.wrap{max-width:940px;margin:0 auto;padding-inline:20px}
+
+.hero{background:linear-gradient(140deg,#3B1D80 0%,#6C3AED 55%,#8B5CF6 100%);color:#fff;padding-block:60px 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{content:"";position:absolute;left:-60px;bottom:-120px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.05)}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:700;margin-bottom:14px;position:relative;z-index:2}
+.hero .sub{font-size:17px;opacity:.92;max-width:690px;position:relative;z-index:2}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:2}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:10px;font-size:13.5px;font-weight:500}
+
+/* LECTEUR */
+.player-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:-32px;position:relative;z-index:6;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.vid{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chx{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#FBFAFE}
+.chx summary{cursor:pointer;padding:12px 16px;font-weight:650;font-size:14.5px;color:var(--primary-dark);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chx summary::-webkit-details-marker{display:none}
+.chx summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+.chx[open] summary::before{content:"▾ "}
+.chx summary em{font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}
+.chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:2px;max-height:330px;overflow-y:auto;padding:0 10px 12px}
+.chlist button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;line-height:1.45;transition:background .12s}
+.chlist button:hover{background:var(--primary-light);color:var(--primary-dark)}
+.chlist b{flex-shrink:0;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;min-width:54px}
+button.seek{background:var(--primary-light);border:1px solid #DDD3FA;color:var(--primary-dark);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;cursor:pointer;font-variant-numeric:tabular-nums;transition:all .12s}
+button.seek:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.player-wrap + .toc{margin-top:26px}
+
+.toc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:-32px;position:relative;z-index:5;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.toc h2{font-family:'Space Grotesk',sans-serif;font-size:18px;margin-bottom:16px;color:var(--primary-dark)}
+.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+.toc li{counter-increment:toc}
+.toc a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;font-size:14.5px;transition:background .15s}
+.toc a:hover{background:var(--primary-light);color:var(--primary-dark)}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--primary);font-size:13px;flex-shrink:0;padding-top:1px}
+
+section.chap{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+section.chap>.bar{height:5px;background:var(--primary)}
+.chap[data-c="a"]>.bar{background:var(--accent)} .chap[data-c="g"]>.bar{background:var(--success)}
+.chap[data-c="b"]>.bar{background:var(--info)} .chap[data-c="r"]>.bar{background:var(--danger)}
+.chead{padding:26px 28px 0;display:flex;gap:14px;align-items:center}
+.cnum{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.chap[data-c="a"] .cnum{background:var(--accent-light);color:#92400E}
+.chap[data-c="g"] .cnum{background:var(--success-light);color:#065F46}
+.chap[data-c="b"] .cnum{background:var(--info-light);color:#1E40AF}
+.chap[data-c="r"] .cnum{background:var(--danger-light);color:#991B1B}
+.chead h2{font-family:'Space Grotesk',sans-serif;font-size:22px;line-height:1.25;font-weight:700}
+.tc{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-top:3px}
+.cbody{padding:18px 28px 28px}
+.cbody p{margin-bottom:14px}
+.cbody h3{font-family:'Space Grotesk',sans-serif;font-size:16.5px;margin:22px 0 10px;color:var(--primary-dark)}
+.cbody ul,.cbody ol{margin:0 0 14px 20px}
+.cbody li{margin-bottom:7px}
+strong{font-weight:650;color:#2D2540}
+em.q{font-style:italic;color:#413655}
+
+.box{border-radius:12px;padding:16px 18px;margin:18px 0;border-left:4px solid;font-size:15px}
+.box .bt{display:block;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child{margin-bottom:0}
+.b-key{background:var(--primary-light);border-color:var(--primary)} .b-key .bt{color:var(--primary-dark)}
+.b-warn{background:var(--accent-light);border-color:var(--accent)} .b-warn .bt{color:#92400E}
+.b-tip{background:var(--success-light);border-color:var(--success)} .b-tip .bt{color:#065F46}
+.b-info{background:var(--info-light);border-color:var(--info)} .b-info .bt{color:#1E40AF}
+.b-danger{background:var(--danger-light);border-color:var(--danger)} .b-danger .bt{color:#991B1B}
+
+.tbl{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+thead th{background:var(--primary);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13.5px}
+tbody td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#FBFAFE}
+
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.pc>div{border-radius:12px;padding:16px 18px;font-size:14.5px}
+.pc .ok{background:var(--success-light);border:1px solid #A7F3D0}
+.pc .ko{background:var(--danger-light);border:1px solid #FECACA}
+.pc h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.pc .ok h4{color:#065F46} .pc .ko h4{color:#991B1B}
+.pc ul{margin:0 0 0 18px} .pc li{margin-bottom:5px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.card{background:#FBFAFE;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:6px;color:var(--primary-dark)}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.stat h4{font-size:22px;font-family:'Space Grotesk',sans-serif}
+
+.tl{list-style:none;margin:18px 0;padding-left:26px;border-left:2px dashed var(--line)}
+.tl li{position:relative;margin-bottom:16px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 2px var(--primary-light)}
+.tl b{display:block;font-family:'Space Grotesk',sans-serif;color:var(--primary-dark)}
+
+details{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#FBFAFE}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;color:var(--primary-dark);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+details[open] summary::before{content:"▾ "}
+details .dc{padding:0 18px 16px;font-size:14.5px}
+
+.pull{margin:22px 0;padding:20px 24px;border-radius:14px;background:linear-gradient(120deg,#2D1B69,#4C1D95);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.45;font-weight:600}
+.pull span{display:block;margin-top:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;opacity:.7;letter-spacing:.03em}
+
+.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+.faq>.bar{height:5px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.faqhead{padding:26px 28px 0}
+.faqhead h2{font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--primary-dark)}
+.faqhead p{color:var(--muted);font-size:15px;margin-top:4px}
+.faqbody{padding:18px 28px 28px}
+.faqcat{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.faqcat:first-child{margin-top:6px}
+.qa{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:#FDFCFF}
+.qa .q{background:linear-gradient(90deg,var(--primary-light),#F6F3FF);padding:13px 18px;font-weight:650;color:var(--primary-dark);font-size:15.5px;display:flex;gap:10px}
+.qa .q span{flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.qa .a{padding:15px 18px;font-size:15px}
+.qa .a p{margin-bottom:10px} .qa .a p:last-child{margin-bottom:0}
+
+.plan{background:linear-gradient(140deg,#0F172A,#1E1B4B);color:#fff;border-radius:18px;padding:30px 28px;margin-top:26px}
+.plan h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:8px}
+.plan>p{opacity:.8;margin-bottom:20px;font-size:15px}
+.phase{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:22px 0 10px}
+.phase:first-of-type{margin-top:0}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:11px;margin-bottom:9px;font-size:15px;cursor:pointer;transition:background .15s}
+.chk li:hover{background:rgba(255,255,255,.09)}
+.chk .bx{flex-shrink:0;width:20px;height:20px;border:2px solid rgba(255,255,255,.4);border-radius:6px;margin-top:3px;display:grid;place-items:center;font-size:13px;font-weight:700;color:transparent}
+.chk li.done .bx{background:var(--success);border-color:var(--success);color:#fff}
+.chk li.done .tx{opacity:.5;text-decoration:line-through}
+.chk .tx b{display:block;font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;margin-top:26px}
+.quiz h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:6px;color:var(--primary-dark)}
+.quiz>p{color:var(--muted);margin-bottom:22px;font-size:15px}
+.qz{margin-bottom:24px;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+.qz:last-of-type{border-bottom:none}
+.qz .qt{font-weight:650;margin-bottom:12px;font-size:15.5px}
+.opt{display:block;width:100%;text-align:left;background:#FBFAFE;border:1.5px solid var(--line);border-radius:10px;padding:11px 15px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:14.5px;color:var(--ink);transition:all .15s}
+.opt:hover{border-color:var(--primary);background:var(--primary-light)}
+.opt.good{background:var(--success-light);border-color:var(--success);font-weight:600}
+.opt.bad{background:var(--danger-light);border-color:var(--danger)}
+.fb{display:none;margin-top:10px;padding:12px 15px;border-radius:10px;font-size:14.5px;background:var(--info-light);border-left:4px solid var(--info)}
+.fb.show{display:block}
+.score{margin-top:20px;padding:16px;border-radius:12px;background:var(--primary-light);text-align:center;font-weight:650;color:var(--primary-dark);display:none}
+.score.show{display:block}
+
+footer{text-align:center;padding-block:40px 50px;color:var(--muted);font-size:14px}
+footer b{color:var(--primary-dark);font-family:'Space Grotesk',sans-serif}
+
+@media(max-width:640px){
+  .pc{grid-template-columns:1fr}
+  .chead,.faqhead{padding:22px 18px 0} .cbody,.faqbody{padding:16px 18px 22px}
+  .toc{padding:22px 18px} .plan,.quiz{padding:24px 18px}
+  .hero h1{font-size:27px} .pull{font-size:17px;padding:18px}
+  .player-wrap{padding:14px} .chlist{grid-template-columns:1fr;max-height:280px}
+}
+@media print{
+  .progress-wrap{display:none} body{background:#fff}
+  section.chap,.toc,.quiz,.faq{box-shadow:none;break-inside:avoid}
+  .opt{display:none}
+  .vid{display:none} .player-wrap{box-shadow:none;margin-top:20px}
+  .chlist{max-height:none;overflow:visible} .chlist button{padding:3px 0}
+  button.seek{background:none;border:0;padding:0;color:var(--primary-dark)}
+}
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div id="progress"></div></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">Session individuelle · 9 décembre 2026</div>
+    <h1>Prospecter, financer<br>et présenter son projet</h1>
+    <p class="sub">Un accompagnement individuel avec une artiste indépendante qui veut vendre des dates et structurer son activité. La session déroule le concret — écrire un email de prospection booking qui accroche vraiment, le faire passer pour un vrai message et non un mailing, mettre en place le crédit d'impôt (CIPP) étape par étape, aller chercher les aides, se construire un réseau par la stratégie de l'interview, monter un EPK (dossier de presse digital) avec l'IA et l'héberger soi-même, et réaliser une vidéo teaser qui donne envie de programmer l'artiste.</p>
+    <div class="meta">
+      <span>⏱ 1 h 58</span>
+      <span>🎙 Tarik Hamiche</span>
+      <span>👤 Session individuelle</span>
+      <span>📌 Support : 255 repères</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="player-wrap">
+  <div class="vid">
+    <iframe id="vimeoPlayer"
+      src="https://player.vimeo.com/video/1254152020?h=44d7945cf8"
+      title="Session individuelle du 9 décembre 2026"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <details class="chx" id="chx">
+    <summary><span>Les chapitres de la session</span><em>Cliquez un chapitre pour y aller</em></summary>
+    <div class="chlist" id="chlist"></div>
+  </details>
+</div>
+
+<nav class="toc">
+  <h2>Au programme</h2>
+  <ol>
+    <li><a href="#s1">Comment lire ce support</a></li>
+    <li><a href="#s2">L'email de prospection qui accroche</a></li>
+    <li><a href="#s3">Un email qui ne ressemble pas à un mailing</a></li>
+    <li><a href="#s4">Le crédit d'impôt (CIPP) pas à pas</a></li>
+    <li><a href="#s5">Les aides et subventions</a></li>
+    <li><a href="#s6">Résidences et spectacle : garder un cap</a></li>
+    <li><a href="#s7">Construire son EPK avec l'IA</a></li>
+    <li><a href="#s8">Le réseau : la stratégie de l'interview</a></li>
+    <li><a href="#s9">Finaliser et héberger sa page</a></li>
+    <li><a href="#s10">La vidéo teaser qui donne envie</a></li>
+    <li><a href="#s11">La demande de devis et le premier contact</a></li>
+  </ol>
+</nav>
+
+<section class="chap" id="s1" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">1</div><div><h2>Comment lire ce support</h2><div class="tc">11:13 — 11:40</div></div></div>
+  <div class="cbody">
+    <p>Cette session est un <b>accompagnement individuel</b> : une suite de réponses aux questions d'une artiste sur sa prospection, son financement et sa présentation. Ce support reprend la <b>partie pratique</b> de l'échange.</p>
+    <div class="box b-info">
+      <span class="bt">Ce que ce support ne contient pas</span>
+      <p>La personne accompagnée et celles citées ne sont pas nommées. Les montants, aides et règles fiscales sont des <b>repères donnés à l'oral</b>, pas des avis professionnels : chaque cas se vérifie auprès de l'organisme concerné (CNM, SACEM, ADAMI, SPEDIDAM, DGFiP) ou d'un expert-comptable.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s2" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">2</div><div><h2>L'email de prospection qui accroche</h2><div class="tc">11:40 — 21:00</div></div></div>
+  <div class="cbody">
+    <p>Le cœur de la session : un modèle d'email pour démarcher un programmateur, décortiqué ligne par ligne. L'objet joue sur la curiosité (« Voilà pourquoi on me reprogramme souvent… »), avec une pointe de familiarité qui capte l'attention.</p>
+    <div class="box b-key">
+      <span class="bt">La mécanique : empathie puis exception</span>
+      <p>On entre d'abord dans le <b>problème du programmateur</b> : « c'est vous qui prenez 100 % du risque à programmer un inconnu — salle vide, argent perdu, réputation. » On ponctue de « c'est vrai, non ? » pour créer du conversationnel (le <b>slippery slide effect</b> qui pousse à lire la suite). On <b>normalise</b> son comportement (« c'est juste normal, je ferais pareil »), puis on pose l'<b>exception qui confirme la règle</b> : « à chaque fois qu'un programmateur me fait confiance, il a tendance à me reprogrammer ».</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">« Regardez cet extrait » plutôt que « mon EPK »</span>
+      <p>Le call-to-action dit « <b>regardez cet extrait</b> », pas « découvrez mon dossier » : l'extrait promet 30 secondes, le dossier fait fuir. L'email vise trois objectifs — faire <b>ouvrir</b>, faire <b>cliquer</b>, faire <b>répondre</b> — et l'EPK doit accrocher dans les trois premières secondes.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">À tester, et à adapter à sa cible</span>
+      <p>Un message n'est jamais universel : « reprogrammé trois fois » parle à un comité des fêtes, beaucoup moins à un gros festival. Un email trop long ou trop « pub » se repère. On <b>teste</b>, on mesure, et on ajuste le ton selon l'interlocuteur.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s3" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">3</div><div><h2>Un email qui ne ressemble pas à un mailing</h2><div class="tc">21:00 — 35:00</div></div></div>
+  <div class="cbody">
+    <p>Une accroche qui marche très bien : citer un <b>nom connu en commun</b> — « on a parlé de votre festival lors d'une résidence », « on a évoqué votre travail avec untel ». La curiosité fait ouvrir et répondre.</p>
+    <div class="box b-key">
+      <span class="bt">Le piège du mailing visible</span>
+      <p>Un email envoyé via un outil d'emailing <b>se repère</b> (mise en page, logo, bandeau) et perd tout l'effet « humain » recherché. La parade : utiliser l'<b>éditeur simple</b> de l'outil (pas le mode newsletter), en <b>Arial 12</b>, sans logo — le message devient indiscernable d'un vrai email, à vérifier aussi sur mobile.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Le « one-by-one », la bonne discipline</span>
+      <p>Au départ, l'email envoyé <b>un par un</b> est le plus efficace : un petit message par jour, étalé (un toutes les deux heures sur une cinquantaine de cibles). On ne fait pas aux autres ce qu'on déteste subir. La masse viendra plus tard, une fois l'outil bien paramétré.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s4" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">4</div><div><h2>Le crédit d'impôt (CIPP) pas à pas</h2><div class="tc">35:00 — 51:00</div></div></div>
+  <div class="cbody">
+    <p>Le crédit d'impôt production phonographique amortit environ <b>40 %</b> des dépenses éligibles d'un projet. La marche à suivre, concrètement :</p>
+    <div class="box b-key">
+      <span class="bt">Deux étapes : bilan puis affiliation</span>
+      <p><b>1.</b> Avoir un <b>premier bilan comptable</b> (même non déposé) — le préparer au plus tôt fait gagner des mois. <b>2.</b> S'<b>affilier au CNM</b> : créer un compte, puis adhérer comme structure (liasse fiscale/bilan, attestation de régularité fiscale prouvant qu'on est à jour de ses impôts). Ensuite, dans l'espace « Crédit d'impôt », faire une <b>demande d'agrément provisoire</b> (prod, spectacle ou édition), validée en ~2 semaines.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Le faire AVANT de dépenser</span>
+      <p>Une fois l'agrément obtenu, <b>toutes les dépenses du projet deviennent éligibles</b> : enregistrement, mix, clips, promo, musiciens… À la clôture, on demande l'<b>agrément définitif</b>. Sur 20 000 € de dépenses, ~8 000 € reviennent — déduits de l'impôt dû, ou <b>virés</b> directement si l'on n'a pas d'impôt à payer. Le taux vaut quel que soit le montant.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Des charges qui travaillent double</span>
+      <p>Une <b>rémunération d'auteur</b> justifiée (travail réel, récapitulé et archivé) est à la fois une charge déductible pour la société <i>et</i>, rattachée à un projet, une dépense éligible au crédit d'impôt. C'est cette ingénierie, parfaitement documentée, qui permet aux grosses structures d'amortir une part de ce qu'elles investissent.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s5" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">5</div><div><h2>Les aides et subventions</h2><div class="tc">51:00 — 53:00</div></div></div>
+  <div class="cbody">
+    <p>Une fois affilié, on fait un <b>test d'éligibilité</b> (à remplir honnêtement) qui liste tout ce à quoi on a droit. Les critères et dates se rouvrent en janvier.</p>
+    <div class="box b-tip">
+      <span class="bt">Tenter, même en doutant</span>
+      <p>Il suffit d'<b>une seule aide</b> pour que ce soit un levier. On tente même sans être sûr des critères : une demande remplie « à la va-vite » peut aboutir. Pensez aussi aux <b>aides régionales</b>, à l'ADAMI, à la SPEDIDAM, à la copie privée et au <b>mécénat</b> — observer ce qu'un artiste comparable est allé chercher donne des pistes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s6" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">6</div><div><h2>Résidences et spectacle : garder un cap</h2><div class="tc">53:00 — 62:00</div></div></div>
+  <div class="cbody">
+    <p>Les <b>résidences</b> (création, technique) et les mises à disposition de salle sont de vrais leviers — souvent sans rien débourser — et un <b>pied d'entrée dans les SMAC</b> pour les saisons suivantes (le secteur fonctionne un an à l'avance).</p>
+    <div class="box b-warn">
+      <span class="bt">Ne pas tout mener de front</span>
+      <p>Développer sa visibilité, produire de nouveaux titres <i>et</i> monter un spectacle ambitieux en même temps, c'est trop. Le conseil : <b>garder un cap clair</b>, et d'abord <b>faire les chansons</b>. L'idéal est de s'appuyer sur une structure (SMAC, metteur en scène) qui porte la production, pour ne garder que la création et la scène.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s7" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">7</div><div><h2>Construire son EPK avec l'IA</h2><div class="tc">62:00 — 67:00</div></div></div>
+  <div class="cbody">
+    <p>Objectif : une <b>page EPK</b> (dossier de presse digital) distincte du site, vers laquelle renvoie l'email, avec bio, chiffres, galerie, vidéos et un bouton <b>demande de devis</b>.</p>
+    <div class="box b-key">
+      <span class="bt">Partir d'un modèle, pas d'une copie</span>
+      <p>On génère la page avec l'IA en lui donnant un <b>modèle de structure</b> (une page qu'on aime) et son propre univers (photos, logo, bio du site). L'erreur à corriger : l'IA qui <b>duplique</b> le site existant au lieu d'en reprendre seulement la trame.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s8" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">8</div><div><h2>Le réseau : la stratégie de l'interview</h2><div class="tc">67:00 — 78:00</div></div></div>
+  <div class="cbody">
+    <p>Même avec de l'argent, il faut se vendre : les gros acteurs ne vous connaissent pas d'emblée. La recommandation que « tout le monde ignore » : se créer un <b>prétexte</b> pour les rencontrer.</p>
+    <div class="box b-key">
+      <span class="bt">Interviewer pour entrer dans le réseau</span>
+      <p>Au prétexte d'un podcast, d'un livre ou d'un documentaire, on sollicite une <b>interview</b> d'une personnalité du secteur. La plupart ne sont pas durs d'accès : il faut juste un <b>motif</b>. Une heure passée ensemble vous place déjà devant 95 % de ceux qui gravitent autour d'elle. Le prétexte n'a même pas besoin d'exister vraiment.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Le réseau se joue sur la durée</span>
+      <p>Le réseau n'est pas un retour immédiat : on <b>sème des graines</b>. Être généreux, bien traiter les gens, demander des <b>recommandations</b> (avec un motif, c'est plus facile) — chaque personne est connectée à tout un réseau, et un geste peut payer des années plus tard.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s9" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">9</div><div><h2>Finaliser et héberger sa page</h2><div class="tc">78:00 — 106:00</div></div></div>
+  <div class="cbody">
+    <p>Une belle page prend du temps : <b>plusieurs jours</b>, par itérations. On accepte un démarrage imparfait et on affine. Tout part de la <b>qualité des photos</b> : réunir un dossier (un kit presse, 70 photos) et laisser l'IA en proposer plusieurs versions.</p>
+    <div class="box b-tip">
+      <span class="bt">Guider l'IA section par section</span>
+      <p>On décrit précisément chaque bloc (hero, sommaire dynamique, galerie, player vidéo), on s'inspire de galeries de design (Framer, Dribbble), et on débloque l'IA en lui envoyant des <b>captures d'écran</b> quand le rendu ne correspond pas.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Mettre en ligne sur GitHub Pages</span>
+      <p>La page s'héberge simplement sur <b>GitHub Pages</b> (même sans être développeur) : ouvrir son dépôt, « Add file » → « Upload file », valider pour publier, sur un chemin dédié (ex. <i>/epk</i>). Un agent IA relié au dépôt peut même publier à votre place. Penser au rendu <b>responsive</b> (mobile).</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s10" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">10</div><div><h2>La vidéo teaser qui donne envie</h2><div class="tc">106:00 — 115:00</div></div></div>
+  <div class="cbody">
+    <p>L'extrait « regardez ceci » doit durer <b>45 s à 2 min</b> maximum, avec un montage très dynamique.</p>
+    <div class="box b-key">
+      <span class="bt">Performance scénique + preuve sociale</span>
+      <p>Deux ingrédients : des images de <b>performance</b> (scène, lumières, musiciens) et de la <b>preuve sociale</b> (un public en transe, des plans larges de salle pleine). L'objectif : que le programmateur <b>se projette</b> — « j'imagine ça dans ma salle et ça me plaît ».</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">L'image prime sur le son</span>
+      <p>Un son imparfait n'est pas rédhibitoire : ce sont les <b>images</b> qui portent le teaser. On reste sur du <b>live</b> (pas de clip ici), et on accroche dès les 30 premières secondes. Les vidéos live complètes et les clips, eux, ont leur propre section plus bas sur la page.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s11" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">11</div><div><h2>La demande de devis et le premier contact</h2><div class="tc">115:00 — 1 h 58</div></div></div>
+  <div class="cbody">
+    <p>La demande de devis peut rester <b>très simple</b> : un bouton qui ouvre un brouillon d'email. L'automatisation (agenda en ligne) viendra plus tard, quand le volume le justifiera.</p>
+    <div class="box b-tip">
+      <span class="bt">Rappeler plutôt que répondre par mail</span>
+      <p>Quand une demande arrive, si un numéro figure, <b>appeler</b> plutôt que répondre par écrit : « avant de vous envoyer le devis, j'avais quelques questions… ». On <b>qualifie</b> (type d'événement, budget, format) et on crée un premier contact. Et pour une date, un <b>contrat</b> fixe les choses et évite d'être baladé.</p>
+    </div>
+  </div>
+</section>
+
+<div class="faq">
+  <div class="bar"></div>
+  <div class="faqhead">
+    <h2>Questions / Réponses</h2>
+    <p>Les points traités pendant la session, regroupés par thème — généralisés, sans noms propres.</p>
+  </div>
+  <div class="faqbody">
+
+    <div class="faqcat">L'email de prospection</div>
+    <div class="qa"><div class="q"><span>Q1.</span>Comment accrocher un programmateur dès l'objet ?</div><div class="a"><p>Jouer sur la <strong>curiosité</strong> et une pointe de familiarité (« Voilà pourquoi on me reprogramme souvent… ») pour donner envie d'ouvrir.</p></div></div>
+    <div class="qa"><div class="q"><span>Q2.</span>Quelle est la bonne mécanique du message ?</div><div class="a"><p>Entrer par l'<strong>empathie</strong> (le programmateur prend 100 % du risque), ponctuer de « c'est vrai, non ? », <strong>normaliser</strong> son comportement, puis poser l'exception (« on me reprogramme »).</p></div></div>
+    <div class="qa"><div class="q"><span>Q3.</span>Quel call-to-action utiliser ?</div><div class="a"><p>« <strong>Regardez cet extrait</strong> » plutôt que « découvrez mon dossier » : l'extrait promet 30 secondes, le dossier fait fuir.</p></div></div>
+    <div class="qa"><div class="q"><span>Q4.</span>Faut-il un message universel ?</div><div class="a"><p>Non : on <strong>teste</strong> et on <strong>adapte à la cible</strong>. « Reprogrammé trois fois » parle à un comité des fêtes, moins à un gros festival.</p></div></div>
+
+    <div class="faqcat">Un email crédible</div>
+    <div class="qa"><div class="q"><span>Q5.</span>Comment un email ne trahit pas un mailing ?</div><div class="a"><p>En utilisant l'<strong>éditeur simple</strong> de l'outil (pas le mode newsletter), en Arial 12, sans logo — indiscernable d'un vrai email.</p></div></div>
+    <div class="qa"><div class="q"><span>Q6.</span>Quelle accroche fonctionne très bien ?</div><div class="a"><p>Citer un <strong>nom connu en commun</strong> : « on a parlé de votre festival », « on a évoqué votre travail avec untel ». La curiosité fait répondre.</p></div></div>
+    <div class="qa"><div class="q"><span>Q7.</span>Faut-il envoyer en masse ?</div><div class="a"><p>Au départ, non : le <strong>one-by-one</strong> (un petit mail par jour, étalé) est le plus efficace. La masse viendra plus tard.</p></div></div>
+
+    <div class="faqcat">Crédit d'impôt (CIPP)</div>
+    <div class="qa"><div class="q"><span>Q8.</span>Par quoi commence le crédit d'impôt ?</div><div class="a"><p>Par un <strong>premier bilan comptable</strong> (même non déposé). Le préparer tôt fait gagner des mois.</p></div></div>
+    <div class="qa"><div class="q"><span>Q9.</span>Comment s'affilier ?</div><div class="a"><p>Au <strong>CNM</strong> : créer un compte, puis adhérer comme structure (bilan, attestation de régularité fiscale), et faire une <strong>demande d'agrément provisoire</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q10.</span>Avant ou après les dépenses ?</div><div class="a"><p><strong>Avant</strong> : une fois l'agrément obtenu, toutes les dépenses du projet deviennent éligibles. On demande l'agrément définitif à la clôture.</p></div></div>
+    <div class="qa"><div class="q"><span>Q11.</span>Combien récupère-t-on ?</div><div class="a"><p>Environ <strong>40 %</strong> des dépenses éligibles — déduit de l'impôt dû, ou viré directement si l'on n'a pas d'impôt à payer. Quel que soit le montant.</p></div></div>
+
+    <div class="faqcat">Aides, résidences, spectacle</div>
+    <div class="qa"><div class="q"><span>Q12.</span>Comment savoir à quelles aides on a droit ?</div><div class="a"><p>Par un <strong>test d'éligibilité</strong> rempli honnêtement. Il suffit d'une aide pour que ce soit un levier — on tente même en doutant.</p></div></div>
+    <div class="qa"><div class="q"><span>Q13.</span>À quoi servent les résidences ?</div><div class="a"><p>À travailler souvent <strong>sans rien débourser</strong> et à se faire un <strong>pied d'entrée dans les SMAC</strong> pour les saisons suivantes.</p></div></div>
+    <div class="qa"><div class="q"><span>Q14.</span>Quel est le piège à éviter ?</div><div class="a"><p>Tout mener de front. Il faut <strong>garder un cap</strong> et d'abord faire les chansons ; s'appuyer sur une structure pour la production.</p></div></div>
+
+    <div class="faqcat">EPK et réseau</div>
+    <div class="qa"><div class="q"><span>Q15.</span>Qu'est-ce qu'un EPK et comment le faire ?</div><div class="a"><p>Un <strong>dossier de presse digital</strong> (bio, chiffres, galerie, devis). On le génère avec l'IA à partir d'un modèle de structure et de son univers.</p></div></div>
+    <div class="qa"><div class="q"><span>Q16.</span>Comment entrer dans un réseau ?</div><div class="a"><p>Par la <strong>stratégie de l'interview</strong> : solliciter une personnalité au prétexte d'un podcast ou d'un livre. Il faut un motif, pas une demande directe.</p></div></div>
+    <div class="qa"><div class="q"><span>Q17.</span>Le réseau paie-t-il tout de suite ?</div><div class="a"><p>Non : on <strong>sème des graines</strong>. Générosité, bons contacts et recommandations peuvent payer des années plus tard.</p></div></div>
+
+    <div class="faqcat">Mise en ligne et teaser</div>
+    <div class="qa"><div class="q"><span>Q18.</span>Où héberger sa page ?</div><div class="a"><p>Sur <strong>GitHub Pages</strong>, simplement (Add file → Upload file → publier), sur un chemin dédié. Penser au rendu <strong>mobile</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q19.</span>Que mettre dans la vidéo teaser ?</div><div class="a"><p>45 s à 2 min de <strong>performance scénique + preuve sociale</strong> (public en transe). L'image prime sur le son ; du live, pas de clip.</p></div></div>
+    <div class="qa"><div class="q"><span>Q20.</span>Comment gérer une demande de devis ?</div><div class="a"><p>Rester <strong>simple</strong> (un mail), <strong>appeler</strong> plutôt que répondre par écrit pour qualifier, et sécuriser une date par un <strong>contrat</strong>.</p></div></div>
+
+  </div>
+</div>
+
+<div class="plan">
+  <h2>Plan d'action</h2>
+  <p>Cochez au fur et à mesure. Quatre phases : prospecter, financer, présenter, mettre en ligne.</p>
+
+  <div class="phase">Phase 1 — Prospecter</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Email</b>Écrire un email empathie + exception, avec « regardez cet extrait » en call-to-action, et le tester</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Crédibilité</b>Envoyer en éditeur simple (Arial 12, sans logo), en one-by-one, avec une accroche « nom connu »</span></li>
+  </ul>
+
+  <div class="phase">Phase 2 — Financer</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>CIPP</b>Préparer son bilan au plus tôt, s'affilier au CNM et faire la demande d'agrément provisoire AVANT de dépenser</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Aides</b>Faire le test d'éligibilité en janvier et tenter toutes les aides, même en doutant (régionales, ADAMI, SPEDIDAM)</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Scène</b>Viser une résidence ou une mise à disposition de salle comme pied d'entrée dans les SMAC</span></li>
+  </ul>
+
+  <div class="phase">Phase 3 — Présenter</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>EPK</b>Monter un dossier de presse digital avec l'IA à partir d'un modèle et de 70 photos de qualité</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Réseau</b>Déclencher des interviews de personnalités du secteur et demander des recommandations avec un motif</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Teaser</b>Monter une vidéo de 45 s à 2 min : performance scénique + preuve sociale, l'image avant le son</span></li>
+  </ul>
+
+  <div class="phase">Phase 4 — Mettre en ligne et closer</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Hébergement</b>Publier l'EPK sur GitHub Pages, sur un chemin dédié, et vérifier le rendu mobile</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Devis</b>Rester en one-by-one : appeler pour qualifier la demande et sécuriser chaque date par un contrat</span></li>
+  </ul>
+</div>
+
+<div class="quiz">
+  <h2>Quiz — 8 questions</h2>
+  <p>Pour vérifier que les mécanismes de la session sont bien assimilés.</p>
+
+  <div class="qz" data-g="1">
+    <p class="qt">1. Sur quoi repose l'email de prospection ?</p>
+    <div class="opt">Vanter l'artiste dès la première ligne</div>
+    <div class="opt">L'empathie envers le programmateur, puis l'exception qui confirme la règle</div>
+    <div class="opt">Une longue biographie</div>
+    <div class="fb">On entre par le problème du programmateur (il prend 100 % du risque), on normalise, puis on se pose en exception. L'email parle de lui, pas de soi.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">2. Quel call-to-action privilégier ?</p>
+    <div class="opt">« Découvrez mon dossier de presse complet »</div>
+    <div class="opt">« Cliquez pour tout savoir sur moi »</div>
+    <div class="opt">« Regardez cet extrait, vous comprendrez pourquoi »</div>
+    <div class="fb">« Regardez cet extrait » promet 30 secondes et donne envie de cliquer ; « mon dossier » fait fuir. L'EPK doit ensuite accrocher dans les trois premières secondes.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">3. Comment un email évite de ressembler à un mailing ?</p>
+    <div class="opt">En ajoutant un beau bandeau et un logo</div>
+    <div class="opt">En utilisant l'éditeur simple, Arial 12, sans logo</div>
+    <div class="opt">En l'envoyant le dimanche</div>
+    <div class="fb">Le mode newsletter se repère (mise en page, logo). L'éditeur simple en Arial 12 rend le message indiscernable d'un vrai email — à vérifier aussi sur mobile.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">4. Quand faire sa demande de crédit d'impôt (CIPP) ?</p>
+    <div class="opt">Avant de dépenser, dès qu'on a un bilan</div>
+    <div class="opt">Seulement une fois le projet terminé</div>
+    <div class="opt">Jamais, c'est réservé aux gros labels</div>
+    <div class="fb">Il faut un premier bilan et une affiliation CNM, puis un agrément provisoire AVANT de dépenser : les dépenses du projet deviennent alors éligibles (~40 % récupérés).</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">5. Que faire des aides quand on n'est pas sûr d'être éligible ?</p>
+    <div class="opt">Attendre d'être certain des critères</div>
+    <div class="opt">Ne rien tenter pour ne pas perdre de temps</div>
+    <div class="opt">Tenter quand même : il suffit d'une aide pour que ce soit un levier</div>
+    <div class="fb">On remplit le test d'éligibilité honnêtement et on tente, même en doutant. Une demande remplie « à la va-vite » peut aboutir.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">6. Comment entrer dans le réseau de gros acteurs ?</p>
+    <div class="opt">En leur demandant directement de vous signer</div>
+    <div class="opt">Par la stratégie de l'interview (podcast, livre), avec un motif</div>
+    <div class="opt">En attendant qu'ils vous repèrent</div>
+    <div class="fb">La plupart ne sont pas durs d'accès : il faut un prétexte (une interview) et un motif. Une heure passée ensemble vous place devant la majorité de ceux qui gravitent autour d'eux.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">7. Qu'est-ce qui compte le plus dans une vidéo teaser ?</p>
+    <div class="opt">Performance scénique et preuve sociale, avec de bonnes images</div>
+    <div class="opt">Un son parfaitement mixé</div>
+    <div class="opt">Un extrait de clip bien produit</div>
+    <div class="fb">Ce sont les images (scène + public en transe) qui portent le teaser ; un son imparfait n'est pas rédhibitoire. On reste sur du live et on accroche dès les 30 premières secondes.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">8. Comment gérer une demande de devis au départ ?</p>
+    <div class="opt">Tout automatiser avec un agenda en ligne</div>
+    <div class="opt">Répondre uniquement par un email type</div>
+    <div class="opt">Rester en one-by-one, appeler pour qualifier, puis un contrat</div>
+    <div class="fb">Au début, le one-by-one est plus efficace : appeler pour qualifier la demande (événement, budget, format) crée un contact, et un contrat sécurise la date. L'automatisation viendra avec le volume.</div>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="wrap">
+    <p><b>Producteur à Succès</b> — Session individuelle du 9 décembre 2026</p>
+    <p>Support : 255 repères · 11 sections · 20 questions-réponses · plan d'action en 4 phases</p>
+    <p>La personne accompagnée et celles citées ne sont pas nommées, et ce support ne reprend que la partie pratique de la session. Les montants, aides et règles fiscales sont des repères donnés à l'oral, pas des avis professionnels : chaque cas se vérifie auprès de l'organisme concerné ou d'un professionnel.</p>
+  </div>
+</footer>
+
+<script>
+var CH = [[673, "Une idée d'email de prospection booking"], [700, "L'objet : « Voilà pourquoi on me reprogramme »"], [714, "L'accroche qui capte le cerveau"], [732, "Le risque pris par le programmateur"], [736, "Créer du conversationnel : « c'est vrai, non ? »"], [786, "Décryptage de l'objet d'email"], [794, "Jouer sur le FOMO du programmateur"], [809, "Pourquoi une pointe de vulgarité"], [829, "Entrer dans le problème par l'empathie"], [840, "Le slippery slide effect"], [843, "Enfoncer le couteau dans la plaie"], [851, "Enfoncer le couteau : salle vide, réputation"], [874, "Le réel : on travaille avec les mêmes"], [903, "La réaction : « je ne t'en veux pas »"], [916, "Normaliser le comportement du prospect"], [924, "L'exception qui confirme la règle"], [952, "L'objection : n'est-ce pas contradictoire ?"], [977, "On ne critique pas, on comprend"], [993, "Se mettre à la place du programmateur"], [1038, "Un détail de formulation qui compte"], [1057, "« Regardez cet extrait » plutôt que « mon EPK »"], [1061, "Pourquoi « extrait » rassure et « dossier » freine"], [1085, "Un EPK qui accroche en trois secondes"], [1093, "La grille d'objectifs de l'email"], [1124, "Tester malgré les doutes"], [1133, "Le désaccord : « programmé 3 fois », c'est rare"], [1136, "Adapter le message selon la cible"], [1161, "Le reproche : trop « pub » et trop long"], [1203, "L'extrait doit être très impactant"], [1216, "Le risque d'une promesse non tenue"], [1262, "Un ton conversationnel, facile à lire"], [1309, "Une résidence d'écriture et des contacts"], [1329, "Croiser des artistes qui tournent"], [1388, "L'accroche « on a parlé de votre festival »"], [1402, "Réutiliser un nom connu comme accroche"], [1423, "Une approche qui a généré des réponses"], [1438, "La curiosité déclenchée par un nom commun"], [1462, "Le problème : un email qui sent le mailing"], [1482, "Faire un email qui ressemble à un vrai"], [1503, "La discipline : un email par jour"], [1517, "Préférer les emails classiques au départ"], [1526, "Ne pas faire ce qu'on déteste subir"], [1567, "L'email one-by-one, très efficace"], [1578, "Étaler ses envois pour rester crédible"], [1588, "Pour la masse : bien paramétrer l'outil"], [1622, "Demander un aperçu sobre à l'IA"], [1692, "Choisir l'éditeur simple, pas la newsletter"], [1704, "Rédiger puis prévisualiser son email"], [1781, "Vérifier le rendu dans sa boîte mail"], [1786, "Retirer le logo pour un rendu naturel"], [1814, "Reproduire la police d'un email Gmail"], [1829, "Police Arial pour un rendu standard"], [1876, "Un email indétectable comme mailing"], [1897, "Finaliser l'objet avant le test"], [1961, "Ajuster la taille de police (12)"], [1976, "Itérer jusqu'au bon rendu"], [2008, "Récapitulatif : créer l'email pas à pas"], [2053, "Vérifier le rendu sur mobile"], [2070, "Ne pas trahir l'intention humanisante"], [2095, "Prochain sujet : la vidéo de l'EPK"], [2123, "Créer une page de devis sur son site"], [2150, "Mettre en place le crédit d'impôt"], [2175, "La clôture de l'exercice de la société"], [2186, "Préparer son bilan au plus tôt"], [2192, "Faire son bilan sans comptable"], [2258, "Le crédit d'impôt en deux étapes"], [2284, "Étape 1 : avoir un premier bilan"], [2288, "Étape 2 : s'affilier au CNM"], [2320, "Pourquoi embaucher et déclarer"], [2344, "Créer son compte CNM"], [2371, "Faire une demande d'adhésion"], [2413, "Les pièces demandées pour l'affiliation"], [2430, "L'attestation de régularité fiscale"], [2468, "Être à jour de ses impôts, condition clé"], [2506, "Les données économiques à compléter"], [2525, "Trouver l'onglet crédit d'impôt"], [2529, "Faire une demande d'agrément"], [2550, "Trois crédits d'impôt : prod, spectacle, édition"], [2555, "Commencer par l'agrément provisoire"], [2590, "Le faire avant les dépenses, pas après"], [2594, "Le principe du crédit d'impôt, réexpliqué"], [2637, "Les dépenses éligibles après l'agrément"], [2651, "20 000 € de dépenses, 8 000 € récupérés"], [2682, "Clôturer par l'agrément définitif"], [2708, "Le plafond des dépenses éligibles"], [2733, "Un virement même sans impôt à payer"], [2749, "40 % quel que soit le montant"], [2767, "L'effet démarre à la validation"], [2800, "Rattacher ses dépenses au projet"], [2810, "Documenter le lien avec le projet"], [2836, "Dépenses promo et jeux concours"], [2850, "Les contrôles pour les grosses structures"], [2864, "Un déplacement pro comme dépense éligible"], [2897, "La rémunération d'auteur mensuelle"], [2932, "Une rémunération en charge déductible"], [2945, "Une rémunération rattachée au projet"], [2968, "L'effet cumulé déduction + crédit d'impôt"], [2976, "La logique d'amortissement des majors"], [3001, "L'ingénierie financière des grosses structures"], [3028, "Rouvrir la section aides en janvier"], [3057, "Le test d'éligibilité aux aides"], [3086, "Une seule aide est déjà un levier"], [3092, "Tenter une aide même en doutant"], [3107, "Une aide obtenue contre toute attente"], [3137, "Repérer les aides d'un artiste similaire"], [3173, "Les subventions régionales"], [3183, "Le mécénat comme source de financement"], [3220, "Monter un dossier de résidence"], [3241, "L'envie de monter un vrai spectacle"], [3267, "La résidence de création technique"], [3287, "Un pied d'entrée dans les SMAC"], [3297, "Ne pas trop charger la barque"], [3323, "Trop de chantiers en même temps"], [3355, "Repenser son format scénique"], [3384, "Un format trio plus souple"], [3429, "Garder un cap clair"], [3460, "D'abord : faire des chansons"], [3488, "S'appuyer sur une structure qui accompagne"], [3495, "Déléguer la production du spectacle"], [3505, "Travailler avec un metteur en scène"], [3547, "Être prêt si l'opportunité arrive"], [3562, "Une opportunité de salle"], [3597, "Une belle salle de 650 places"], [3611, "Une salle sans la technique"], [3648, "Le secteur fonctionne un an à l'avance"], [3678, "Une salle qui crée une dynamique"], [3700, "Passons à la création de la page EPK"], [3742, "Définir l'objectif de la page"], [3757, "Une page de devis cliquable"], [3804, "Un bouton qui ouvre un email"], [3816, "Reprendre une structure de page existante"], [3874, "Le prompt pour générer la page HTML"], [3903, "Où est hébergé le domaine"], [3932, "Laisser l'IA travailler"], [3955, "Dicter à l'IA avec un bon outil vocal"], [3996, "Pour les tourneurs, il faut être bankable"], [4002, "Faire s'inspirer l'IA de son site"], [4019, "On est tous un peu « 10 quelque chose »"], [4050, "Faire respecter son design à l'IA"], [4075, "Réutiliser ses photos et son logo"], [4095, "Même avec de l'argent, il faut se vendre"], [4125, "Les gros ne vous connaissent pas d'emblée"], [4138, "Une recommandation souvent ignorée"], [4160, "Interviewer des personnalités comme stratégie"], [4172, "L'exemple d'une interview qui ouvre un réseau"], [4192, "Les gros acteurs sont accessibles"], [4205, "Avoir un motif pour démarcher"], [4223, "Le prétexte de l'interview"], [4251, "Passer du temps réel avec une personne clé"], [4313, "Se fixer un challenge pour agir"], [4335, "Le réseau sert quand on a quelque chose"], [4349, "Plus on rencontre, plus les portes s'ouvrent"], [4360, "Réseauter sans « gratter »"], [4369, "La générosité comme stratégie longue"], [4385, "Chaque personne est connectée à un réseau"], [4403, "Bien traiter les gens qu'on rencontre"], [4436, "Investir sans attendre de retour immédiat"], [4447, "Un geste qui paie des années plus tard"], [4469, "La trace laissée en ligne qui rassure"], [4511, "Semer des graines dans le temps"], [4518, "Observer les phases d'un contact de longue date"], [4545, "Comment une relation se concrétise"], [4575, "Le réseau n'est pas un retour immédiat"], [4607, "Demander à être mis en relation"], [4636, "Un motif rend la recommandation facile"], [4666, "Le prétexte n'a pas besoin d'exister vraiment"], [4683, "L'IA a juste copié le site : recadrer"], [4712, "Un EPK accessible depuis partout"], [4721, "L'EPK, un dossier de presse digital"], [4725, "Même design, informations différentes"], [4757, "Donner un modèle de structure à l'IA"], [4834, "Un site qui fait trop « IA »"], [4846, "Une page qui donne envie"], [4859, "Se former en continu"], [4915, "Profiter des avantages d'une formation"], [4927, "Renouveler ses visuels"], [4977, "Alimenter l'IA avec sa vraie bio"], [5055, "Prévisualiser le résultat de l'IA"], [5083, "Un travail qui dépend de vos goûts"], [5095, "Une page prend des jours : donner des exemples"], [5104, "Décrire précisément ce qu'on veut voir"], [5145, "Garder le même visuel « héros »"], [5156, "Un sommaire dynamique vers les sections"], [5176, "Où chercher l'inspiration design"], [5213, "S'inspirer de templates (Framer)"], [5222, "Dribbble pour les idées de design"], [5285, "Nettoyer les éléments inutiles"], [5304, "Trop d'informations à l'écran"], [5337, "Organiser les sections en colonnes"], [5400, "Soigner l'homogénéité visuelle"], [5407, "Partir d'une page toute faite"], [5455, "Site et EPK : deux pages distinctes"], [5466, "Changer la photo pour différencier"], [5474, "Bloquer trois jours pour une vraie page"], [5509, "Guider l'IA section par section"], [5557, "La galerie photo, le gros du travail"], [5572, "Alimenter l'IA avec beaucoup de photos"], [5580, "Intégrer un player vidéo"], [5605, "Partir d'une vision claire"], [5633, "Accepter un démarrage imparfait"], [5648, "Comparer plusieurs versions"], [5663, "Tout part de la qualité des photos"], [5682, "Partir de son kit presse existant"], [5721, "Transformer un kit presse en page HTML"], [5739, "Attention à la qualité des photos sources"], [5769, "Demander une page HTML à l'IA"], [5778, "Mettre la page en ligne sur son domaine"], [5808, "Créer un sous-domaine ou un chemin dédié"], [5836, "Débloquer l'IA avec des captures d'écran"], [5869, "Demander la procédure de mise en ligne"], [5907, "Un outil qui publie à votre place"], [5931, "Le site est en réalité sur GitHub Pages"], [5939, "L'IA prépare le dossier à publier"], [5952, "Ouvrir son dépôt GitHub"], [5973, "GitHub Pages pour héberger simplement"], [6034, "Trouver son repository"], [6049, "Ajouter un fichier au dépôt"], [6060, "Uploader le fichier de la page"], [6082, "Valider pour publier"], [6101, "Pourquoi un agent IA facilite la publication"], [6150, "Les outils IA du quotidien"], [6205, "Ouvrir une nouvelle session de travail"], [6229, "Se connecter à son compte"], [6269, "Valider par code de sécurité"], [6330, "Reprendre le travail dans l'outil"], [6345, "Créer la page dans l'environnement IA"], [6388, "Que mettre dans une vidéo attractive"], [6412, "La bonne durée d'un teaser"], [6427, "Un montage dynamique et rythmé"], [6431, "Performance scénique + preuve sociale"], [6481, "L'exemple d'un très bon teaser"], [6532, "L'importance des plans de public"], [6546, "30 secondes qui donnent envie d'acheter"], [6563, "Faut-il mettre du son sur le teaser ?"], [6587, "L'image prime sur le son"], [6610, "Un son imparfait n'est pas rédhibitoire"], [6642, "Un teaser live qui marque malgré la qualité"], [6669, "Seul compte l'impact final"], [6676, "Du live, pas de clip, à cet endroit"], [6707, "Créer des images de public avec l'IA"], [6735, "Donner envie de vous programmer"], [6741, "Aider le programmateur à se projeter"], [6815, "Montrer l'énergie et le plaisir sur scène"], [6827, "Alléger les effets"], [6845, "Proposer aussi des vidéos live complètes"], [6866, "Accrocher dès les 30 premières secondes"], [6873, "Lever le doute du démarchage à froid"], [6917, "La demande de devis par simple mail"], [6953, "Rester en one-by-one au départ"], [6957, "Automatiser plus tard avec un agenda"], [6981, "Rappeler plutôt que répondre par email"], [6989, "Qualifier la demande avant le devis"], [7030, "Penser au rendu mobile (responsive)"], [7062, "Sécuriser une date par un contrat"], [7102, "Clôture : finir l'EPK pour la suite"]];
+
+var frame = document.getElementById('vimeoPlayer');
+
+function fmt(s){ var m = Math.floor(s/60), x = s%60; return m + ':' + (x<10?'0':'') + x; }
+
+function seek(sec){
+  if (!frame || !frame.contentWindow) return;
+  try {
+    frame.contentWindow.postMessage(JSON.stringify({method:'setCurrentTime', value: sec}), '*');
+    frame.contentWindow.postMessage(JSON.stringify({method:'play'}), '*');
+  } catch(e){}
+  var top = frame.getBoundingClientRect().top + window.pageYOffset - 20;
+  window.scrollTo({top: top < 0 ? 0 : top, behavior:'smooth'});
+}
+
+(function(){
+  var host = document.getElementById('chlist');
+  if (!host) return;
+  CH.forEach(function(c){
+    var b = document.createElement('button');
+    var t = document.createElement('b'); t.textContent = fmt(c[0]);
+    var s = document.createElement('span'); s.textContent = c[1];
+    b.appendChild(t); b.appendChild(s);
+    b.addEventListener('click', function(){ seek(c[0]); });
+    host.appendChild(b);
+  });
+})();
+
+(function(){
+  document.querySelectorAll('.tc').forEach(function(el){
+    var parts = el.textContent.split(/(\d+:\d{2})/);
+    if (parts.length < 2) return;
+    el.textContent = '';
+    parts.forEach(function(p){
+      if (/^\d+:\d{2}$/.test(p)) {
+        var mm = p.split(':');
+        var sec = parseInt(mm[0],10)*60 + parseInt(mm[1],10);
+        var btn = document.createElement('button');
+        btn.className = 'seek'; btn.textContent = p;
+        btn.addEventListener('click', function(){ seek(sec); });
+        el.appendChild(btn);
+      } else {
+        el.appendChild(document.createTextNode(p));
+      }
+    });
+  });
+})();
+
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  document.getElementById('progress').style.width = p + '%';
+});
+
+document.querySelectorAll('.chk li').forEach(function(li){
+  li.addEventListener('click', function(){ li.classList.toggle('done'); });
+});
+
+(function(){
+  var total = document.querySelectorAll('.qz').length, answered = 0, good = 0;
+  document.querySelectorAll('.qz').forEach(function(qz){
+    var g = parseInt(qz.getAttribute('data-g'), 10);
+    var opts = qz.querySelectorAll('.opt');
+    var fb = qz.querySelector('.fb');
+    opts.forEach(function(opt, i){
+      opt.addEventListener('click', function(){
+        if (qz.classList.contains('answered')) return;
+        qz.classList.add('answered');
+        answered++;
+        if (i === g) { opt.classList.add('good'); good++; }
+        else { opt.classList.add('bad'); opts[g].classList.add('good'); }
+        fb.classList.add('show');
+        if (answered === total) {
+          var sc = document.getElementById('score');
+          sc.textContent = 'Score : ' + good + ' / ' + total + (good === total ? ' — parfait.' : ' — relisez les chapitres concernés.');
+          sc.classList.add('show');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

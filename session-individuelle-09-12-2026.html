@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session individuelle — 9 décembre 2026 : produire, financer et développer un artiste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#6C3AED; --primary-dark:#4C1D95; --primary-light:#EDE9FE;
+  --accent:#F59E0B; --accent-light:#FEF3C7;
+  --success:#10B981; --success-light:#D1FAE5;
+  --danger:#EF4444; --danger-light:#FEE2E2;
+  --info:#3B82F6; --info-light:#DBEAFE;
+  --ink:#1A1523; --muted:#5B5670; --line:#E7E4EF; --bg:#FAF9FC; --card:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(108,58,237,.12);z-index:999}
+#progress{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .1s linear}
+.wrap{max-width:940px;margin:0 auto;padding-inline:20px}
+
+.hero{background:linear-gradient(140deg,#3B1D80 0%,#6C3AED 55%,#8B5CF6 100%);color:#fff;padding-block:60px 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{content:"";position:absolute;left:-60px;bottom:-120px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.05)}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:700;margin-bottom:14px;position:relative;z-index:2}
+.hero .sub{font-size:17px;opacity:.92;max-width:690px;position:relative;z-index:2}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:2}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:10px;font-size:13.5px;font-weight:500}
+
+/* LECTEUR */
+.player-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:-32px;position:relative;z-index:6;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.vid{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chx{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#FBFAFE}
+.chx summary{cursor:pointer;padding:12px 16px;font-weight:650;font-size:14.5px;color:var(--primary-dark);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chx summary::-webkit-details-marker{display:none}
+.chx summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+.chx[open] summary::before{content:"▾ "}
+.chx summary em{font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}
+.chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:2px;max-height:330px;overflow-y:auto;padding:0 10px 12px}
+.chlist button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;line-height:1.45;transition:background .12s}
+.chlist button:hover{background:var(--primary-light);color:var(--primary-dark)}
+.chlist b{flex-shrink:0;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;min-width:54px}
+button.seek{background:var(--primary-light);border:1px solid #DDD3FA;color:var(--primary-dark);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;cursor:pointer;font-variant-numeric:tabular-nums;transition:all .12s}
+button.seek:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.player-wrap + .toc{margin-top:26px}
+
+.toc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:-32px;position:relative;z-index:5;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.toc h2{font-family:'Space Grotesk',sans-serif;font-size:18px;margin-bottom:16px;color:var(--primary-dark)}
+.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+.toc li{counter-increment:toc}
+.toc a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;font-size:14.5px;transition:background .15s}
+.toc a:hover{background:var(--primary-light);color:var(--primary-dark)}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--primary);font-size:13px;flex-shrink:0;padding-top:1px}
+
+section.chap{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+section.chap>.bar{height:5px;background:var(--primary)}
+.chap[data-c="a"]>.bar{background:var(--accent)} .chap[data-c="g"]>.bar{background:var(--success)}
+.chap[data-c="b"]>.bar{background:var(--info)} .chap[data-c="r"]>.bar{background:var(--danger)}
+.chead{padding:26px 28px 0;display:flex;gap:14px;align-items:center}
+.cnum{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.chap[data-c="a"] .cnum{background:var(--accent-light);color:#92400E}
+.chap[data-c="g"] .cnum{background:var(--success-light);color:#065F46}
+.chap[data-c="b"] .cnum{background:var(--info-light);color:#1E40AF}
+.chap[data-c="r"] .cnum{background:var(--danger-light);color:#991B1B}
+.chead h2{font-family:'Space Grotesk',sans-serif;font-size:22px;line-height:1.25;font-weight:700}
+.tc{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-top:3px}
+.cbody{padding:18px 28px 28px}
+.cbody p{margin-bottom:14px}
+.cbody h3{font-family:'Space Grotesk',sans-serif;font-size:16.5px;margin:22px 0 10px;color:var(--primary-dark)}
+.cbody ul,.cbody ol{margin:0 0 14px 20px}
+.cbody li{margin-bottom:7px}
+strong{font-weight:650;color:#2D2540}
+em.q{font-style:italic;color:#413655}
+
+.box{border-radius:12px;padding:16px 18px;margin:18px 0;border-left:4px solid;font-size:15px}
+.box .bt{display:block;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child{margin-bottom:0}
+.b-key{background:var(--primary-light);border-color:var(--primary)} .b-key .bt{color:var(--primary-dark)}
+.b-warn{background:var(--accent-light);border-color:var(--accent)} .b-warn .bt{color:#92400E}
+.b-tip{background:var(--success-light);border-color:var(--success)} .b-tip .bt{color:#065F46}
+.b-info{background:var(--info-light);border-color:var(--info)} .b-info .bt{color:#1E40AF}
+.b-danger{background:var(--danger-light);border-color:var(--danger)} .b-danger .bt{color:#991B1B}
+
+.tbl{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+thead th{background:var(--primary);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13.5px}
+tbody td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#FBFAFE}
+
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.pc>div{border-radius:12px;padding:16px 18px;font-size:14.5px}
+.pc .ok{background:var(--success-light);border:1px solid #A7F3D0}
+.pc .ko{background:var(--danger-light);border:1px solid #FECACA}
+.pc h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.pc .ok h4{color:#065F46} .pc .ko h4{color:#991B1B}
+.pc ul{margin:0 0 0 18px} .pc li{margin-bottom:5px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.card{background:#FBFAFE;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:6px;color:var(--primary-dark)}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.stat h4{font-size:22px;font-family:'Space Grotesk',sans-serif}
+
+.tl{list-style:none;margin:18px 0;padding-left:26px;border-left:2px dashed var(--line)}
+.tl li{position:relative;margin-bottom:16px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 2px var(--primary-light)}
+.tl b{display:block;font-family:'Space Grotesk',sans-serif;color:var(--primary-dark)}
+
+details{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#FBFAFE}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;color:var(--primary-dark);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+details[open] summary::before{content:"▾ "}
+details .dc{padding:0 18px 16px;font-size:14.5px}
+
+.pull{margin:22px 0;padding:20px 24px;border-radius:14px;background:linear-gradient(120deg,#2D1B69,#4C1D95);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.45;font-weight:600}
+.pull span{display:block;margin-top:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;opacity:.7;letter-spacing:.03em}
+
+.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+.faq>.bar{height:5px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.faqhead{padding:26px 28px 0}
+.faqhead h2{font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--primary-dark)}
+.faqhead p{color:var(--muted);font-size:15px;margin-top:4px}
+.faqbody{padding:18px 28px 28px}
+.faqcat{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.faqcat:first-child{margin-top:6px}
+.qa{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:#FDFCFF}
+.qa .q{background:linear-gradient(90deg,var(--primary-light),#F6F3FF);padding:13px 18px;font-weight:650;color:var(--primary-dark);font-size:15.5px;display:flex;gap:10px}
+.qa .q span{flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.qa .a{padding:15px 18px;font-size:15px}
+.qa .a p{margin-bottom:10px} .qa .a p:last-child{margin-bottom:0}
+
+.plan{background:linear-gradient(140deg,#0F172A,#1E1B4B);color:#fff;border-radius:18px;padding:30px 28px;margin-top:26px}
+.plan h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:8px}
+.plan>p{opacity:.8;margin-bottom:20px;font-size:15px}
+.phase{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:22px 0 10px}
+.phase:first-of-type{margin-top:0}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:11px;margin-bottom:9px;font-size:15px;cursor:pointer;transition:background .15s}
+.chk li:hover{background:rgba(255,255,255,.09)}
+.chk .bx{flex-shrink:0;width:20px;height:20px;border:2px solid rgba(255,255,255,.4);border-radius:6px;margin-top:3px;display:grid;place-items:center;font-size:13px;font-weight:700;color:transparent}
+.chk li.done .bx{background:var(--success);border-color:var(--success);color:#fff}
+.chk li.done .tx{opacity:.5;text-decoration:line-through}
+.chk .tx b{display:block;font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;margin-top:26px}
+.quiz h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:6px;color:var(--primary-dark)}
+.quiz>p{color:var(--muted);margin-bottom:22px;font-size:15px}
+.qz{margin-bottom:24px;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+.qz:last-of-type{border-bottom:none}
+.qz .qt{font-weight:650;margin-bottom:12px;font-size:15.5px}
+.opt{display:block;width:100%;text-align:left;background:#FBFAFE;border:1.5px solid var(--line);border-radius:10px;padding:11px 15px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:14.5px;color:var(--ink);transition:all .15s}
+.opt:hover{border-color:var(--primary);background:var(--primary-light)}
+.opt.good{background:var(--success-light);border-color:var(--success);font-weight:600}
+.opt.bad{background:var(--danger-light);border-color:var(--danger)}
+.fb{display:none;margin-top:10px;padding:12px 15px;border-radius:10px;font-size:14.5px;background:var(--info-light);border-left:4px solid var(--info)}
+.fb.show{display:block}
+.score{margin-top:20px;padding:16px;border-radius:12px;background:var(--primary-light);text-align:center;font-weight:650;color:var(--primary-dark);display:none}
+.score.show{display:block}
+
+footer{text-align:center;padding-block:40px 50px;color:var(--muted);font-size:14px}
+footer b{color:var(--primary-dark);font-family:'Space Grotesk',sans-serif}
+
+@media(max-width:640px){
+  .pc{grid-template-columns:1fr}
+  .chead,.faqhead{padding:22px 18px 0} .cbody,.faqbody{padding:16px 18px 22px}
+  .toc{padding:22px 18px} .plan,.quiz{padding:24px 18px}
+  .hero h1{font-size:27px} .pull{font-size:17px;padding:18px}
+  .player-wrap{padding:14px} .chlist{grid-template-columns:1fr;max-height:280px}
+}
+@media print{
+  .progress-wrap{display:none} body{background:#fff}
+  section.chap,.toc,.quiz,.faq{box-shadow:none;break-inside:avoid}
+  .opt{display:none}
+  .vid{display:none} .player-wrap{box-shadow:none;margin-top:20px}
+  .chlist{max-height:none;overflow:visible} .chlist button{padding:3px 0}
+  button.seek{background:none;border:0;padding:0;color:var(--primary-dark)}
+}
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div id="progress"></div></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">Session individuelle · 9 décembre 2026</div>
+    <h1>Produire, financer<br>et développer un artiste</h1>
+    <p class="sub">Plus de deux heures d'accompagnement individuel avec une productrice qui monte tout de front : deux sociétés (production et édition), un premier album, des aides à aller chercher, un artiste à développer. La session déroule le concret — produire un clip sans exploser le budget et savoir à qui il appartient, optimiser ses aides (autoproduction SACEM, SPEDIDAM, CNM, ADAMI), bâtir une fan base à la main puis l'amplifier par la pub et les médias, négocier un attaché de presse et entrer en radio, attirer les maisons de disques, vendre des dates par téléphone, et maîtriser la répartition des droits voisins, le tracking SACEM et l'éditeur à compte d'auteur.</p>
+    <div class="meta">
+      <span>⏱ 2 h 11</span>
+      <span>🎙 Tarik Hamiche</span>
+      <span>👤 Session individuelle</span>
+      <span>📌 169 chapitres</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="player-wrap">
+  <div class="vid">
+    <iframe id="vimeoPlayer"
+      src="https://player.vimeo.com/video/1253871839?h=e444481bea"
+      title="Session individuelle du 9 décembre 2026"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <details class="chx" id="chx">
+    <summary><span>Les 169 chapitres de la session</span><em>Cliquez un chapitre pour y aller</em></summary>
+    <div class="chlist" id="chlist"></div>
+  </details>
+</div>
+
+<nav class="toc">
+  <h2>Au programme</h2>
+  <ol>
+    <li><a href="#s1">Comment lire ce support</a></li>
+    <li><a href="#s2">Le projet : deux sociétés, un album</a></li>
+    <li><a href="#s3">Produire un clip : aides et budget</a></li>
+    <li><a href="#s4">À qui appartient le clip</a></li>
+    <li><a href="#s5">Les aides à l'autoproduction</a></li>
+    <li><a href="#s6">Marketing : le budget et la fan base</a></li>
+    <li><a href="#s7">La publicité : retargeting et webzines</a></li>
+    <li><a href="#s8">Attaché de presse, radio et majors</a></li>
+    <li><a href="#s9">Le booking : trouver et vendre des dates</a></li>
+    <li><a href="#s10">Licences, paie et droits voisins</a></li>
+    <li><a href="#s11">Récupérer et vérifier ses droits</a></li>
+    <li><a href="#s12">ECA, contrats et gestion de droits</a></li>
+  </ol>
+</nav>
+
+<section class="chap" id="s1" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">1</div><div><h2>Comment lire ce support</h2><div class="tc">00:00 — 01:55</div></div></div>
+  <div class="cbody">
+    <p>Cette session est un <b>accompagnement individuel</b> : une suite de réponses aux questions d'une productrice sur ses projets en cours. Le cadre est posé d'emblée : c'est un temps entièrement consacré à elle.</p>
+    <div class="box b-info">
+      <span class="bt">Ce que ce support ne contient pas</span>
+      <p>La personne accompagnée, son artiste et les personnes citées ne sont pas nommés. Les montants, aides et règles sont des <b>repères donnés à l'oral</b>, à vérifier auprès de l'organisme concerné (SACEM, SPEDIDAM, CNM, ADAMI, SPPF) ou d'un professionnel.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s2" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">2</div><div><h2>Le projet : deux sociétés, un album</h2><div class="tc">01:55 — 06:51</div></div></div>
+  <div class="cbody">
+    <p>Point de départ : produire un ami artiste. Sur conseil de l'avocate et de l'expert-comptable, deux structures ont été créées — une <b>société de production</b> et une <b>société d'édition</b> — avec tout ce que cela implique de contrats (travail, cession-édition, coédition).</p>
+    <div class="box b-key">
+      <span class="bt">Où en est le projet</span>
+      <p>Un premier album enregistré, tous les titres déclarés à la SACEM, affiliations CNM et SPPF (l'artiste à l'ADAMI et la SPEDIDAM). Après un an bloqué sans distributeur, un distributeur est trouvé : on <b>repart proprement</b>, en ressortant aussi les premiers titres.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s3" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">3</div><div><h2>Produire un clip : aides et budget</h2><div class="tc">06:51 — 20:35</div></div></div>
+  <div class="cbody">
+    <p>Un clip se prépare, avec une aide à l'image SPEDIDAM.</p>
+    <div class="box b-key">
+      <span class="bt">Modifier son projet en cours de route</span>
+      <p>Une convention de subvention n'interdit pas de changer un synopsis (ça arrive tout le temps) : il suffit de <b>rester transparent sur le budget</b> et de prévenir par écrit. On se base sur le budget réellement consommé. On peut aussi <b>cumuler</b> plusieurs aides sur un même projet (SPEDIDAM, CNM, aide ADAMI formats courts).</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Un clip efficace et pas cher</span>
+      <p>Viser un <b>réalisateur talentueux mais débutant</b>, repéré sur les plateformes, prêt à travailler avec les moyens du bord pour enrichir son CV. Un indépendant qui s'arrange avec son équipe fait économiser énormément, là où une grosse équipe (chef op, cachets, figurants) fait exploser le budget.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s4" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">4</div><div><h2>À qui appartient le clip</h2><div class="tc">20:35 — 29:38</div></div></div>
+  <div class="cbody">
+    <p>Comme un morceau, un clip a deux types de propriété.</p>
+    <div class="box b-key">
+      <span class="bt">Auteur-réalisateur et producteur</span>
+      <p>Les <b>droits d'auteur-réalisateur</b> reviennent à celui qui <b>écrit le scénario</b> (pas au caméraman ni au monteur) : ~20 % des droits de diffusion, via un dépôt SACEM. Les <b>droits voisins</b> reviennent au producteur : 100 % si l'on finance tout en direct, une répartition négociée si l'on passe par une <b>boîte de prod</b> (producteur exécutif).</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Pourquoi des contrats</span>
+      <p>Les contrats ne contraignent pas les gens : ils <b>ramènent à la réalité</b> le jour où un projet explose et où « succès gagne procès ». Mieux vaut cadrer qui détient les droits voisins, même avec une société qui ne prend aucune commission.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s5" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">5</div><div><h2>Les aides à l'autoproduction</h2><div class="tc">29:38 — 42:48</div></div></div>
+  <div class="cbody">
+    <p>L'aide à l'autoproduction SACEM : <b>cinq titres inédits</b> (ou 20 minutes), à demander dans les six mois après la sortie.</p>
+    <div class="box b-key">
+      <span class="bt">La stratégie EP plutôt qu'album</span>
+      <p>On peut obtenir <b>jusqu'à trois aides à l'autoprod</b>. Diviser un album en deux EP permet d'être éligible deux fois, d'étaler les sorties en singles, et de mieux vivre les premiers lancements sans public. Attention : les versions alternatives ne comptent pas comme inédits.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Timing et relationnel</span>
+      <p>Le gros des budgets part sur les <b>premières commissions de l'année</b> : il faut y être. Et aller à l'<b>AG SACEM</b> pour repérer et approcher deux ou trois membres de commission — un simple contact établi peut suffire à faire basculer un vote.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s6" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">6</div><div><h2>Marketing : le budget et la fan base</h2><div class="tc">42:48 — 55:50</div></div></div>
+  <div class="cbody">
+    <p>Deux règles sur le budget : ne pas le limiter côté marketing (il génère presque toujours un retour), mais ne pas surdimensionner trop tôt. <b>Ratio minimum : 50/50</b> entre prod et marketing.</p>
+    <div class="box b-key">
+      <span class="bt">La fan base à la main</span>
+      <p>Avant tout, se donner <b>30 minutes par jour</b> pour chercher des fans un par un : repérer les <b>fans hardcore</b> d'un artiste similaire (via l'IA), les approcher comme un pair, les intégrer dans une <b>liste de diffusion WhatsApp</b>. 100 vrais fans valent mieux que 1 000 obtenus en masse.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Entretenir, puis mobiliser</span>
+      <p>Nourrir la relation par des <b>notes vocales</b> qui humanisent, surprendre, dire pourquoi ils sont là. Ce noyau dur devient le <b>meilleur conseiller</b> — et la base d'un crowdfunding qui lève facilement plusieurs milliers d'euros une fois ~1 000 contacts atteints.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s7" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">7</div><div><h2>La publicité : retargeting et webzines</h2><div class="tc">55:50 — 1:06:08</div></div></div>
+  <div class="cbody">
+    <p>Deuxième niveau : la pub — mais pas à froid.</p>
+    <div class="box b-key">
+      <span class="bt">Retargeting et audiences similaires</span>
+      <p>Recibler ceux qu'on a déjà touchés coûte quelques euros. Puis donner sa liste de contacts à <b>Meta</b>, qui isole le <b>1 % de la population qui lui ressemble</b> (lookalike) et attire des gens très proches — une croissance invisible mais réelle, à petit budget. Sans travail amont, Meta est aveugle.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Amplifier via les médias</span>
+      <p>Passer par le <b>commercial</b> d'un média qui touche sa cible, viser l'<b>article sponsorisé</b> et la newsletter avec un appel à l'action. 1 % d'inscrits suffit à faire grossir la base ; dix webzines peuvent la doubler ou la tripler.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s8" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">8</div><div><h2>Attaché de presse, radio et majors</h2><div class="tc">1:06:08 — 1:26:32</div></div></div>
+  <div class="cbody">
+    <p>Une fois la traction installée, c'est le bon moment pour un attaché de presse.</p>
+    <div class="box b-key">
+      <span class="bt">Négocier un deal, pas un forfait</span>
+      <p>Proposer <b>un mois de travail à fond</b> pour un montant réduit : s'il n'y a pas d'accroche, on s'arrête ; si ça rentre en playlist radio, l'attaché se rémunère sur le volume. Un bon professionnel qui <b>flaire le tube</b> ne demande même pas d'argent — il veut une part.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">La mécanique radio et les majors</span>
+      <p>Une entrée radio passe en <b>test (Médiamétrie)</b> : on peut mobiliser sa base pour appeler le standard. Avec des preuves de traction, on attire enfin les maisons de disques — à qui l'on peut échanger de la <b>coédition contre une coex média</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s9" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">9</div><div><h2>Le booking : trouver et vendre des dates</h2><div class="tc">1:26:32 — 1:44:02</div></div></div>
+  <div class="cbody">
+    <p>Trouver un tourneur demande d'être déjà bankable. Vendre des dates soi-même est plus accessible.</p>
+    <div class="box b-key">
+      <span class="bt">L'étude de marché déguisée</span>
+      <p>Appeler des salles en se faisant passer pour un programmateur afin d'obtenir le <b>prix et les contacts</b> d'artistes au même niveau. On reconstitue ainsi une grille tarifaire et une liste de programmateurs à démarcher — en partant en <b>fourchette basse mais crédible</b>.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Boucles anti-objections et deal au risque</span>
+      <p>Préparer une réponse à chaque objection, comme un labyrinthe. Lever le risque de l'acheteur : <b>acompte symbolique</b>, puis un <b>deal indexé sur la jauge</b> (« au-delà de tant d'entrées, on débloque le solde »). Ne jamais vendre sous son coût plateau. Et au téléphone, ne jamais lâcher tant qu'on n'a pas un nom.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s10" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">10</div><div><h2>Licences, paie et droits voisins</h2><div class="tc">1:44:02 — 1:51:48</div></div></div>
+  <div class="cbody">
+    <p>Vendre un concert sans gérer la billetterie n'exige pas de licence : c'est le <b>diffuseur</b> (qui gère la billetterie) qui doit avoir les licences 2 et 3.</p>
+    <div class="box b-info">
+      <span class="bt">La paie des intervenants</span>
+      <p>Le GUSO est limité à six prestations par an ; avec un <b>prestataire de paie</b> (compte URSSAF/France Travail ouvert), il n'y a plus de limite.</p>
+    </div>
+    <div class="box b-key">
+      <span class="bt">Bien créditer sa sortie digitale</span>
+      <p>La répartition des droits voisins se joue sur la <b>déclaration des interprètes</b> à la sortie digitale. Sans elle, l'artiste principal capte tout côté ADAMI jusqu'à une déclaration SPEDIDAM — puis une régularisation de la SPRE, qui peut déstabiliser. C'est aussi un levier stratégique pour certaines aides.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s11" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">11</div><div><h2>Récupérer et vérifier ses droits</h2><div class="tc">1:51:48 — 2:01:52</div></div></div>
+  <div class="cbody">
+    <p>Les recettes versées par le distributeur sont des <b>recettes d'exploitation</b> (pas des droits voisins) ; le producteur reverse ensuite des redevances à l'artiste.</p>
+    <div class="box b-key">
+      <span class="bt">Récupérer des droits dormants</span>
+      <p>En adhérant à la SPPF, on récupère les droits des <b>cinq dernières années</b> (parfois plus en insistant), à condition de bien déclarer son catalogue. Côté édition, un <b>tracking</b> (type Musicast/BMAT) permet de comparer sa répartition SACEM à la réalité et d'<b>engager une demande de vérification</b> (rectificatif crédit).</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Les sommes bloquées</span>
+      <p>Beaucoup de droits restent <b>irrépartissables</b> (doublons, profils mal identifiés, œuvre non déposée au bon moment) : un simple doublon peut bloquer des dizaines de milliers d'euros. Sans réaction, ils tombent aux oubliettes au bout de cinq ans.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s12" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">12</div><div><h2>ECA, contrats et gestion de droits</h2><div class="tc">2:01:52 — 2:10:45</div></div></div>
+  <div class="cbody">
+    <p>Dernière partie : l'éditeur à compte d'auteur et les contrats.</p>
+    <div class="box b-key">
+      <span class="bt">L'éditeur à compte d'auteur (ECA)</span>
+      <p>Quand une œuvre a déjà un éditeur, un auteur peut passer en <b>ECA</b> pour ne pas perdre sa part éditoriale : il touche ses éditions <b>directement sur son compte d'auteur</b>, sans créer de structure. Il signe tout de même un contrat de coédition, et ne doit pas devenir l'éditeur principal.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Les contrats et l'outillage</span>
+      <p>Les contrats types (artiste, coprod, coédition…) sont fournis dans la formation. Une plateforme de gestion de droits mutualise des outils coûteux (tracking, demandes de vérif, dépôts, contrats) et remplace une partie du travail d'un avocat sur le conventionnel.</p>
+    </div>
+  </div>
+</section>
+
+<div class="faq">
+  <div class="bar"></div>
+  <div class="faqhead">
+    <h2>Questions / Réponses</h2>
+    <p>Les points traités pendant la session, regroupés par thème — généralisés, sans noms propres.</p>
+  </div>
+  <div class="faqbody">
+
+    <div class="faqcat">Clip et aides</div>
+    <div class="qa"><div class="q"><span>Q1.</span>Peut-on modifier un clip après avoir obtenu l'aide ?</div><div class="a"><p>Oui, à condition de <strong>rester transparent sur le budget</strong> et de prévenir par écrit. On se base sur le budget réellement consommé.</p></div></div>
+    <div class="qa"><div class="q"><span>Q2.</span>Peut-on cumuler plusieurs aides sur un clip ?</div><div class="a"><p>Oui, tant qu'il n'y a pas d'incompatibilité (SPEDIDAM, CNM, aide ADAMI formats courts). C'est même conseillé.</p></div></div>
+    <div class="qa"><div class="q"><span>Q3.</span>Comment faire un clip pas cher ?</div><div class="a"><p>Trouver un <strong>réalisateur talentueux mais débutant</strong>, en équipe réduite et indépendant, qui s'arrange avec son équipe.</p></div></div>
+
+    <div class="faqcat">Propriété et droits du clip</div>
+    <div class="qa"><div class="q"><span>Q4.</span>Qui est l'auteur-réalisateur ?</div><div class="a"><p>Celui qui <strong>écrit le scénario</strong> du clip — pas le caméraman ni le monteur. Il perçoit ~20 % des droits de diffusion (dépôt SACEM).</p></div></div>
+    <div class="qa"><div class="q"><span>Q5.</span>Qui détient les droits voisins du clip ?</div><div class="a"><p>Le producteur : <strong>100 %</strong> si l'on finance tout en direct, une répartition négociée via une boîte de prod.</p></div></div>
+    <div class="qa"><div class="q"><span>Q6.</span>À quoi servent les contrats ?</div><div class="a"><p>À <strong>ramener à la réalité</strong> le jour où un projet explose. « Succès gagne procès » : on anticipe.</p></div></div>
+
+    <div class="faqcat">Aides à l'autoproduction</div>
+    <div class="qa"><div class="q"><span>Q7.</span>Quelles conditions pour l'aide à l'autoprod SACEM ?</div><div class="a"><p><strong>Cinq titres inédits</strong> (ou 20 min), demande dans les six mois après la sortie. Les versions alternatives ne comptent pas.</p></div></div>
+    <div class="qa"><div class="q"><span>Q8.</span>Album ou EP ?</div><div class="a"><p>Diviser l'album en deux EP permet d'être éligible deux fois (jusqu'à trois aides/an) et de mieux vivre les sorties.</p></div></div>
+    <div class="qa"><div class="q"><span>Q9.</span>Comment mettre toutes les chances de son côté ?</div><div class="a"><p>Viser les <strong>premières commissions de l'année</strong> et aller à l'AG SACEM pour approcher deux ou trois membres de commission.</p></div></div>
+
+    <div class="faqcat">Marketing et développement</div>
+    <div class="qa"><div class="q"><span>Q10.</span>Quel budget marketing ?</div><div class="a"><p>Au minimum <strong>50/50</strong> avec la prod. Le marketing bien investi génère presque toujours un retour.</p></div></div>
+    <div class="qa"><div class="q"><span>Q11.</span>Par où commencer ?</div><div class="a"><p>Par la <strong>fan base à la main</strong> : 30 min/jour pour repérer des fans hardcore et les intégrer dans une liste de diffusion.</p></div></div>
+    <div class="qa"><div class="q"><span>Q12.</span>Comment amplifier à petit budget ?</div><div class="a"><p><strong>Retargeting</strong> et <strong>audiences similaires</strong> (Meta cible le 1 % qui vous ressemble), puis articles sponsorisés dans des webzines.</p></div></div>
+    <div class="qa"><div class="q"><span>Q13.</span>Quand prendre un attaché de presse ?</div><div class="a"><p>Une fois la traction installée. Négocier <strong>un deal</strong> (un mois à fond) plutôt qu'un forfait sans garantie.</p></div></div>
+
+    <div class="faqcat">Booking</div>
+    <div class="qa"><div class="q"><span>Q14.</span>Comment connaître les prix du marché ?</div><div class="a"><p>En faisant une <strong>étude de marché déguisée</strong> : appeler des salles pour obtenir prix et contacts d'artistes au même niveau.</p></div></div>
+    <div class="qa"><div class="q"><span>Q15.</span>Comment convaincre un programmateur ?</div><div class="a"><p>Préparer des <strong>boucles anti-objections</strong> et lever le risque (acompte symbolique, deal indexé sur la jauge). Ne jamais vendre sous son coût plateau.</p></div></div>
+    <div class="qa"><div class="q"><span>Q16.</span>Faut-il une licence de spectacle ?</div><div class="a"><p>Non si l'on ne gère pas la billetterie : c'est le <strong>diffuseur</strong> qui doit avoir les licences 2 et 3.</p></div></div>
+
+    <div class="faqcat">Droits et gestion</div>
+    <div class="qa"><div class="q"><span>Q17.</span>Comment bien répartir les droits voisins ?</div><div class="a"><p>En <strong>déclarant tous les interprètes</strong> à la sortie digitale, sinon l'artiste principal capte tout côté ADAMI.</p></div></div>
+    <div class="qa"><div class="q"><span>Q18.</span>Peut-on récupérer des droits anciens ?</div><div class="a"><p>Oui : en adhérant à la SPPF, on récupère les droits des <strong>cinq dernières années</strong>, à condition de déclarer son catalogue.</p></div></div>
+    <div class="qa"><div class="q"><span>Q19.</span>Comment vérifier ses répartitions d'éditeur ?</div><div class="a"><p>Avec un <strong>outil de tracking</strong> (Musicast/BMAT) et des demandes de vérification pour récupérer les droits oubliés.</p></div></div>
+    <div class="qa"><div class="q"><span>Q20.</span>C'est quoi l'éditeur à compte d'auteur ?</div><div class="a"><p>Un auteur qui touche ses éditions <strong>directement sur son compte d'auteur</strong> sans créer de structure, quand l'œuvre a déjà un éditeur.</p></div></div>
+
+  </div>
+</div>
+
+<div class="plan">
+  <h2>Plan d'action</h2>
+  <p>Cochez au fur et à mesure. Quatre phases : sécuriser la prod et les aides, développer, vendre, encaisser proprement.</p>
+
+  <div class="phase">Phase 1 — Produire et financer</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Clip</b>Trouver un réalisateur débutant et talentueux ; cadrer par contrat qui détient les droits voisins</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Aides</b>Cumuler les aides compatibles (SPEDIDAM, CNM, ADAMI) et rester transparent sur le budget</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Autoprod</b>Diviser l'album en EP pour multiplier les aides ; viser les premières commissions de l'année</span></li>
+  </ul>
+
+  <div class="phase">Phase 2 — Développer</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Fan base</b>30 min/jour pour chercher des fans hardcore à la main et les intégrer dans une liste de diffusion</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Pub</b>Faire du retargeting et des audiences similaires sur Meta à partir de ses contacts</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Médias</b>Doubler sa base avec des articles sponsorisés dans des webzines ciblés</span></li>
+  </ul>
+
+  <div class="phase">Phase 3 — Vendre</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Presse/radio</b>Négocier un deal d'un mois avec un attaché de presse, puis mobiliser sa base sur les radios</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Dates</b>Reconstituer une grille tarifaire, préparer ses boucles anti-objections, vendre par téléphone</span></li>
+  </ul>
+
+  <div class="phase">Phase 4 — Encaisser proprement</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Crédits</b>Déclarer tous les interprètes à chaque sortie digitale pour une bonne répartition des droits voisins</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Récupération</b>Déclarer son catalogue à la SPPF pour récupérer les droits des cinq dernières années</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Tracking</b>Comparer ses répartitions SACEM à la réalité et engager des demandes de vérification</span></li>
+  </ul>
+</div>
+
+<div class="quiz">
+  <h2>Quiz — 8 questions</h2>
+  <p>Pour vérifier que les mécanismes de la session sont bien assimilés.</p>
+
+  <div class="qz" data-g="1">
+    <p class="qt">1. Qui est l'auteur-réalisateur d'un clip ?</p>
+    <div class="opt">Celui qui tient la caméra</div>
+    <div class="opt">Celui qui écrit le scénario</div>
+    <div class="opt">Le monteur</div>
+    <div class="fb">L'auteur-réalisateur est celui qui écrit le scénario du clip — même s'il n'était pas présent au tournage. Il perçoit ~20 % des droits de diffusion, via un dépôt SACEM.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">2. Quelle condition pour l'aide à l'autoproduction SACEM ?</p>
+    <div class="opt">Avoir sorti un album physique</div>
+    <div class="opt">Avoir au moins 10 000 streams</div>
+    <div class="opt">Cinq titres inédits (ou 20 minutes), dans les six mois après la sortie</div>
+    <div class="fb">Il faut cinq titres inédits (ou 20 min) et demander dans les six mois. Diviser un album en EP permet d'être éligible plusieurs fois (jusqu'à trois aides par an).</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">3. Quel ratio minimum entre production et marketing ?</p>
+    <div class="opt">50/50</div>
+    <div class="opt">90/10</div>
+    <div class="opt">Peu importe, le marketing vient en dernier</div>
+    <div class="fb">Le ratio minimum est 50/50 : si on met 10 000 en prod, on met 10 000 en marketing. Le marketing bien investi génère presque toujours un retour.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">4. Par quoi commencer le développement ?</p>
+    <div class="opt">Par un attaché de presse radio</div>
+    <div class="opt">Par une grosse campagne de pub à froid</div>
+    <div class="opt">Par la fan base, à la main, 30 minutes par jour</div>
+    <div class="fb">On commence par chercher des fans hardcore un par un et les intégrer dans une liste de diffusion. 100 vrais fans valent mieux que 1 000 obtenus en masse.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">5. Comment faire une pub ciblée à petit budget ?</p>
+    <div class="opt">Diffuser à toute la France au hasard</div>
+    <div class="opt">Retargeting et audiences similaires à partir de ses contacts</div>
+    <div class="opt">Acheter des abonnés</div>
+    <div class="fb">On recible ceux qu'on a déjà touchés, puis on donne sa liste à Meta qui isole le 1 % de la population qui lui ressemble (lookalike). Sans travail amont, Meta est aveugle.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">6. Comment négocier un attaché de presse ?</p>
+    <div class="opt">Un deal : un mois à fond, le reste si ça rentre en playlist</div>
+    <div class="opt">Un gros forfait payé d'avance</div>
+    <div class="opt">Ne jamais en prendre</div>
+    <div class="fb">On négocie un mois de travail à fond pour un montant réduit ; s'il n'y a pas d'accroche, on s'arrête. Un pro qui flaire le tube veut même une part plutôt qu'un forfait.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">7. Faut-il une licence de spectacle pour vendre un concert ?</p>
+    <div class="opt">Oui, toujours, au-delà de six dates</div>
+    <div class="opt">Oui, dès la première date</div>
+    <div class="opt">Non si l'on ne gère pas la billetterie</div>
+    <div class="fb">C'est le diffuseur (qui gère la billetterie) qui doit avoir les licences 2 et 3. Pour la paie des intervenants, le GUSO est limité à six fois ; un prestataire de paie lève la limite.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">8. Comment éviter les erreurs de répartition des droits voisins ?</p>
+    <div class="opt">Laisser les plateformes faire</div>
+    <div class="opt">Déclarer tous les interprètes à la sortie digitale</div>
+    <div class="opt">Attendre une régularisation de la SPRE</div>
+    <div class="fb">Sans déclaration des interprètes à la sortie digitale, l'artiste principal capte tout côté ADAMI. Bien créditer évite une régularisation ultérieure qui déstabilise les revenus.</div>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="wrap">
+    <p><b>Producteur à Succès</b> — Session individuelle du 9 décembre 2026</p>
+    <p>169 chapitres · 12 sections · 20 questions-réponses · plan d'action en 4 phases</p>
+    <p>La personne accompagnée, son artiste et les personnes citées ne sont pas nommés. Les montants, aides et règles sont des repères donnés à l'oral, pas des avis professionnels : chaque cas se vérifie auprès de l'organisme concerné ou d'un professionnel.</p>
+  </div>
+</footer>
+
+<script>
+var CH = [[57, "Ouverture de la session"], [115, "Le point de d\u00e9part du projet"], [186, "Deux soci\u00e9t\u00e9s : production et \u00e9dition"], [200, "Un premier album et tous ses contrats"], [247, "Les affiliations : SACEM, CNM, SPPF, ADAMI"], [300, "Trouver un distributeur, repartir proprement"], [351, "Se faire accompagner sur les aides"], [412, "Une aide \u00e0 l'image pour un clip"], [433, "Peut-on modifier un synopsis apr\u00e8s l'aide ?"], [460, "La convention de subvention : rester align\u00e9"], [543, "La seule r\u00e8gle : la transparence budg\u00e9taire"], [587, "On ne respecte jamais le synopsis au clip"], [633, "Cumuler plusieurs aides sur un clip"], [677, "L'aide ADAMI sur les formats courts"], [734, "Faire des clips efficaces et pas chers"], [781, "Le pi\u00e8ge des budgets qui explosent"], [803, "D\u00e9nicher un r\u00e9alisateur qui d\u00e9bute"], [838, "Chercher un r\u00e9al talentueux et d\u00e9butant"], [876, "Chercher des prestataires sur les plateformes"], [901, "Contacter ceux qui ont une vraie patte"], [936, "Profiter des d\u00e9cors et du mat\u00e9riel disponibles"], [1013, "Pourquoi une grosse \u00e9quipe co\u00fbte cher"], [1056, "L'int\u00e9r\u00eat d'un r\u00e9alisateur ind\u00e9pendant"], [1144, "Un clip \u00e0 l'\u00e9tranger en \u00e9quipe r\u00e9duite"], [1196, "Trouver des gens qui jouent le CV"], [1235, "\u00c0 qui appartient le clip ?"], [1268, "Droits d'auteur-r\u00e9alisateur et droits voisins"], [1282, "L'auteur-r\u00e9alisateur, c'est le sc\u00e9nariste"], [1313, "Un clip diffus\u00e9 : 20 % aux r\u00e9alisateurs"], [1371, "Financer soi-m\u00eame ou passer par une bo\u00eete de prod"], [1397, "Le producteur ex\u00e9cutif et la r\u00e9partition"], [1458, "Quels contrats pour une prod de clip"], [1537, "Pas de points, pas de contrat obligatoire"], [1574, "Contrat r\u00e9al obligatoire pour les droits voisins"], [1663, "Cadrer la soci\u00e9t\u00e9 de production par contrat"], [1687, "\u00c0 quoi servent vraiment les contrats"], [1711, "Succ\u00e8s gagne proc\u00e8s : anticiper"], [1778, "L'aide \u00e0 l'autoprod : 5 titres in\u00e9dits"], [1830, "Pourquoi les titres doivent \u00eatre in\u00e9dits"], [1900, "Jusqu'\u00e0 trois aides \u00e0 l'autoprod"], [1921, "La strat\u00e9gie : diviser l'album en deux EP"], [1983, "Sortir un album sans public, peu d'int\u00e9r\u00eat"], [2018, "EP : la sortie digitale suffit"], [2048, "Une aide qui exige un album physique"], [2064, "Ce qui compte comme sortie d'album"], [2127, "Les versions alternatives ne comptent pas"], [2191, "Viser les premi\u00e8res commissions de l'ann\u00e9e"], [2208, "Aller \u00e0 l'AG SACEM pour rep\u00e9rer les d\u00e9cideurs"], [2236, "Approcher deux ou trois membres de commission"], [2283, "Cr\u00e9er le contact sur les r\u00e9seaux d'abord"], [2351, "Se faire rep\u00e9rer avant une commission"], [2415, "Comment un contact peut faire basculer un vote"], [2452, "Le must : int\u00e9grer une commission"], [2568, "La question du budget promo"], [2643, "Ne pas limiter le budget marketing"], [2683, "Le ratio minimum : 50/50 prod/marketing"], [2696, "Ne pas surdimensionner trop t\u00f4t"], [2726, "Commencer par la fan base"], [2767, "30 minutes par jour pour chercher des fans"], [2800, "Utiliser l'IA pour isoler les fans hardcore"], [2824, "Rep\u00e9rer les vrais fans hardcore"], [2838, "Approcher un fan comme un pair"], [2882, "Les int\u00e9grer dans une liste de diffusion"], [2926, "100 vrais fans valent mieux que 1 000 faux"], [2950, "Son propre exemple : un tiers des clients"], [3014, "Entretenir et nourrir sa fan base"], [3113, "Des notes vocales qui humanisent"], [3153, "Dire \u00e0 ses fans pourquoi ils sont l\u00e0"], [3252, "Puis lancer un crowdfunding"], [3294, "Le noyau dur, meilleur conseiller"], [3350, "Deuxi\u00e8me niveau : les campagnes pub"], [3368, "Pub \u00e0 froid ou retargeting"], [3390, "Recibler ceux qu'on a d\u00e9j\u00e0 touch\u00e9s"], [3436, "Les audiences similaires (lookalike)"], [3514, "Meta cible le 1 % qui vous ressemble"], [3523, "Sans travail amont, Meta est aveugle"], [3545, "Une croissance invisible mais r\u00e9elle"], [3606, "Un cercle vertueux \u00e0 petit budget"], [3625, "Troisi\u00e8me \u00e9tape : amplifier via les m\u00e9dias"], [3684, "Passer par le commercial du m\u00e9dia"], [3736, "Viser l'article sponsoris\u00e9"], [3758, "La newsletter du m\u00e9dia, un bon levier"], [3824, "1 % d'inscrits suffit \u00e0 grossir la base"], [3842, "Doubler sa base avec dix webzines"], [3859, "Une op\u00e9ration qui frappe fort"], [3936, "5 000 fans qui \u00e9coutent le m\u00eame jour"], [3968, "Le bon moment pour l'attach\u00e9 de presse"], [3982, "N\u00e9gocier un deal, pas un forfait"], [4027, "Si \u00e7a accroche, pousser \u00e0 fond"], [4070, "Revenir avec des preuves de traction"], [4202, "Attirer enfin les maisons de disques"], [4212, "\u00c9changer de la co\u00e9dition contre une coex m\u00e9dia"], [4255, "Tout part d'un tout petit noyau"], [4295, "Le test radio et M\u00e9diam\u00e9trie"], [4335, "Mobiliser sa base pour appeler les radios"], [4405, "Convertir des abonn\u00e9s en vrais fans"], [4544, "Comment reconna\u00eetre un bon attach\u00e9 de presse"], [4563, "Le risque de l'attach\u00e9 qui ne bosse pas"], [4592, "Des attach\u00e9s de presse recommand\u00e9s"], [4682, "Quand un attach\u00e9 flaire le tube"], [4837, "Apprendre \u00e0 sentir les honn\u00eates"], [4863, "Un refus honn\u00eate qui ouvre une relation"], [5032, "Les co\u00e9diteurs sont-ils oblig\u00e9s d'agir ?"], [5050, "Exploitation constante : une obligation floue"], [5105, "N\u00e9gocier des contreparties par contrat"], [5119, "N\u00e9gocier des invitations pour r\u00e9seauter"], [5192, "Passer au booking et aux concerts"], [5250, "Trouver un tourneur ou vendre des dates"], [5284, "Lister les tourneurs \u00e0 d\u00e9marcher"], [5306, "Ouvrir la porte et revenir, encore et encore"], [5352, "Cibler des artistes au m\u00eame niveau"], [5367, "L'\u00e9tude de march\u00e9 d\u00e9guis\u00e9e"], [5401, "Se faire donner tous les contacts"], [5436, "Reconstituer une grille tarifaire"], [5454, "Appeler le programmateur avec des arguments"], [5500, "D\u00e9marrer en fourchette basse, mais cr\u00e9dible"], [5543, "Pr\u00e9parer ses boucles anti-objections"], [5583, "Contourner chaque objection comme un labyrinthe"], [5637, "Lever le risque avec un petit acompte"], [5662, "La phrase magique : et si c'\u00e9tait gratuit ?"], [5727, "Un deal index\u00e9 sur la jauge"], [5767, "Des dates, m\u00eame risqu\u00e9es, nourrissent l'actu"], [5781, "Ne jamais vendre sous son co\u00fbt plateau"], [5827, "Une date \u00e0 l'\u00e9quilibre en ouvre d'autres"], [5869, "Ne pas sous-estimer le tissu local"], [5923, "Le plus dur : d\u00e9crocher le t\u00e9l\u00e9phone"], [5931, "Pourquoi l'email de prospection ne marche pas"], [5976, "Au t\u00e9l\u00e9phone, un pro est dur \u00e0 l\u00e2cher"], [6003, "Ne jamais l\u00e2cher tant qu'on n'a pas un nom"], [6013, "Quand faut-il l\u00e2cher un contact"], [6107, "Pourquoi les d\u00e9cideurs sont injoignables"], [6135, "Un exemple de pers\u00e9v\u00e9rance intelligente"], [6242, "Vendre un concert : faut-il une licence ?"], [6280, "La licence, c'est pour qui g\u00e8re la billetterie"], [6343, "Le GUSO limit\u00e9 \u00e0 six fois par an"], [6362, "Avec un prestataire de paie, pas de limite"], [6413, "Qui r\u00e9partit les droits voisins ?"], [6434, "La feuille de pr\u00e9sence du producteur"], [6472, "Bien cr\u00e9diter sa sortie digitale"], [6488, "Sans d\u00e9claration, l'artiste principal capte tout"], [6537, "Comment la SPRE r\u00e9partit entre les soci\u00e9t\u00e9s"], [6575, "Les r\u00e9gularisations qui d\u00e9stabilisent"], [6610, "Une strat\u00e9gie de d\u00e9claration pour les aides"], [6657, "Peu de producteurs remplissent les feuilles"], [6708, "Recettes d'exploitation ou droits voisins ?"], [6727, "Reverser les redevances \u00e0 l'artiste"], [6751, "R\u00e9cup\u00e9rer des droits avant son adh\u00e9sion"], [6793, "R\u00e9cup\u00e9rer au-del\u00e0 de cinq ans, parfois"], [6827, "V\u00e9rifier ses r\u00e9partitions d'\u00e9diteur"], [6887, "Engager une demande de v\u00e9rification"], [6908, "Un exemple concret de rectificatif"], [6961, "Un outil de tracking est indispensable"], [6976, "Les outils de tracking radio"], [7032, "Construire une relation avec les organismes"], [7075, "Les sommes irr\u00e9partissables"], [7178, "20 000 \u20ac bloqu\u00e9s pour un simple doublon"], [7240, "Quand une radio ne paye pas sa cotisation"], [7275, "Le co\u00fbt d'un abonnement de tracking"], [7312, "Ce que fait une plateforme de gestion de droits"], [7390, "Remplacer une partie du travail d'avocat"], [7429, "Un avocat : le temps, pas le contrat"], [7486, "Un auteur sans \u00e9diteur : comment \u00e7a marche ?"], [7551, "L'\u00e9diteur \u00e0 compte d'auteur (ECA)"], [7571, "Toucher ses \u00e9ditions sans cr\u00e9er de structure"], [7639, "Pourquoi ne pas devenir \u00e9diteur principal"], [7674, "L'ECA signe quand m\u00eame une co\u00e9dition"], [7716, "O\u00f9 trouver des contrats types"], [7735, "Les contrats types fournis dans la formation"], [7816, "Cl\u00f4ture et prochaines \u00e9tapes"]];
+
+var frame = document.getElementById('vimeoPlayer');
+
+function fmt(s){ var m = Math.floor(s/60), x = s%60; return m + ':' + (x<10?'0':'') + x; }
+
+function seek(sec){
+  if (!frame || !frame.contentWindow) return;
+  try {
+    frame.contentWindow.postMessage(JSON.stringify({method:'setCurrentTime', value: sec}), '*');
+    frame.contentWindow.postMessage(JSON.stringify({method:'play'}), '*');
+  } catch(e){}
+  var top = frame.getBoundingClientRect().top + window.pageYOffset - 20;
+  window.scrollTo({top: top < 0 ? 0 : top, behavior:'smooth'});
+}
+
+(function(){
+  var host = document.getElementById('chlist');
+  if (!host) return;
+  CH.forEach(function(c){
+    var b = document.createElement('button');
+    var t = document.createElement('b'); t.textContent = fmt(c[0]);
+    var s = document.createElement('span'); s.textContent = c[1];
+    b.appendChild(t); b.appendChild(s);
+    b.addEventListener('click', function(){ seek(c[0]); });
+    host.appendChild(b);
+  });
+})();
+
+(function(){
+  document.querySelectorAll('.tc').forEach(function(el){
+    var parts = el.textContent.split(/(\d+:\d{2})/);
+    if (parts.length < 2) return;
+    el.textContent = '';
+    parts.forEach(function(p){
+      if (/^\d+:\d{2}$/.test(p)) {
+        var mm = p.split(':');
+        var sec = parseInt(mm[0],10)*60 + parseInt(mm[1],10);
+        var btn = document.createElement('button');
+        btn.className = 'seek'; btn.textContent = p;
+        btn.addEventListener('click', function(){ seek(sec); });
+        el.appendChild(btn);
+      } else {
+        el.appendChild(document.createTextNode(p));
+      }
+    });
+  });
+})();
+
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  document.getElementById('progress').style.width = p + '%';
+});
+
+document.querySelectorAll('.chk li').forEach(function(li){
+  li.addEventListener('click', function(){ li.classList.toggle('done'); });
+});
+
+(function(){
+  var total = document.querySelectorAll('.qz').length, answered = 0, good = 0;
+  document.querySelectorAll('.qz').forEach(function(qz){
+    var g = parseInt(qz.getAttribute('data-g'), 10);
+    var opts = qz.querySelectorAll('.opt');
+    var fb = qz.querySelector('.fb');
+    opts.forEach(function(opt, i){
+      opt.addEventListener('click', function(){
+        if (qz.classList.contains('answered')) return;
+        qz.classList.add('answered');
+        answered++;
+        if (i === g) { opt.classList.add('good'); good++; }
+        else { opt.classList.add('bad'); opts[g].classList.add('good'); }
+        fb.classList.add('show');
+        if (answered === total) {
+          var sc = document.getElementById('score');
+          sc.textContent = 'Score : ' + good + ' / ' + total + (good === total ? ' — parfait.' : ' — relisez les chapitres concernés.');
+          sc.classList.add('show');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

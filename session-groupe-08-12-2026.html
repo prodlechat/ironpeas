@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session de groupe — 8 décembre 2026 : aides, financement, fan base et contrats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#6C3AED; --primary-dark:#4C1D95; --primary-light:#EDE9FE;
+  --accent:#F59E0B; --accent-light:#FEF3C7;
+  --success:#10B981; --success-light:#D1FAE5;
+  --danger:#EF4444; --danger-light:#FEE2E2;
+  --info:#3B82F6; --info-light:#DBEAFE;
+  --ink:#1A1523; --muted:#5B5670; --line:#E7E4EF; --bg:#FAF9FC; --card:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(108,58,237,.12);z-index:999}
+#progress{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .1s linear}
+.wrap{max-width:940px;margin:0 auto;padding-inline:20px}
+
+.hero{background:linear-gradient(140deg,#3B1D80 0%,#6C3AED 55%,#8B5CF6 100%);color:#fff;padding-block:60px 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{content:"";position:absolute;left:-60px;bottom:-120px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.05)}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:700;margin-bottom:14px;position:relative;z-index:2}
+.hero .sub{font-size:17px;opacity:.92;max-width:690px;position:relative;z-index:2}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:2}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:10px;font-size:13.5px;font-weight:500}
+
+/* LECTEUR */
+.player-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:-32px;position:relative;z-index:6;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.vid{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chx{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#FBFAFE}
+.chx summary{cursor:pointer;padding:12px 16px;font-weight:650;font-size:14.5px;color:var(--primary-dark);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chx summary::-webkit-details-marker{display:none}
+.chx summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+.chx[open] summary::before{content:"▾ "}
+.chx summary em{font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}
+.chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:2px;max-height:330px;overflow-y:auto;padding:0 10px 12px}
+.chlist button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;line-height:1.45;transition:background .12s}
+.chlist button:hover{background:var(--primary-light);color:var(--primary-dark)}
+.chlist b{flex-shrink:0;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;min-width:54px}
+button.seek{background:var(--primary-light);border:1px solid #DDD3FA;color:var(--primary-dark);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;cursor:pointer;font-variant-numeric:tabular-nums;transition:all .12s}
+button.seek:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.player-wrap + .toc{margin-top:26px}
+
+.toc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:-32px;position:relative;z-index:5;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.toc h2{font-family:'Space Grotesk',sans-serif;font-size:18px;margin-bottom:16px;color:var(--primary-dark)}
+.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+.toc li{counter-increment:toc}
+.toc a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;font-size:14.5px;transition:background .15s}
+.toc a:hover{background:var(--primary-light);color:var(--primary-dark)}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--primary);font-size:13px;flex-shrink:0;padding-top:1px}
+
+section.chap{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+section.chap>.bar{height:5px;background:var(--primary)}
+.chap[data-c="a"]>.bar{background:var(--accent)} .chap[data-c="g"]>.bar{background:var(--success)}
+.chap[data-c="b"]>.bar{background:var(--info)} .chap[data-c="r"]>.bar{background:var(--danger)}
+.chead{padding:26px 28px 0;display:flex;gap:14px;align-items:center}
+.cnum{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.chap[data-c="a"] .cnum{background:var(--accent-light);color:#92400E}
+.chap[data-c="g"] .cnum{background:var(--success-light);color:#065F46}
+.chap[data-c="b"] .cnum{background:var(--info-light);color:#1E40AF}
+.chap[data-c="r"] .cnum{background:var(--danger-light);color:#991B1B}
+.chead h2{font-family:'Space Grotesk',sans-serif;font-size:22px;line-height:1.25;font-weight:700}
+.tc{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-top:3px}
+.cbody{padding:18px 28px 28px}
+.cbody p{margin-bottom:14px}
+.cbody h3{font-family:'Space Grotesk',sans-serif;font-size:16.5px;margin:22px 0 10px;color:var(--primary-dark)}
+.cbody ul,.cbody ol{margin:0 0 14px 20px}
+.cbody li{margin-bottom:7px}
+strong{font-weight:650;color:#2D2540}
+em.q{font-style:italic;color:#413655}
+
+.box{border-radius:12px;padding:16px 18px;margin:18px 0;border-left:4px solid;font-size:15px}
+.box .bt{display:block;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child{margin-bottom:0}
+.b-key{background:var(--primary-light);border-color:var(--primary)} .b-key .bt{color:var(--primary-dark)}
+.b-warn{background:var(--accent-light);border-color:var(--accent)} .b-warn .bt{color:#92400E}
+.b-tip{background:var(--success-light);border-color:var(--success)} .b-tip .bt{color:#065F46}
+.b-info{background:var(--info-light);border-color:var(--info)} .b-info .bt{color:#1E40AF}
+.b-danger{background:var(--danger-light);border-color:var(--danger)} .b-danger .bt{color:#991B1B}
+
+.tbl{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+thead th{background:var(--primary);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13.5px}
+tbody td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#FBFAFE}
+
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.pc>div{border-radius:12px;padding:16px 18px;font-size:14.5px}
+.pc .ok{background:var(--success-light);border:1px solid #A7F3D0}
+.pc .ko{background:var(--danger-light);border:1px solid #FECACA}
+.pc h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.pc .ok h4{color:#065F46} .pc .ko h4{color:#991B1B}
+.pc ul{margin:0 0 0 18px} .pc li{margin-bottom:5px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.card{background:#FBFAFE;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:6px;color:var(--primary-dark)}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.stat h4{font-size:22px;font-family:'Space Grotesk',sans-serif}
+
+.tl{list-style:none;margin:18px 0;padding-left:26px;border-left:2px dashed var(--line)}
+.tl li{position:relative;margin-bottom:16px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 2px var(--primary-light)}
+.tl b{display:block;font-family:'Space Grotesk',sans-serif;color:var(--primary-dark)}
+
+details{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#FBFAFE}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;color:var(--primary-dark);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+details[open] summary::before{content:"▾ "}
+details .dc{padding:0 18px 16px;font-size:14.5px}
+
+.pull{margin:22px 0;padding:20px 24px;border-radius:14px;background:linear-gradient(120deg,#2D1B69,#4C1D95);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.45;font-weight:600}
+.pull span{display:block;margin-top:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;opacity:.7;letter-spacing:.03em}
+
+.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+.faq>.bar{height:5px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.faqhead{padding:26px 28px 0}
+.faqhead h2{font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--primary-dark)}
+.faqhead p{color:var(--muted);font-size:15px;margin-top:4px}
+.faqbody{padding:18px 28px 28px}
+.faqcat{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.faqcat:first-child{margin-top:6px}
+.qa{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:#FDFCFF}
+.qa .q{background:linear-gradient(90deg,var(--primary-light),#F6F3FF);padding:13px 18px;font-weight:650;color:var(--primary-dark);font-size:15.5px;display:flex;gap:10px}
+.qa .q span{flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.qa .a{padding:15px 18px;font-size:15px}
+.qa .a p{margin-bottom:10px} .qa .a p:last-child{margin-bottom:0}
+
+.plan{background:linear-gradient(140deg,#0F172A,#1E1B4B);color:#fff;border-radius:18px;padding:30px 28px;margin-top:26px}
+.plan h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:8px}
+.plan>p{opacity:.8;margin-bottom:20px;font-size:15px}
+.phase{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:22px 0 10px}
+.phase:first-of-type{margin-top:0}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:11px;margin-bottom:9px;font-size:15px;cursor:pointer;transition:background .15s}
+.chk li:hover{background:rgba(255,255,255,.09)}
+.chk .bx{flex-shrink:0;width:20px;height:20px;border:2px solid rgba(255,255,255,.4);border-radius:6px;margin-top:3px;display:grid;place-items:center;font-size:13px;font-weight:700;color:transparent}
+.chk li.done .bx{background:var(--success);border-color:var(--success);color:#fff}
+.chk li.done .tx{opacity:.5;text-decoration:line-through}
+.chk .tx b{display:block;font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;margin-top:26px}
+.quiz h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:6px;color:var(--primary-dark)}
+.quiz>p{color:var(--muted);margin-bottom:22px;font-size:15px}
+.qz{margin-bottom:24px;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+.qz:last-of-type{border-bottom:none}
+.qz .qt{font-weight:650;margin-bottom:12px;font-size:15.5px}
+.opt{display:block;width:100%;text-align:left;background:#FBFAFE;border:1.5px solid var(--line);border-radius:10px;padding:11px 15px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:14.5px;color:var(--ink);transition:all .15s}
+.opt:hover{border-color:var(--primary);background:var(--primary-light)}
+.opt.good{background:var(--success-light);border-color:var(--success);font-weight:600}
+.opt.bad{background:var(--danger-light);border-color:var(--danger)}
+.fb{display:none;margin-top:10px;padding:12px 15px;border-radius:10px;font-size:14.5px;background:var(--info-light);border-left:4px solid var(--info)}
+.fb.show{display:block}
+.score{margin-top:20px;padding:16px;border-radius:12px;background:var(--primary-light);text-align:center;font-weight:650;color:var(--primary-dark);display:none}
+.score.show{display:block}
+
+footer{text-align:center;padding-block:40px 50px;color:var(--muted);font-size:14px}
+footer b{color:var(--primary-dark);font-family:'Space Grotesk',sans-serif}
+
+@media(max-width:640px){
+  .pc{grid-template-columns:1fr}
+  .chead,.faqhead{padding:22px 18px 0} .cbody,.faqbody{padding:16px 18px 22px}
+  .toc{padding:22px 18px} .plan,.quiz{padding:24px 18px}
+  .hero h1{font-size:27px} .pull{font-size:17px;padding:18px}
+  .player-wrap{padding:14px} .chlist{grid-template-columns:1fr;max-height:280px}
+}
+@media print{
+  .progress-wrap{display:none} body{background:#fff}
+  section.chap,.toc,.quiz,.faq{box-shadow:none;break-inside:avoid}
+  .opt{display:none}
+  .vid{display:none} .player-wrap{box-shadow:none;margin-top:20px}
+  .chlist{max-height:none;overflow:visible} .chlist button{padding:3px 0}
+  button.seek{background:none;border:0;padding:0;color:var(--primary-dark)}
+}
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div id="progress"></div></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">Session de groupe · 8 décembre 2026</div>
+    <h1>Financer, structurer<br>et développer un projet</h1>
+    <p class="sub">Plus de deux heures d'accompagnement avec un producteur-artiste et son entourage : des aides à aller chercher, un label à monter, un premier projet à financer et une fan base à bâtir. La session déroule le concret — devenir éligible aux aides en raisonnant « mobilité », amortir ses dépenses par le crédit d'impôt, documenter sa production pour être inattaquable, lever de la trésorerie (crowdfunding, ventes prédictives, booking), construire une fan base à la main puis l'amplifier par le pixel et le retargeting, comprendre vraiment l'algorithme, et cadrer ses contrats (licences, sous-licences, masters, éditeur, attaché de presse).</p>
+    <div class="meta">
+      <span>⏱ 2 h 14</span>
+      <span>🎙 Tarik Hamiche</span>
+      <span>👥 Session de groupe</span>
+      <span>📌 327 chapitres</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="player-wrap">
+  <div class="vid">
+    <iframe id="vimeoPlayer"
+      src="https://player.vimeo.com/video/1253871840?h=cfd3a675f1"
+      title="Session de groupe du 8 décembre 2026"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <details class="chx" id="chx">
+    <summary><span>Les 327 chapitres de la session</span><em>Cliquez un chapitre pour y aller</em></summary>
+    <div class="chlist" id="chlist"></div>
+  </details>
+</div>
+
+<nav class="toc">
+  <h2>Au programme</h2>
+  <ol>
+    <li><a href="#s1">Comment lire ce support</a></li>
+    <li><a href="#s2">Devenir éligible : le principe de mobilité</a></li>
+    <li><a href="#s3">Financer sa production : documenter et se couvrir</a></li>
+    <li><a href="#s4">Le crédit d'impôt (CIPP) et la trésorerie</a></li>
+    <li><a href="#s5">Trouver la trésorerie : crowdfunding et ventes prédictives</a></li>
+    <li><a href="#s6">Le booking : vendre des dates et des niches</a></li>
+    <li><a href="#s7">Marketing : le budget et les premiers adeptes</a></li>
+    <li><a href="#s8">La publicité : pixel, retargeting et lookalike</a></li>
+    <li><a href="#s9">Les hacks et la séquence de vente</a></li>
+    <li><a href="#s10">La fan base à la main : la méthode</a></li>
+    <li><a href="#s11">L'algorithme et les bonnes métriques</a></li>
+    <li><a href="#s12">Le plan marketing et la psychologie du prospect</a></li>
+    <li><a href="#s13">Contrats : licence, masters et éditeur</a></li>
+    <li><a href="#s14">Attaché de presse, radio et playlists</a></li>
+  </ol>
+</nav>
+
+<section class="chap" id="s1" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">1</div><div><h2>Comment lire ce support</h2><div class="tc">00:00 — 04:04</div></div></div>
+  <div class="cbody">
+    <p>Cette session est un <b>accompagnement de groupe</b> : une suite de réponses aux questions d'un producteur et de son entourage sur un projet en cours. Le cadre est posé d'emblée — c'est un temps libre, sans programme figé, entièrement piloté par leurs questions sur les aides, les contrats et le développement.</p>
+    <div class="box b-info">
+      <span class="bt">Ce que ce support ne contient pas</span>
+      <p>Les personnes accompagnées et celles citées ne sont pas nommées. Les montants, aides, règles fiscales et juridiques sont des <b>repères donnés à l'oral</b>, pas des avis professionnels : chaque cas se vérifie auprès de l'organisme concerné (SACEM, SPEDIDAM, ADAMI, SPPF, CNM) ou d'un expert-comptable ou avocat.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s2" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">2</div><div><h2>Devenir éligible : le principe de mobilité</h2><div class="tc">04:04 — 12:35</div></div></div>
+  <div class="cbody">
+    <p>Première idée forte : quand on se dit « on n'a droit à rien », le bon exercice n'est pas d'abandonner les aides, mais de <b>réfléchir aux mouvements qui rendraient éligible</b>. C'est l'image des arts martiaux : coincé sous un adversaire, on cherche la sortie, elle existe presque toujours.</p>
+    <div class="box b-key">
+      <span class="bt">Le panorama des aides</span>
+      <p>Plusieurs dispositifs cohabitent : l'<b>aide à l'image</b> (SPEDIDAM), une <b>bourse ADAMI</b> pour les formats courts, et l'<b>aide à l'autoprod SACEM</b> (~5 000 €), qui suppose cinq titres inédits sortis dans les six mois. La plupart ne sont pas « automatiques », mais certaines se demandent à peu près à tout moment.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Inverser le process : l'EP d'abord</span>
+      <p>Plutôt que de sortir des singles au fil de l'eau, on peut <b>produire d'abord un EP</b> (la matière), fixer une date de sortie pour viser une subvention, puis ressortir chaque titre en single. On construit alors sa stratégie <i>autour</i> de l'éligibilité.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Les trois phases</span>
+      <p><b>Se former</b> (apprendre le champ des possibles), <b>implémenter</b> (en découlent beaucoup de questions, c'est normal), puis travailler depuis une <b>vision</b> détaillée à un an voire dix ans. Les deux approches — single après single pour créer la demande, ou tout caler autour des aides — se valent : c'est la vision qui tranche.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s3" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">3</div><div><h2>Financer sa production : documenter et se couvrir</h2><div class="tc">12:35 — 23:00</div></div></div>
+  <div class="cbody">
+    <p>Comment financer un clip avec un petit budget de label ? La clé n'est pas un « truc » : c'est de <b>bien construire son dossier</b> et de tenir une comptabilité propre.</p>
+    <div class="box b-key">
+      <span class="bt">Un dossier solide</span>
+      <p>Une demande de subvention s'appuie sur un <b>synopsis</b>, un <b>storyboard</b> et un <b>devis chiffré au prix réel du marché</b>. Le versement se fait ensuite sur présentation d'une <b>facture acquittée</b> conforme et du livrable. D'où l'importance d'une relation de confiance avec un prestataire sérieux et d'écritures comptables tenues dans les règles (un paiement se trace, une facture non réglée se solde par un avoir ou passe en créance douteuse — avec l'avis de son comptable).</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Justifier ses prix avec plusieurs devis</span>
+      <p>Pour être <b>inattaquable en cas de contrôle</b>, on demande <b>plusieurs devis</b> à différents réalisateurs : on prouve ainsi que le prix retenu est cohérent avec le marché. Même logique pour les échanges entre deux structures (une asso, une SAS) : tout se documente, et un achat « en interne » se justifie s'il coûte moins cher qu'à l'extérieur, dans l'intérêt de chaque entité.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Ce qui attire un contrôle</span>
+      <p>Quatre signaux mettent une structure « dans le radar » : <b>fraude à la TVA</b>, <b>fraude à l'URSSAF</b>, <b>impôts impayés</b>, et des <b>chiffres qui bondissent</b> brutalement d'une année sur l'autre. Une progression régulière et des comptes documentés passent sans encombre — raison de plus pour tenir tout au carré dès le départ.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s4" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">4</div><div><h2>Le crédit d'impôt (CIPP) et la trésorerie</h2><div class="tc">23:00 — 26:00</div></div></div>
+  <div class="cbody">
+    <p>Pour beaucoup de projets, la première étape conseillée est de <b>créer un label en société</b> — pour accéder au <b>crédit d'impôt production phonographique (CIPP)</b>.</p>
+    <div class="box b-key">
+      <span class="bt">Une part des dépenses qui revient</span>
+      <p>Le CIPP permet d'<b>amortir une part importante des dépenses éligibles</b> (clips, promo, mix, prod…). Contrairement à une subvention, il n'est pas soumis à une commission : il est <b>garanti</b> dès lors qu'on remplit les critères (dont un plafond de ventes/streams à ne pas dépasser). Les dépenses doivent être <b>réelles et justifiées</b>.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Le vrai frein : la trésorerie</span>
+      <p>Le crédit d'impôt suppose d'avoir <b>dépensé d'abord</b> : il faut donc une <b>avance de trésorerie</b>. Savoir dépenser est facile, récupérer les ~40 % l'est aussi ; le défi est d'avoir les fonds à engager au départ — d'où les leviers de la section suivante.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s5" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">5</div><div><h2>Trouver la trésorerie : crowdfunding et ventes prédictives</h2><div class="tc">26:00 — 31:00</div></div></div>
+  <div class="cbody">
+    <p>Au départ, on n'a pas vraiment le choix : il faut injecter pour amorcer la pompe. Plusieurs leviers permettent de lever cette trésorerie intelligemment.</p>
+    <div class="box b-key">
+      <span class="bt">Le crowdfunding, c'est du love money</span>
+      <p>Ce n'est pas une collecte de petites sommes auprès du grand public, mais d'abord du soutien des <b>proches</b>. On le construit sur des <b>cibles existantes</b> avec des dotations stratégiques (un dîner, un concert privé, un lot unique), on brieffe ses soutiens à l'avance : les <b>premières 24 heures</b> déclenchent le boost de visibilité de la plateforme. Objectif non atteint = pas payé, donc une campagne bien construite est quasi certaine de rentrer ses fonds.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Les ventes prédictives</span>
+      <p>L'art de <b>vendre d'avance</b> quelque chose qui n'existe pas encore (précommande d'album, place du premier concert). Ça marche d'autant mieux qu'on a déjà un public en attente.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s6" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">6</div><div><h2>Le booking : vendre des dates et des niches</h2><div class="tc">31:00 — 39:00</div></div></div>
+  <div class="cbody">
+    <p>La meilleure vente prédictive, c'est le <b>booking</b> : vendre des dates. On appelle salles, organisateurs et festivals, et on vend sur la base d'un simple clip.</p>
+    <div class="box b-key">
+      <span class="bt">Une prospection intense</span>
+      <p>C'est un jeu de volume : mille appels pour quelques ventes. Mais un <b>show bien présenté</b> se vend, même sans notoriété — l'enjeu est de trouver l'<b>angle</b> qui donne envie d'acheter la date (une niche, un concept, un répertoire que le lieu sait déjà rentabiliser auprès de son public).</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Un modèle d'affaires parallèle</span>
+      <p>Autant investir de l'argent qui n'est pas le sien. On peut <b>utiliser une compétence</b> rentable sur un marché plus facile (prod à la commande, licences…) pour financer le développement du projet qui compte vraiment. Les SMAC et réseaux se démarchent, mais ils suivent surtout le buzz : c'est la traction qui ouvre les portes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s7" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">7</div><div><h2>Marketing : le budget et les premiers adeptes</h2><div class="tc">39:00 — 46:00</div></div></div>
+  <div class="cbody">
+    <p>Mettre un vrai budget marketing sur un titre fait la différence — mais encore faut-il le dépenser au bon endroit. L'erreur classique : viser les gros médias et « booster » au hasard.</p>
+    <div class="box b-key">
+      <span class="bt">Les premiers adeptes</span>
+      <p>L'objectif de départ est de trouver ses <b>premiers adeptes</b> — le noyau dur de fans hardcore, toujours à l'affût des nouveautés. On les trouve sur les <b>webzines</b>, sites et chaînes spécialisés. Identifier qui est son public et <b>où il se trouve</b> vaut mieux qu'une pub de masse qui ne touche personne d'engagé.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Laisser l'algorithme se calibrer</span>
+      <p>Une régie publicitaire a besoin d'environ une <b>semaine</b> pour se calibrer. Couper une campagne au bout de quelques jours, c'est la stopper au pire moment : il faut la laisser travailler avant de juger.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s8" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">8</div><div><h2>La publicité : pixel, retargeting et lookalike</h2><div class="tc">46:00 — 61:00</div></div></div>
+  <div class="cbody">
+    <p>La publicité est le deuxième niveau, et elle se fait d'abord en <b>retargeting</b>, pas en trafic froid.</p>
+    <div class="box b-key">
+      <span class="bt">Le pixel, démystifié</span>
+      <p>Un <b>pixel</b> est un simple bout de code (créé dans le gestionnaire d'événements de la régie) posé sur une page. Toute personne qui la visite devient <b>retargetable</b>, même sans cliquer. D'où la règle : une pub de clip ne renvoie <b>jamais vers la vidéo</b>, mais vers une <b>page dédiée</b> qui la contient et porte le pixel. On peut cumuler plusieurs pixels (Meta, TikTok, Snap) et vérifier leur pose avec une extension.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Audiences personnalisées et similaires</span>
+      <p>À partir des visiteurs du pixel, des personnes qui ont interagi avec un compte, ou d'une <b>liste de contacts</b> importée, on crée une <b>audience personnalisée</b> à recibler — puis une <b>audience similaire</b> (le 1 % de la population qui ressemble le plus à ses meilleurs fans). C'est souvent ce qui surperforme.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Montrer le bon message au bon moment</span>
+      <p>On adapte la pub selon l'étape : qui a vu le clip, qui s'est inscrit, qui a acheté. C'est exactement ce que font les grandes marques de e-commerce qui vous reciblent pendant des jours avec le produit regardé.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s9" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">9</div><div><h2>Les hacks et la séquence de vente</h2><div class="tc">61:00 — 65:00</div></div></div>
+  <div class="cbody">
+    <p>Tout l'enjeu du marketing : <b>prendre le public là où il est</b> pour le ramener à soi. Si on ne parle que de soi, ça ne marche pas — d'où la notion de <b>séquence optimale de vente</b>.</p>
+    <div class="box b-tip">
+      <span class="bt">Le hack des playlists</span>
+      <p>Créer une playlist à thème, y placer son titre au milieu de titres très connus, et en faire une <b>pub en scroll</b> : l'œil accroche les noms connus, l'oreille découvre le sien. À décliner par univers (sport, méditation, soirée…) selon son public. Un hack qui s'use avec le temps, mais efficace.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s10" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">10</div><div><h2>La fan base à la main : la méthode</h2><div class="tc">65:00 — 75:00</div></div></div>
+  <div class="cbody">
+    <p>La recommandation centrale : aller chercher ses <b>100 premiers fans à la main</b>, un par un.</p>
+    <div class="box b-key">
+      <span class="bt">Repérer, approcher, convertir</span>
+      <p>On liste des artistes au même public, un cran devant soi, et on repère les <b>fans les plus présents</b> (ceux qui likent et commentent tout). On les contacte en privé non pour vendre, mais pour <b>demander un avis</b> ou un retour, puis on les intègre dans un groupe ou une liste. C'est ainsi qu'on bâtit les 100 premiers — après, ça s'accélère.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Liste de diffusion plutôt que groupe</span>
+      <p>Dans une <b>liste de diffusion</b>, chacun croit recevoir le message en individuel : notes vocales, ton de pote, sentiment de relation privilégiée. On sonde ses premiers fans (« qu'est-ce qui te plaît ? ») et on <b>réutilise leurs mots exacts</b> dans les campagnes. C'est un cercle vertueux : les suivants arrivent plus vite et plus précis.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s11" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">11</div><div><h2>L'algorithme et les bonnes métriques</h2><div class="tc">75:00 — 89:00</div></div></div>
+  <div class="cbody">
+    <p>On n'impose pas sa cible à l'algorithme : on l'<b>oriente</b> par la liste qu'on lui donne. S'il voit qu'une cible réagit mal, il arrête de la servir et les coûts explosent.</p>
+    <div class="box b-key">
+      <span class="bt">Il raisonne au global</span>
+      <p>L'algorithme ne repart pas de zéro à chaque pub : il <b>garde en mémoire</b> les profils qui réagissent bien et se réactualise par cycles d'environ <b>28 jours</b>. En phase de pub, l'organique chute (la pub couvre ~90 % du trafic), mais rien ne repart jamais totalement de zéro.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">La seule métrique qui compte</span>
+      <p>Vues, followers, ratio hommes/femmes : des stats de vanité. Ce qui compte, c'est le <b>passage à l'action</b> — combien coûte un inscrit (contact + autorisation d'être recontacté) et à quoi il ressemble. Au départ on fonctionne <b>à perte</b> : c'est la mécanique d'entonnoir, on perd pour gagner.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">La pub en deux temps</span>
+      <p>Payer des vues de clip ne rapporte rien seul. Mais 300 € de vues <b>puis</b> 300 € de retargeting uniquement sur ceux qui ont vu le clip : là on construit une relation et on gagne des inscrits.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s12" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">12</div><div><h2>Le plan marketing et la psychologie du prospect</h2><div class="tc">89:00 — 108:00</div></div></div>
+  <div class="cbody">
+    <p>Le budget marketing se résume à trois points, du gratuit au payant.</p>
+    <div class="box b-key">
+      <span class="bt">Les trois leviers</span>
+      <p><b>1.</b> Gratuit : 30 min/jour pour chercher des fans hardcore à la main. <b>2.</b> Acheter de la <b>visibilité de niche</b> (mise en avant sur des webzines, souvent 200–300 €, cible engagée). <b>3.</b> La publicité, <b>en retargeting d'abord</b>, 5 € par jour suffisent tant que c'est rentable. Ancien ou nouveau contenu, peu importe.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Doubler sa base par les sollicitations</span>
+      <p>Demander à ses fans de <b>partager à une seule personne</b> bien choisie, avec une bonne raison (une occasion, un anniversaire). Mille soutiens sollicités peuvent amener des milliers de nouveaux contacts.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Familiarité et rebonds</span>
+      <p>Un prospect cède rarement au premier contact : c'est la <b>familiarité</b> (vu plusieurs fois) et les <b>rebonds</b> entre réseaux qui finissent par convertir. D'où l'intérêt d'être présent partout — fort sur un réseau, décliné sur les autres — et de toujours poser un <b>appel à l'action</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s13" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">13</div><div><h2>Contrats : licence, masters et éditeur</h2><div class="tc">108:00 — 123:00</div></div></div>
+  <div class="cbody">
+    <p>En phase de découverte, inutile de tout implémenter : la formation montre un champ des possibles, on y revient au bon moment. L'accompagnement, lui, est à vie.</p>
+    <div class="box b-key">
+      <span class="bt">Sous-licences et dilution</span>
+      <p>Un label peut re-signer un projet en licence à un label plus gros : chaque étage se calcule sur le <b>total</b>, pas sur la part de l'intermédiaire, ce qui <b>dilue</b> celui qui est le plus bas. Le pouvoir va toujours au plus haut de la chaîne. D'où l'importance d'une <b>durée limitée</b> : à la fin, on récupère la main à 100 %.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Les masters, l'élément clé</span>
+      <p>La <b>possession des masters</b> est l'élément le plus important : à long terme, ils rapportent plus que les droits d'auteur. L'<b>éditeur</b>, lui, ne se démarche pas — il vient quand on est bankable ; on ne l'utilise vraiment que pour des deals de synchro, et on conserve ses éditions le plus longtemps possible.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Le contrat d'accompagnement</span>
+      <p>Juridiquement, le mot « accompagnement » n'existe pas. Mieux vaut un <b>contrat de prestation de développement</b> (une à deux pages : parties, durée reconductible, répartition), en évitant un rôle d'agent qui créerait un conflit d'intérêts. Un contrat artiste-structure n'est pas obligatoire au départ, mais devient utile pour les subventions poussées ou en cas d'imprévu.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s14" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">14</div><div><h2>Attaché de presse, radio et playlists</h2><div class="tc">123:00 — 2 h 14</div></div></div>
+  <div class="cbody">
+    <p>Sur les droits voisins du producteur de clip : ils n'existent que si le clip est <b>diffusé en télé</b> — pas sur Internet. Au mieux, on peut déclarer ses petits visuels à la SACEM. Et pour l'ouverture d'un compte au nom du label, on dépose directement ses œuvres (cinq suffisent).</p>
+    <div class="box b-warn">
+      <span class="bt">Se méfier de certains intermédiaires radio</span>
+      <p>Certains attachés de presse <b>signent en masse</b> pour la marge : ils envoient le titre et attendent, sans vraiment le travailler, parfois avec des rapports de diffusion peu fiables et des prestations facturées jamais réalisées. Un intermédiaire de ce type n'a d'intérêt que <b>payé au résultat</b>, pas d'avance.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Les bons, et les bonnes playlists</span>
+      <p>Il existe des attachés de presse <b>éthiques</b> : on va les voir quand il se passe un <b>emballement anormal</b> (un vrai « feu de Bengale »), pas pour pousser un titre quelconque. Côté playlists : <b>éviter les grosses playlists de curateurs</b> sans public (stats trop basses, pénalité à la clé) et <b>viser les playlists de niche, algorithmiques et tierces</b>. Toucher 100 personnes et en convaincre 80 vaut mieux que toucher 100 000 et en convaincre 1 000.</p>
+    </div>
+  </div>
+</section>
+
+<div class="faq">
+  <div class="bar"></div>
+  <div class="faqhead">
+    <h2>Questions / Réponses</h2>
+    <p>Les points traités pendant la session, regroupés par thème — généralisés, sans noms propres.</p>
+  </div>
+  <div class="faqbody">
+
+    <div class="faqcat">Aides et éligibilité</div>
+    <div class="qa"><div class="q"><span>Q1.</span>On n'a droit à aucune aide, que faire ?</div><div class="a"><p>Raisonner <strong>mobilité</strong> : au lieu d'abandonner, chercher les mouvements qui rendent éligible (sortir un titre de plus, regrouper en EP, décaler une sortie).</p></div></div>
+    <div class="qa"><div class="q"><span>Q2.</span>Quelles sont les principales aides ?</div><div class="a"><p>L'<strong>aide à l'image</strong> (SPEDIDAM), une <strong>bourse ADAMI</strong> pour formats courts, l'<strong>aide à l'autoprod SACEM</strong> (~5 000 €, cinq titres inédits en six mois).</p></div></div>
+    <div class="qa"><div class="q"><span>Q3.</span>Album ou EP pour les aides ?</div><div class="a"><p>Produire d'abord un <strong>EP</strong> rend éligible, puis on ressort chaque titre en single. On construit sa stratégie autour de l'éligibilité.</p></div></div>
+
+    <div class="faqcat">Financer sa production</div>
+    <div class="qa"><div class="q"><span>Q4.</span>Comment monter un dossier de subvention solide ?</div><div class="a"><p>Avec un <strong>synopsis, un storyboard et un devis chiffré au prix réel</strong>. Le versement se fait sur facture acquittée conforme et livrable — d'où l'importance d'une compta tenue dans les règles.</p></div></div>
+    <div class="qa"><div class="q"><span>Q5.</span>Comment être inattaquable en cas de contrôle ?</div><div class="a"><p>Demander <strong>plusieurs devis</strong> pour justifier son prix et <strong>documenter</strong> chaque échange, surtout entre deux structures (asso, SAS).</p></div></div>
+    <div class="qa"><div class="q"><span>Q6.</span>Qu'est-ce qui attire un contrôle ?</div><div class="a"><p>Quatre signaux : fraude TVA, fraude URSSAF, <strong>impôts impayés</strong> et des <strong>chiffres qui bondissent</strong> d'une année sur l'autre. Une progression régulière passe sans encombre.</p></div></div>
+
+    <div class="faqcat">Label et crédit d'impôt</div>
+    <div class="qa"><div class="q"><span>Q7.</span>Pourquoi créer un label en société ?</div><div class="a"><p>Pour accéder au <strong>crédit d'impôt (CIPP)</strong>, qui amortit une part importante des dépenses éligibles — <strong>garanti</strong>, hors commission, sous plafond de ventes/streams.</p></div></div>
+    <div class="qa"><div class="q"><span>Q8.</span>Quel est le frein du crédit d'impôt ?</div><div class="a"><p>Il suppose d'avoir <strong>dépensé d'abord</strong> : il faut une <strong>avance de trésorerie</strong> pour engager les dépenses avant d'en récupérer une partie.</p></div></div>
+
+    <div class="faqcat">Lever de la trésorerie</div>
+    <div class="qa"><div class="q"><span>Q9.</span>Comment bien faire un crowdfunding ?</div><div class="a"><p>Le traiter comme du <strong>love money</strong> : dotations stratégiques, proches brieffés à l'avance, et viser un gros démarrage dans les <strong>premières 24 heures</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q10.</span>C'est quoi les ventes prédictives ?</div><div class="a"><p>Vendre d'avance ce qui n'existe pas encore (précommande, place de concert). La meilleure forme, c'est le <strong>booking</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q11.</span>Comment vendre des dates sans notoriété ?</div><div class="a"><p>Par une <strong>prospection intense</strong> et un show bien présenté, en trouvant l'angle (niche, concept) que le lieu sait rentabiliser auprès de son public.</p></div></div>
+
+    <div class="faqcat">Marketing et publicité</div>
+    <div class="qa"><div class="q"><span>Q12.</span>Par où commencer le marketing ?</div><div class="a"><p>Par les <strong>premiers adeptes</strong> (fans hardcore), là où se trouve son public : webzines et sites spécialisés, pas les médias de masse.</p></div></div>
+    <div class="qa"><div class="q"><span>Q13.</span>Pourquoi ne pas « booster » un clip ?</div><div class="a"><p>Parce qu'une pub doit renvoyer vers une <strong>page dédiée</strong> porteuse d'un <strong>pixel</strong>, pas vers la vidéo : tout visiteur devient alors retargetable.</p></div></div>
+    <div class="qa"><div class="q"><span>Q14.</span>C'est quoi le pixel et le lookalike ?</div><div class="a"><p>Le pixel est un bout de code qui rend les visiteurs <strong>retargetables</strong>. À partir de ses fans, on crée une <strong>audience similaire</strong> (le 1 % qui leur ressemble).</p></div></div>
+    <div class="qa"><div class="q"><span>Q15.</span>Combien de temps laisser tourner une pub ?</div><div class="a"><p>Au moins une <strong>semaine</strong> : la régie a besoin de ce temps pour se calibrer. Couper trop tôt, c'est stopper au pire moment.</p></div></div>
+
+    <div class="faqcat">Fan base et métriques</div>
+    <div class="qa"><div class="q"><span>Q16.</span>Comment bâtir ses 100 premiers fans ?</div><div class="a"><p>Un par un : repérer les fans présents chez des artistes proches, les contacter pour <strong>demander un avis</strong>, les intégrer dans une <strong>liste de diffusion</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q17.</span>Groupe ou liste de diffusion ?</div><div class="a"><p>La <strong>liste</strong> : chacun croit recevoir le message en individuel. On réutilise les <strong>mots exacts</strong> des fans dans ses campagnes.</p></div></div>
+    <div class="qa"><div class="q"><span>Q18.</span>Quelle métrique suivre ?</div><div class="a"><p>Le <strong>passage à l'action</strong> : le coût d'un inscrit (contact + autorisation) et à quoi il ressemble. Vues et followers sont des stats de vanité.</p></div></div>
+
+    <div class="faqcat">Contrats et droits</div>
+    <div class="qa"><div class="q"><span>Q19.</span>Pourquoi les masters sont-ils si importants ?</div><div class="a"><p>À long terme, ils rapportent <strong>plus que les droits d'auteur</strong>. En sous-licence, chaque étage se calcule sur le total et dilue celui du bas — d'où une <strong>durée limitée</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q20.</span>Quand prendre un attaché de presse radio ?</div><div class="a"><p>Avec un <strong>pro éthique</strong>, quand il se passe un <strong>emballement anormal</strong>. Se méfier de ceux qui signent en masse et facturent d'avance — mieux vaut payer au résultat.</p></div></div>
+
+  </div>
+</div>
+
+<div class="plan">
+  <h2>Plan d'action</h2>
+  <p>Cochez au fur et à mesure. Quatre phases : structurer et financer, lever de la trésorerie, développer, cadrer.</p>
+
+  <div class="phase">Phase 1 — Structurer et financer</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Éligibilité</b>Raisonner « mobilité » : produire un EP, viser l'aide à l'autoprod SACEM, cumuler les aides compatibles</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Label</b>Créer un label en société pour accéder au crédit d'impôt (CIPP) sur les dépenses éligibles</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Dossier</b>Monter synopsis, storyboard et devis au prix réel ; demander plusieurs devis et tenir une compta propre</span></li>
+  </ul>
+
+  <div class="phase">Phase 2 — Lever de la trésorerie</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Crowdfunding</b>Le traiter comme du love money : dotations stratégiques, proches brieffés, gros démarrage en 24 h</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Booking</b>Vendre des dates par la prospection ; trouver l'angle ou la niche que le lieu sait rentabiliser</span></li>
+  </ul>
+
+  <div class="phase">Phase 3 — Développer</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Fan base</b>30 min/jour pour chercher des fans hardcore à la main et les intégrer dans une liste de diffusion</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Pixel</b>Renvoyer les pubs vers une page dédiée pixelisée, puis recibler et créer des audiences similaires</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Mesure</b>Suivre le coût par inscrit (pas les vues) et laisser les campagnes se calibrer sur une semaine</span></li>
+  </ul>
+
+  <div class="phase">Phase 4 — Cadrer</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Masters</b>Garder la possession des masters ; limiter la durée des licences pour récupérer la main à 100 %</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Contrats</b>Formaliser un contrat de prestation de développement simple ; conserver ses éditions</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Radio</b>N'engager un attaché de presse qu'au résultat, et seulement en cas d'emballement réel</span></li>
+  </ul>
+</div>
+
+<div class="quiz">
+  <h2>Quiz — 8 questions</h2>
+  <p>Pour vérifier que les mécanismes de la session sont bien assimilés.</p>
+
+  <div class="qz" data-g="2">
+    <p class="qt">1. On n'est éligible à aucune aide. Quelle est la bonne réaction ?</p>
+    <div class="opt">Oublier les aides et avancer sans</div>
+    <div class="opt">Attendre un an que la situation change</div>
+    <div class="opt">Raisonner « mobilité » : modifier son projet pour devenir éligible</div>
+    <div class="fb">Le principe de mobilité : au lieu d'abandonner, on cherche les mouvements (titre de plus, EP, date de sortie) qui rendent éligible à davantage d'aides.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">2. Qu'est-ce qui distingue le crédit d'impôt (CIPP) d'une subvention ?</p>
+    <div class="opt">Il est plus élevé mais rare</div>
+    <div class="opt">Il est garanti si on remplit les critères, sans passer en commission</div>
+    <div class="opt">Il ne nécessite aucune dépense</div>
+    <div class="fb">Le CIPP amortit une part importante des dépenses éligibles et il est garanti dès lors qu'on remplit les critères — mais il suppose d'avoir dépensé d'abord, donc une avance de trésorerie.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">3. Comment être inattaquable en cas de contrôle sur un devis ?</p>
+    <div class="opt">Demander plusieurs devis pour justifier le prix retenu</div>
+    <div class="opt">Ne garder aucune trace</div>
+    <div class="opt">Payer tout en liquide</div>
+    <div class="fb">Plusieurs devis prouvent que le prix est cohérent avec le marché. Et tout échange, surtout entre deux structures, se documente pour justifier l'intérêt de chacune.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">4. Qu'est-ce qu'un crowdfunding réussi ?</p>
+    <div class="opt">Beaucoup de petites sommes d'inconnus</div>
+    <div class="opt">Une grosse pub TV</div>
+    <div class="opt">Du love money : proches brieffés et gros démarrage en 24 h</div>
+    <div class="fb">Le premier argent vient des proches. Des dotations stratégiques et un démarrage fort dans les 24 h déclenchent le boost de la plateforme ; objectif non atteint = pas payé.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">5. Vers quoi doit renvoyer une pub de clip ?</p>
+    <div class="opt">Directement vers la vidéo</div>
+    <div class="opt">Vers une page dédiée qui contient la vidéo et porte un pixel</div>
+    <div class="opt">Vers le profil Spotify</div>
+    <div class="fb">Renvoyer vers une page pixelisée rend tout visiteur retargetable, même sans clic. La vidéo seule ne cible rien. Ensuite on recible et on crée une audience similaire.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">6. Combien de temps laisser tourner une campagne pub ?</p>
+    <div class="opt">Un jour ou deux suffisent</div>
+    <div class="opt">Il ne faut jamais dépasser trois jours</div>
+    <div class="opt">Au moins une semaine, le temps que la régie se calibre</div>
+    <div class="fb">La régie a besoin d'environ une semaine pour se calibrer. Couper au bout de quelques jours, c'est stopper au pire moment, avant qu'elle travaille intelligemment.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">7. Quelle métrique regarder en priorité ?</p>
+    <div class="opt">Le nombre de vues et de followers</div>
+    <div class="opt">Le coût par inscrit et à quoi ressemble l'inscrit</div>
+    <div class="opt">Le ratio hommes/femmes</div>
+    <div class="fb">Vues, followers et ratio sont des stats de vanité. Ce qui compte, c'est le passage à l'action : le coût d'un inscrit (contact + autorisation) et son profil.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">8. Pourquoi la possession des masters est-elle clé ?</p>
+    <div class="opt">À long terme, les masters rapportent plus que les droits d'auteur</div>
+    <div class="opt">Parce qu'ils évitent de payer la SACEM</div>
+    <div class="opt">Parce qu'ils sont obligatoires pour sortir un titre</div>
+    <div class="fb">Les masters rapportent plus que les droits d'auteur sur la durée. En sous-licence, chaque étage se calcule sur le total et dilue celui du bas — d'où l'intérêt d'une durée limitée pour récupérer la main à 100 %.</div>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="wrap">
+    <p><b>Producteur à Succès</b> — Session de groupe du 8 décembre 2026</p>
+    <p>327 chapitres · 14 sections · 20 questions-réponses · plan d'action en 4 phases</p>
+    <p>Les personnes accompagnées et celles citées ne sont pas nommées. Les montants, aides et règles fiscales ou juridiques sont des repères donnés à l'oral, pas des avis professionnels : chaque cas se vérifie auprès de l'organisme concerné ou d'un professionnel.</p>
+  </div>
+</footer>
+
+<script>
+var CH = [[33, "Bienvenue : c'est vous qui drivez la session"], [61, "Retour sur la session de groupe"], [98, "Feedback sur la formation"], [121, "L'exercice 1 : simulation ou réel ?"], [169, "Les questions du jour : aides et contrats"], [190, "Aujourd'hui on n'est éligible à presque rien"], [244, "Le principe de mobilité pour devenir éligible"], [260, "L'image des arts martiaux : sortir du blocage"], [288, "L'aide à l'image de la SPEDIDAM"], [298, "La bourse ADAMI pour les formats courts"], [315, "L'aide à l'autoprod SACEM (5 000 €)"], [327, "Le critère : 5 titres inédits en 6 mois"], [360, "Regrouper ses titres en EP ?"], [375, "Deux façons de penser les aides"], [396, "Inverser le process : produire l'EP d'abord"], [414, "L'objectif initial : bâtir une fanbase"], [423, "Faut-il sortir ses titres d'affilée ?"], [486, "Étape 1 : se former au champ des possibles"], [500, "Les trois phases : former, implémenter, vision"], [508, "Avoir une vision à 1 an voire 10 ans"], [527, "Option A : single après single, créer la demande"], [543, "Option B : construire autour des aides"], [569, "Préparer déjà le projet suivant"], [577, "Les deux approches se valent : c'est la vision"], [607, "Aucune aide n'est vraiment automatique"], [620, "La SPEDIDAM : demandable à tout moment"], [636, "Autoprod SACEM : un EP de 20 minutes suffit"], [665, "La 1re étape : créer un label en société"], [670, "Le crédit d'impôt amortit une partie des dépenses"], [691, "Un crédit d'impôt garanti, pas une subvention"], [715, "Le frein : il faut de la trésorerie d'avance"], [756, "Des accords sont possibles même en société"], [774, "10 ans sans jamais payer un clip"], [796, "Comment financer un clip sans payer ?"], [810, "L'histoire d'un deal avec un réalisateur"], [842, "Découvrir la mécanique des subventions"], [859, "La demande : devis, synopsis, storyboard"], [872, "Chiffrer le devis au prix réel du marché"], [887, "Un devis de clip à 18 000 €"], [897, "Comment débloquer les fonds de la subvention"], [902, "La facture acquittée exigée pour le versement"], [919, "Tourner le clip à coût quasi nul"], [944, "Un clip réussi tourné à moindre coût"], [957, "Obtenir la facture pour débloquer les fonds"], [973, "Le versement reçu : que faire ensuite"], [977, "Rétribuer le prestataire pour service rendu"], [1003, "Quand l'organisme demande les preuves de virement"], [1038, "La rétrocommission d'apporteur d'affaires"], [1052, "Un contrat d'apporteur d'affaires en 2 pages"], [1082, "Annuler une facture par un avoir"], [1113, "Nom propre vs société pour ces flux"], [1140, "La facture en attente en comptabilité"], [1151, "Créance douteuse ou avoir : la flexibilité compta"], [1166, "Ce que regarde vraiment la commission"], [1178, "Le point de vue d'un membre de commission"], [1200, "Une pratique courante dans l'industrie"], [1206, "D'où vient cette méthode"], [1222, "Faire commander le clip par sa propre asso"], [1234, "Pourquoi l'asso est mal financée en subvention"], [1239, "La SAS qui commande à l'association"], [1254, "Prouver l'intérêt de chaque structure"], [1263, "Documenter tous les échanges entre sociétés"], [1280, "Justifier un achat inter-sociétés"], [1311, "Obtenir plusieurs devis pour se couvrir"], [1321, "Être inattaquable en cas de contrôle"], [1350, "Ce qui met dans le radar : TVA et URSSAF"], [1355, "Les 3 premiers déclencheurs de contrôle"], [1375, "4e déclencheur : des chiffres qui bondissent"], [1390, "Faire évoluer ses chiffres de façon régulière"], [1438, "Le plafond des 100 000 ventes/streams"], [1457, "Le CIPP : crédit d'impôt production phono"], [1499, "Le CIPP, la meilleure aide selon le mentor"], [1506, "40% des dépenses garanties de revenir"], [1525, "Le CIPP exige de vraies dépenses justifiées"], [1533, "Le CIPP suppose une avance de trésorerie"], [1560, "Au départ, il faut injecter pour amorcer"], [1584, "Lever de la trésorerie : le crowdfunding"], [1607, "Le crowdfunding, c'est d'abord du love money"], [1653, "Crowdfunding : partir de cibles existantes"], [1672, "Des dotations stratégiques et exclusives"], [1697, "Proposer un concert privé en dotation"], [1711, "Le premier argent vient des proches"], [1740, "Donner l'occasion de vous soutenir"], [1782, "L'importance des premières 24 heures"], [1800, "Objectif non atteint = pas payé"], [1821, "Les ventes prédictives"], [1824, "Vendre d'avance ce qui n'existe pas encore"], [1871, "La précommande, moteur des ventes prédictives"], [1899, "Le booking : la meilleure vente prédictive"], [1909, "Le booking, c'est vendre des dates"], [1924, "Démarcher salles, orgas et festivals"], [1956, "La réalité de la prospection : 1000 appels"], [1985, "Inspirer l'achat d'une date"], [2006, "L'exemple d'une niche inattendue"], [2031, "Trouver l'angle qui déclenche l'achat"], [2051, "Partir sur une niche porteuse"], [2095, "Un concept de show qui se vend tout seul"], [2102, "Vendre un show que le lieu sait rentabiliser"], [2153, "Investir de l'argent qui n'est pas le sien"], [2166, "Un modèle d'affaires parallèle pour se financer"], [2193, "Utiliser une compétence pour financer l'autre"], [2212, "Le rôle du mentor : montrer le champ des possibles"], [2223, "Les réseaux et SMAC à démarcher"], [2292, "La difficulté de convaincre les SMAC"], [2309, "Ce qui ouvre les portes : le buzz"], [2332, "Un business parallèle pour injecter dans le projet"], [2350, "Mettre un vrai budget marketing sur un titre"], [2381, "Les plateformes de promo testées"], [2407, "Les premiers essais de pub Instagram"], [2466, "Instagram boost vs Meta Ads"], [2499, "La promo Spotify et ses prérequis"], [2534, "Essayer magazines et envois TV"], [2567, "Les erreurs classiques qu'on fait tous"], [2581, "L'illusion du grand média"], [2590, "La pub marche, à condition de bien la penser"], [2601, "Trouver ses premiers adeptes"], [2618, "Les fans hardcore, le noyau dur de départ"], [2654, "Où trouver les premiers adeptes : les webzines"], [2687, "Identifier son public et où il se trouve"], [2728, "Pourquoi la pub de masse est inutile au début"], [2772, "La publicité, deuxième niveau"], [2778, "Faire du Meta en retargeting, pas en froid"], [2812, "L'algorithme isole les points communs"], [2839, "Les audiences similaires (lookalike 1%)"], [2853, "Clarifier qui on retargete"], [2903, "La question du pixel de retargeting"], [2923, "Où c'est détaillé dans la formation"], [2970, "Sans pixel, aucune page ne retargete"], [2987, "Vérifier la présence d'un pixel sur une page"], [3000, "Un pixel sur chaque page et article de blog"], [3012, "Pourquoi écrire des articles de blog : le pixel"], [3068, "Renvoyer vers une page, jamais vers la vidéo"], [3091, "Tout visiteur de la page est retargetable"], [3118, "Démystifier le pixel : un simple bout de code"], [3123, "Créer un gestionnaire d'événements"], [3139, "Le pixel : juste un bout de code à poser"], [3219, "Poser le pixel, invisible sur la page"], [3232, "Cumuler plusieurs pixels (Meta, TikTok, Snap)"], [3263, "Vérifier l'installation du pixel"], [3285, "Créer une campagne de retargeting"], [3355, "Créer une audience personnalisée"], [3366, "Cibler les visiteurs du pixel"], [3377, "Cibler ceux qui ont interagi avec le compte"], [3406, "L'interaction Instagram, native à Meta"], [3465, "Retargeter page par page selon l'URL"], [3469, "Montrer un message différent selon l'étape"], [3502, "L'exemple du e-commerce qui vous recible"], [3527, "Comment les grandes marques vous relancent"], [3563, "Créer une audience similaire en un clic"], [3585, "Charger sa liste de fans pour un lookalike"], [3599, "Le lookalike sur ses meilleurs fans"], [3611, "L'ampleur des données de Meta"], [3656, "Pourquoi le simple 'boost' ne suffit pas"], [3663, "La page dédiée pour promouvoir un clip"], [3692, "Laisser l'algorithme se calibrer"], [3704, "Pourquoi couper une pub trop tôt est une erreur"], [3731, "Promouvoir un clip déjà sorti"], [3758, "La séquence optimale de vente"], [3783, "Les hacks de contenu publicitaire"], [3786, "Le hack des playlists Spotify"], [3805, "La pub en scroll de playlist"], [3846, "Décliner le hack en playlists à thème"], [3873, "Partir des préoccupations du public"], [3903, "La méthode des 100 premiers fans"], [3914, "Aller chercher ses 100 premiers fans à la main"], [3946, "L'exemple d'un démarrage à zéro abonné"], [3978, "Repérer celui qui est présent partout"], [4007, "L'approche : demander un avis, pas vendre"], [4032, "Transformer un avis en première vente"], [4059, "Dupliquer ce qui marche pour un"], [4082, "Appliquer la méthode à un projet musical"], [4103, "Les débuts : messages privés en masse"], [4114, "Cibler le public d'un artiste plus avancé"], [4146, "Repérer la personne la plus active"], [4157, "Entrer en contact avec un fan repéré"], [4160, "Flatter l'expertise pour créer le lien"], [4194, "Demander un retour sur ses morceaux"], [4206, "Intégrer le fan dans un groupe WhatsApp"], [4219, "100 fans construits un par un"], [4244, "De 100 à 1000 fans, l'effet boule de neige"], [4265, "Liste de diffusion plutôt que groupe"], [4290, "La force de la liste : le sentiment d'individuel"], [4304, "Les notes vocales pour créer la proximité"], [4339, "Donner un sentiment de relation privilégiée"], [4366, "Quand automatiser après les premiers fans"], [4378, "Sonder ses premiers fans"], [4381, "Demander ce qui plaît vraiment"], [4393, "Repérer le mot magique qui revient"], [4440, "Réutiliser les mots exacts des fans"], [4446, "Le cercle vertueux de la fanbase"], [4467, "Le premier plafond de verre (50-100k)"], [4502, "Peut-on choisir son public à l'avance ?"], [4507, "Influencer l'algorithme par sa liste"], [4519, "La liste détermine la cible visée"], [4563, "Comment le profil publicitaire se construit"], [4624, "On oriente l'algorithme, on ne le force pas"], [4650, "Mauvaise réaction = coûts qui explosent"], [4681, "Un ciblage limité est respecté"], [4694, "Laisser parfois l'algorithme en roue libre"], [4715, "Les cibles inattendues qu'on découvre"], [4750, "Pub et organique : deux logiques"], [4836, "L'algorithme raisonne au global, pas par pub"], [4856, "L'algo garde en mémoire les bons profils"], [4871, "La pub couvre 90% du trafic"], [4914, "Le cycle de 28 jours de l'algorithme"], [4938, "Reprendre après une pause publicitaire"], [5007, "Quand une vidéo décolle sans pub"], [5031, "Le déséquilibre homme/femme d'une audience"], [5067, "Les stats de vanité importent peu"], [5079, "La seule métrique : le passage à l'action"], [5101, "Ce qui compte, c'est qui convertit"], [5125, "Pourquoi le ciblage par sexe n'est pas respecté"], [5166, "Définir un 'inscrit' : contact + autorisation"], [5180, "Au départ, on fonctionne à perte"], [5196, "Payer des vues de clip ne rapporte rien"], [5212, "La pub en deux temps : vues puis retargeting"], [5223, "Construire la relation après le clic"], [5240, "La mécanique d'entonnoir : perdre pour gagner"], [5267, "L'exception : une cause qui fédère vite"], [5300, "Un QR code vers des offres à plus forte valeur"], [5319, "La pub amplifie, elle ne crée pas"], [5381, "Le budget marketing, point 1 : le gratuit"], [5387, "Chercher des fans hardcore chaque jour"], [5400, "Une discipline quotidienne de 30 minutes"], [5419, "Point 2 : acheter de la visibilité de niche"], [5428, "Acheter une mise en avant sur des webzines"], [5474, "Point 3 : la pub, en retargeting d'abord"], [5512, "5 € par jour suffisent pour commencer"], [5519, "Laisser tourner tant que c'est rentable"], [5560, "Promouvoir l'ancien comme le nouveau"], [5607, "Lister 10 artistes au même public"], [5630, "Le taux de réponse réel de l'approche manuelle"], [5636, "Entretenir la relation et laisser venir"], [5640, "Sentir quand un fan est acquis"], [5687, "Doubler sa fanbase par des sollicitations"], [5707, "Demander un partage ciblé à une personne"], [5728, "Trouver une bonne raison pour solliciter"], [5762, "Mobiliser ses fans les plus investis"], [5778, "L'effet démultiplicateur des sollicitations"], [5809, "Comment un prospect finit par se décider"], [5864, "Parler du prospect, pas de soi"], [5879, "L'humain déteste qu'on lui vende"], [5889, "Le rôle de la familiarité"], [5924, "Le contenu qui rassure avant l'achat"], [5946, "Comment le doute se transforme en clic"], [5980, "Toujours mettre un appel à l'action"], [6019, "Une pub qui convertit ailleurs, indirectement"], [6044, "La familiarité de marque qui déclenche l'achat"], [6091, "Une pub crée-t-elle son propre pixel ?"], [6127, "La liste invisible des interactions pub"], [6146, "Retargeter les gens d'une pub précédente"], [6169, "Pas besoin d'un pixel par contenu"], [6177, "On retargete une pub terminée, pas en cours"], [6210, "Faut-il booster une vidéo qui marche déjà ?"], [6223, "Tout mérite d'être testé"], [6241, "Tester et traquer ses indicateurs"], [6280, "Commencer à 5 € par jour pour observer"], [6311, "Faut-il être sur toutes les plateformes ?"], [6328, "Être fort sur un réseau, décliner sur les autres"], [6348, "Décliner ses vidéos courtes partout"], [6356, "Un outil pour diffuser partout en 5 min"], [6388, "Les cas où l'outil devient payant"], [6438, "Diffuser sur 5 plateformes en quelques minutes"], [6454, "Pourquoi créer du contenu même peu vu"], [6490, "Revenir aux contrats : licence, distribution"], [6524, "La formation montre, n'oblige pas à tout faire"], [6542, "Relire un module au bon moment"], [6586, "Un accompagnement à vie"], [6621, "Quand aller voir un éditeur ?"], [6641, "L'éditeur utile surtout pour la synchro"], [6654, "L'éditeur viendra quand vous serez bankable"], [6671, "Devenir bankable attire les propositions"], [6690, "Les avances se valent : choisir sur l'apport"], [6731, "Conserver ses éditions le plus longtemps"], [6739, "Faut-il un contrat d'artiste avec sa société ?"], [6771, "Pas de contrat obligatoire au départ"], [6784, "Le contrat exigé pour les subventions poussées"], [6804, "Sécuriser en cas de risque structurel"], [6831, "Blinder les accords en cas d'imprévu"], [6869, "Licence avec son propre label"], [6900, "Le mécanisme des sous-licences"], [6909, "On ne scinde pas une licence sans accord"], [6932, "Comment se partagent les gains en sous-licence"], [6967, "Un intermédiaire qui re-signe plus haut"], [6985, "La dilution du taux à chaque étage"], [7000, "Le pouvoir va au plus haut de la chaîne"], [7038, "La part se calcule sur le total, pas sur sa part"], [7048, "La co-exploitation avec un média"], [7082, "Qui prend le risque dans une co-exploitation"], [7111, "Pourquoi un taux de licence n'est jamais 50%"], [7135, "Cadrer le contrat avec une durée limitée"], [7161, "Récupérer 100% à la fin de la licence"], [7192, "La possession des masters, l'élément clé"], [7195, "Les masters rapportent plus que les droits"], [7215, "Le contrat d'accompagnement asso-artiste"], [7264, "'Accompagnement' n'existe pas juridiquement"], [7281, "Un contrat de prestation de développement"], [7313, "Un contrat simple d'une à deux pages"], [7327, "Les mentions essentielles du contrat"], [7345, "Droits voisins du producteur de clip"], [7364, "Droits voisins : seulement si diffusé en TV"], [7374, "Déposer ses œuvres au nom du label"], [7392, "Pas de droits voisins sur Internet"], [7411, "Sans écriture ni compo, pas de droits voisins"], [7422, "Déclarer ses visuels/pastilles à la SACEM"], [7454, "Avis sur un intermédiaire radio connu"], [7493, "Le ratio réel d'un gros intermédiaire"], [7512, "Un intermédiaire qui envoie et attend"], [7524, "Ce qu'un intermédiaire honnête dirait"], [7565, "Le coût d'une 'promo complète' radio"], [7577, "Les rapports de diffusion trop beaux"], [7611, "Des rapports copiés-collés d'une fois sur l'autre"], [7630, "Vérifier la promo sur le terrain"], [7670, "La vérité révélée par l'attaché de presse"], [7680, "La méthode : signer en masse pour la marge"], [7694, "Facturer des prestations jamais réalisées"], [7765, "Utile seulement s'il n'est pas payé d'avance"], [7781, "Payer au résultat, pas d'avance"], [7808, "Se méfier de cette méthode d'attachés de presse"], [7831, "Des attachés de presse éthiques existent"], [7878, "Aller voir un bon quand il y a un emballement"], [7909, "Revenir sur la question des playlists"], [7929, "Éviter les grosses playlists sans public"], [7952, "Viser les playlists de niche et algorithmiques"], [7974, "Taux de conversion vs masse atteinte"], [8016, "Clôture et prochaines étapes"], [8023, "Clôture : le replay chapitré arrive"]];
+
+var frame = document.getElementById('vimeoPlayer');
+
+function fmt(s){ var m = Math.floor(s/60), x = s%60; return m + ':' + (x<10?'0':'') + x; }
+
+function seek(sec){
+  if (!frame || !frame.contentWindow) return;
+  try {
+    frame.contentWindow.postMessage(JSON.stringify({method:'setCurrentTime', value: sec}), '*');
+    frame.contentWindow.postMessage(JSON.stringify({method:'play'}), '*');
+  } catch(e){}
+  var top = frame.getBoundingClientRect().top + window.pageYOffset - 20;
+  window.scrollTo({top: top < 0 ? 0 : top, behavior:'smooth'});
+}
+
+(function(){
+  var host = document.getElementById('chlist');
+  if (!host) return;
+  CH.forEach(function(c){
+    var b = document.createElement('button');
+    var t = document.createElement('b'); t.textContent = fmt(c[0]);
+    var s = document.createElement('span'); s.textContent = c[1];
+    b.appendChild(t); b.appendChild(s);
+    b.addEventListener('click', function(){ seek(c[0]); });
+    host.appendChild(b);
+  });
+})();
+
+(function(){
+  document.querySelectorAll('.tc').forEach(function(el){
+    var parts = el.textContent.split(/(\d+:\d{2})/);
+    if (parts.length < 2) return;
+    el.textContent = '';
+    parts.forEach(function(p){
+      if (/^\d+:\d{2}$/.test(p)) {
+        var mm = p.split(':');
+        var sec = parseInt(mm[0],10)*60 + parseInt(mm[1],10);
+        var btn = document.createElement('button');
+        btn.className = 'seek'; btn.textContent = p;
+        btn.addEventListener('click', function(){ seek(sec); });
+        el.appendChild(btn);
+      } else {
+        el.appendChild(document.createTextNode(p));
+      }
+    });
+  });
+})();
+
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  document.getElementById('progress').style.width = p + '%';
+});
+
+document.querySelectorAll('.chk li').forEach(function(li){
+  li.addEventListener('click', function(){ li.classList.toggle('done'); });
+});
+
+(function(){
+  var total = document.querySelectorAll('.qz').length, answered = 0, good = 0;
+  document.querySelectorAll('.qz').forEach(function(qz){
+    var g = parseInt(qz.getAttribute('data-g'), 10);
+    var opts = qz.querySelectorAll('.opt');
+    var fb = qz.querySelector('.fb');
+    opts.forEach(function(opt, i){
+      opt.addEventListener('click', function(){
+        if (qz.classList.contains('answered')) return;
+        qz.classList.add('answered');
+        answered++;
+        if (i === g) { opt.classList.add('good'); good++; }
+        else { opt.classList.add('bad'); opts[g].classList.add('good'); }
+        fb.classList.add('show');
+        if (answered === total) {
+          var sc = document.getElementById('score');
+          sc.textContent = 'Score : ' + good + ' / ' + total + (good === total ? ' — parfait.' : ' — relisez les chapitres concernés.');
+          sc.classList.add('show');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

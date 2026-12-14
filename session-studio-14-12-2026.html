@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session studio — 14 décembre 2026 : lancer une formation certifiante rentable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#6C3AED; --primary-dark:#4C1D95; --primary-light:#EDE9FE;
+  --accent:#F59E0B; --accent-light:#FEF3C7;
+  --success:#10B981; --success-light:#D1FAE5;
+  --danger:#EF4444; --danger-light:#FEE2E2;
+  --info:#3B82F6; --info-light:#DBEAFE;
+  --ink:#1A1523; --muted:#5B5670; --line:#E7E4EF; --bg:#FAF9FC; --card:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(108,58,237,.12);z-index:999}
+#progress{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .1s linear}
+.wrap{max-width:940px;margin:0 auto;padding-inline:20px}
+
+.hero{background:linear-gradient(140deg,#3B1D80 0%,#6C3AED 55%,#8B5CF6 100%);color:#fff;padding-block:60px 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{content:"";position:absolute;left:-60px;bottom:-120px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.05)}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:700;margin-bottom:14px;position:relative;z-index:2}
+.hero .sub{font-size:17px;opacity:.92;max-width:690px;position:relative;z-index:2}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:2}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:10px;font-size:13.5px;font-weight:500}
+
+/* LECTEUR */
+.player-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:-32px;position:relative;z-index:6;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.vid{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chx{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#FBFAFE}
+.chx summary{cursor:pointer;padding:12px 16px;font-weight:650;font-size:14.5px;color:var(--primary-dark);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chx summary::-webkit-details-marker{display:none}
+.chx summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+.chx[open] summary::before{content:"▾ "}
+.chx summary em{font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}
+.chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:2px;max-height:330px;overflow-y:auto;padding:0 10px 12px}
+.chlist button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;line-height:1.45;transition:background .12s}
+.chlist button:hover{background:var(--primary-light);color:var(--primary-dark)}
+.chlist b{flex-shrink:0;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;min-width:54px}
+button.seek{background:var(--primary-light);border:1px solid #DDD3FA;color:var(--primary-dark);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;cursor:pointer;font-variant-numeric:tabular-nums;transition:all .12s}
+button.seek:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.player-wrap + .toc{margin-top:26px}
+
+.toc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:-32px;position:relative;z-index:5;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.toc h2{font-family:'Space Grotesk',sans-serif;font-size:18px;margin-bottom:16px;color:var(--primary-dark)}
+.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+.toc li{counter-increment:toc}
+.toc a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;font-size:14.5px;transition:background .15s}
+.toc a:hover{background:var(--primary-light);color:var(--primary-dark)}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--primary);font-size:13px;flex-shrink:0;padding-top:1px}
+
+section.chap{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+section.chap>.bar{height:5px;background:var(--primary)}
+.chap[data-c="a"]>.bar{background:var(--accent)} .chap[data-c="g"]>.bar{background:var(--success)}
+.chap[data-c="b"]>.bar{background:var(--info)} .chap[data-c="r"]>.bar{background:var(--danger)}
+.chead{padding:26px 28px 0;display:flex;gap:14px;align-items:center}
+.cnum{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.chap[data-c="a"] .cnum{background:var(--accent-light);color:#92400E}
+.chap[data-c="g"] .cnum{background:var(--success-light);color:#065F46}
+.chap[data-c="b"] .cnum{background:var(--info-light);color:#1E40AF}
+.chap[data-c="r"] .cnum{background:var(--danger-light);color:#991B1B}
+.chead h2{font-family:'Space Grotesk',sans-serif;font-size:22px;line-height:1.25;font-weight:700}
+.tc{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-top:3px}
+.cbody{padding:18px 28px 28px}
+.cbody p{margin-bottom:14px}
+.cbody h3{font-family:'Space Grotesk',sans-serif;font-size:16.5px;margin:22px 0 10px;color:var(--primary-dark)}
+.cbody ul,.cbody ol{margin:0 0 14px 20px}
+.cbody li{margin-bottom:7px}
+strong{font-weight:650;color:#2D2540}
+em.q{font-style:italic;color:#413655}
+
+.box{border-radius:12px;padding:16px 18px;margin:18px 0;border-left:4px solid;font-size:15px}
+.box .bt{display:block;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child{margin-bottom:0}
+.b-key{background:var(--primary-light);border-color:var(--primary)} .b-key .bt{color:var(--primary-dark)}
+.b-warn{background:var(--accent-light);border-color:var(--accent)} .b-warn .bt{color:#92400E}
+.b-tip{background:var(--success-light);border-color:var(--success)} .b-tip .bt{color:#065F46}
+.b-info{background:var(--info-light);border-color:var(--info)} .b-info .bt{color:#1E40AF}
+.b-danger{background:var(--danger-light);border-color:var(--danger)} .b-danger .bt{color:#991B1B}
+
+.tbl{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+thead th{background:var(--primary);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13.5px}
+tbody td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#FBFAFE}
+
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.pc>div{border-radius:12px;padding:16px 18px;font-size:14.5px}
+.pc .ok{background:var(--success-light);border:1px solid #A7F3D0}
+.pc .ko{background:var(--danger-light);border:1px solid #FECACA}
+.pc h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.pc .ok h4{color:#065F46} .pc .ko h4{color:#991B1B}
+.pc ul{margin:0 0 0 18px} .pc li{margin-bottom:5px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.card{background:#FBFAFE;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:6px;color:var(--primary-dark)}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.stat h4{font-size:22px;font-family:'Space Grotesk',sans-serif}
+
+.tl{list-style:none;margin:18px 0;padding-left:26px;border-left:2px dashed var(--line)}
+.tl li{position:relative;margin-bottom:16px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 2px var(--primary-light)}
+.tl b{display:block;font-family:'Space Grotesk',sans-serif;color:var(--primary-dark)}
+
+details{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#FBFAFE}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;color:var(--primary-dark);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+details[open] summary::before{content:"▾ "}
+details .dc{padding:0 18px 16px;font-size:14.5px}
+
+.pull{margin:22px 0;padding:20px 24px;border-radius:14px;background:linear-gradient(120deg,#2D1B69,#4C1D95);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.45;font-weight:600}
+.pull span{display:block;margin-top:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;opacity:.7;letter-spacing:.03em}
+
+.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+.faq>.bar{height:5px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.faqhead{padding:26px 28px 0}
+.faqhead h2{font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--primary-dark)}
+.faqhead p{color:var(--muted);font-size:15px;margin-top:4px}
+.faqbody{padding:18px 28px 28px}
+.faqcat{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.faqcat:first-child{margin-top:6px}
+.qa{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:#FDFCFF}
+.qa .q{background:linear-gradient(90deg,var(--primary-light),#F6F3FF);padding:13px 18px;font-weight:650;color:var(--primary-dark);font-size:15.5px;display:flex;gap:10px}
+.qa .q span{flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.qa .a{padding:15px 18px;font-size:15px}
+.qa .a p{margin-bottom:10px} .qa .a p:last-child{margin-bottom:0}
+
+.plan{background:linear-gradient(140deg,#0F172A,#1E1B4B);color:#fff;border-radius:18px;padding:30px 28px;margin-top:26px}
+.plan h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:8px}
+.plan>p{opacity:.8;margin-bottom:20px;font-size:15px}
+.phase{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:22px 0 10px}
+.phase:first-of-type{margin-top:0}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:11px;margin-bottom:9px;font-size:15px;cursor:pointer;transition:background .15s}
+.chk li:hover{background:rgba(255,255,255,.09)}
+.chk .bx{flex-shrink:0;width:20px;height:20px;border:2px solid rgba(255,255,255,.4);border-radius:6px;margin-top:3px;display:grid;place-items:center;font-size:13px;font-weight:700;color:transparent}
+.chk li.done .bx{background:var(--success);border-color:var(--success);color:#fff}
+.chk li.done .tx{opacity:.5;text-decoration:line-through}
+.chk .tx b{display:block;font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;margin-top:26px}
+.quiz h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:6px;color:var(--primary-dark)}
+.quiz>p{color:var(--muted);margin-bottom:22px;font-size:15px}
+.qz{margin-bottom:24px;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+.qz:last-of-type{border-bottom:none}
+.qz .qt{font-weight:650;margin-bottom:12px;font-size:15.5px}
+.opt{display:block;width:100%;text-align:left;background:#FBFAFE;border:1.5px solid var(--line);border-radius:10px;padding:11px 15px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:14.5px;color:var(--ink);transition:all .15s}
+.opt:hover{border-color:var(--primary);background:var(--primary-light)}
+.opt.good{background:var(--success-light);border-color:var(--success);font-weight:600}
+.opt.bad{background:var(--danger-light);border-color:var(--danger)}
+.fb{display:none;margin-top:10px;padding:12px 15px;border-radius:10px;font-size:14.5px;background:var(--info-light);border-left:4px solid var(--info)}
+.fb.show{display:block}
+.score{margin-top:20px;padding:16px;border-radius:12px;background:var(--primary-light);text-align:center;font-weight:650;color:var(--primary-dark);display:none}
+.score.show{display:block}
+
+footer{text-align:center;padding-block:40px 50px;color:var(--muted);font-size:14px}
+footer b{color:var(--primary-dark);font-family:'Space Grotesk',sans-serif}
+
+@media(max-width:640px){
+  .pc{grid-template-columns:1fr}
+  .chead,.faqhead{padding:22px 18px 0} .cbody,.faqbody{padding:16px 18px 22px}
+  .toc{padding:22px 18px} .plan,.quiz{padding:24px 18px}
+  .hero h1{font-size:27px} .pull{font-size:17px;padding:18px}
+  .player-wrap{padding:14px} .chlist{grid-template-columns:1fr;max-height:280px}
+}
+@media print{
+  .progress-wrap{display:none} body{background:#fff}
+  section.chap,.toc,.quiz,.faq{box-shadow:none;break-inside:avoid}
+  .opt{display:none}
+  .vid{display:none} .player-wrap{box-shadow:none;margin-top:20px}
+  .chlist{max-height:none;overflow:visible} .chlist button{padding:3px 0}
+  button.seek{background:none;border:0;padding:0;color:var(--primary-dark)}
+}
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div id="progress"></div></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">Session studio · 14 décembre 2026</div>
+    <h1>Monter une formation<br>certifiante et rentable</h1>
+    <p class="sub">Un accompagnement avec un studio qui veut lancer une formation certifiante (doublage et voix off), éligible au CPF. La session déroule tout le concret — débloquer la certification et ses contraintes, calculer les coûts, la marge et la trésorerie d'une session, faire le jury soi-même pour économiser, monter le dossier et le programme avec l'IA, comprendre le financement (CPF, AFDAS, France Travail), le parcours d'inscription sur EDOF, le suivi Qualiopi, et surtout trouver ses premiers clients par le contenu, les partenariats et la publicité géolocalisée.</p>
+    <div class="meta">
+      <span>⏱ 1 h 18</span>
+      <span>🎙 Tarik Hamiche</span>
+      <span>🏢 Session studio</span>
+      <span>📌 198 chapitres</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="player-wrap">
+  <div class="vid">
+    <iframe id="vimeoPlayer"
+      src="https://player.vimeo.com/video/1255169506?h=56b59ae26c"
+      title="Session studio du 14 décembre 2026"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <details class="chx" id="chx">
+    <summary><span>Les 198 chapitres de la session</span><em>Cliquez un chapitre pour y aller</em></summary>
+    <div class="chlist" id="chlist"></div>
+  </details>
+</div>
+
+<nav class="toc">
+  <h2>Au programme</h2>
+  <ol>
+    <li><a href="#s1">Comment lire ce support</a></li>
+    <li><a href="#s2">La certification : conditions et contraintes</a></li>
+    <li><a href="#s3">Les formateurs et le programme</a></li>
+    <li><a href="#s4">Prix, coûts et marge d'une session</a></li>
+    <li><a href="#s5">Combien de stagiaires viser</a></li>
+    <li><a href="#s6">Le jury : la clé des économies</a></li>
+    <li><a href="#s7">Le dossier, monté avec l'IA</a></li>
+    <li><a href="#s8">Le financement : CPF, AFDAS, France Travail</a></li>
+    <li><a href="#s9">Le parcours d'inscription du stagiaire</a></li>
+    <li><a href="#s10">Suivi, conformité et matériel pédagogique</a></li>
+    <li><a href="#s11">Lancer sa propre certification</a></li>
+    <li><a href="#s12">Trouver des clients : contenu, réseau, pub</a></li>
+  </ol>
+</nav>
+
+<section class="chap" id="s1" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">1</div><div><h2>Comment lire ce support</h2><div class="tc">00:27 — 02:51</div></div></div>
+  <div class="cbody">
+    <p>Cette session accompagne un studio dans le <b>lancement d'une formation certifiante</b> (doublage / voix off) éligible au CPF, de la certification à la commercialisation.</p>
+    <div class="box b-info">
+      <span class="bt">Ce que ce support ne contient pas</span>
+      <p>Les personnes et l'organisme certificateur cités ne sont pas nommés. Les montants, délais et règles (CPF, AFDAS, France Travail, EDOF, Qualiopi) sont des <b>repères donnés à l'oral</b> : chaque cas se vérifie auprès de l'organisme concerné ou d'un professionnel.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s2" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">2</div><div><h2>La certification : conditions et contraintes</h2><div class="tc">02:51 — 09:07</div></div></div>
+  <div class="cbody">
+    <p>Pour vendre une formation sur le CPF, il faut s'adosser à une <b>certification</b> déjà enregistrée, portée par un organisme certificateur. Celui-ci impose un cadre précis.</p>
+    <div class="box b-key">
+      <span class="bt">Les contraintes imposées</span>
+      <p><b>Durée minimale</b> (ici au moins 40 h, réalisable sur 5 jours), <b>présentiel obligatoire</b>, un programme aligné sur les compétences du référentiel et validé par le certificateur, des <b>prérequis</b> à vérifier (CV + entretien préalable de chaque stagiaire), et au moins <b>trois intervenants</b> justifiant chacun de deux ans d'expérience et d'activité dans le métier.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Le coût de certification : à anticiper</span>
+      <p>Pas de droits annuels fixes ici (certains certificateurs en exigent), mais un <b>coût par stagiaire</b> (~300 € HT + frais de plateforme), <b>dû même en cas d'abandon</b> et payable d'avance. Sur 10 stagiaires, c'est une vraie <b>avance de trésorerie</b> à prévoir. En contrepartie, la certification rend la formation <b>finançable par le CPF</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s3" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">3</div><div><h2>Les formateurs et le programme</h2><div class="tc">09:07 — 12:00</div></div></div>
+  <div class="cbody">
+    <p>Il faut réunir les <b>trois intervenants</b> et bâtir un programme <b>aligné sur les compétences</b> du référentiel, tenant en cinq jours.</p>
+    <div class="box b-tip">
+      <span class="bt">Répartir les rôles intelligemment</span>
+      <p>Un <b>ingé son compétent</b> pour la première journée (placement, proximité micro), puis un intervenant plus standard pour la prise de son d'exercices. Les compétences « secondaires » du référentiel (veille, signature vocale) se traitent brièvement : l'essentiel est que le programme couvre tout, pas qu'il s'y attarde.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Bien cadrer la cible</span>
+      <p>La certification vise des profils ayant déjà une <b>expérience de la scène, de l'image ou du micro</b> (ou une pratique amateur, par ex. le théâtre). À valider à l'entretien de prérequis.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s4" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">4</div><div><h2>Prix, coûts et marge d'une session</h2><div class="tc">12:00 — 18:00</div></div></div>
+  <div class="cbody">
+    <p>Pour fixer son prix, on regarde le <b>tarif du certificateur</b>, ramené à un <b>tarif horaire</b> (ex. ~50 €/h), puis on l'applique à sa durée.</p>
+    <div class="box b-key">
+      <span class="bt">Le calcul d'une session</span>
+      <p>Exemple : 10 stagiaires à ~2 500 € = 25 000 €. On retire la <b>rémunération des formateurs</b> (payés à la journée, pas besoin des trois en même temps) et les <b>frais de certificateur</b> (~5 000 € TTC sur 10). Il reste une marge confortable pour une semaine de travail. On n'ouvre une session qu'au-delà d'un <b>seuil minimum</b> de stagiaires.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Trésorerie et outillage</span>
+      <p>Comme on avance les frais de certif au démarrage et qu'on est payé après la session (CPF ~sous 30 jours), prévoir un <b>fond de roulement d'environ six semaines</b>. Et tenir un <b>tableur des coûts</b> par stagiaire pour piloter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s5" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">5</div><div><h2>Combien de stagiaires viser</h2><div class="tc">18:00 — 21:00</div></div></div>
+  <div class="cbody">
+    <p>En présentiel studio, viser <b>cinq stagiaires</b> (quitte à accepter un sixième) plutôt que dix : on vise la <b>qualité</b>, car chaque stagiaire vous <b>évalue</b> et ces notes pèsent sur le référencement CPF.</p>
+    <div class="box b-key">
+      <span class="bt">Seuil, qualité et montée en charge</span>
+      <p>Le certificateur impose souvent qu'au moins <b>70 %</b> des stagiaires valident : mieux on forme, mieux c'est. À partir de <b>trois</b> inscrits, la session est rentable. On peut ensuite enchaîner une session par semaine — reste à trouver les inscrits.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Commencer par une session d'essai</span>
+      <p>Aller chercher les <b>premiers inscrits à la main</b>, valider tout le process de bout en bout, puis seulement <b>bâtir un système d'acquisition</b> (pub, accroche, partenaires). Côté prix : d'abord aligné sur les coûts, puis démarrer <b>bas</b> (plus facile d'augmenter que de baisser).</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s6" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">6</div><div><h2>Le jury : la clé des économies</h2><div class="tc">21:00 — 28:00</div></div></div>
+  <div class="cbody">
+    <p>Dans le coût par stagiaire, une grande part correspond au <b>jury</b>. Faire le jury soi-même peut donc réduire fortement les frais.</p>
+    <div class="box b-key">
+      <span class="bt">La composition du jury</span>
+      <p>Deux <b>professionnels extérieurs</b> au centre + un membre de l'organisme, chacun avec au moins deux ans d'expérience dans la spécialité (directeur artistique, interprète, ou responsable doublage/voix off en studio). Règle clé : un intervenant ne peut pas être <b>à la fois formateur et juré</b> sur la même session. Le certificateur observe la première session.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Vérifier qui porte le jury</span>
+      <p>Attention : selon le certificateur, <b>le jury peut être à la charge de l'organisme</b> (ce n'est pas toujours inclus dans les frais). Là où c'est possible, gérer son jury en interne économise beaucoup à l'échelle — mais ça demande du temps et doit être annoncé dès le départ. À confirmer précisément avec le certificateur.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s7" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">7</div><div><h2>Le dossier, monté avec l'IA</h2><div class="tc">28:00 — 31:00</div></div></div>
+  <div class="cbody">
+    <p>Le dossier de certification demande un <b>Kbis</b>, le <b>certificat Qualiopi</b> de l'organisme, les <b>CV des formateurs</b> et des jurés (un entretien formateur peut être demandé si un CV paraît léger).</p>
+    <div class="box b-tip">
+      <span class="bt">L'IA pour le programme et le dossier</span>
+      <p>L'IA <b>lit tout le référentiel du certificateur</b> (y compris les détails qui échappent), génère un <b>programme réparti sur cinq jours</b> et repère les points faibles d'un dossier (« ce CV ne suffira pas pour le jury »). On garde ensuite la main pour valider et chiffrer. Le même procédé sert à produire tous les documents administratifs répétitifs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s8" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">8</div><div><h2>Le financement : CPF, AFDAS, France Travail</h2><div class="tc">31:00 — 33:00</div></div></div>
+  <div class="cbody">
+    <p>Le stagiaire mobilise son <b>CPF</b> (jusqu'à ~1 500 €), complété par des <b>abondements</b>.</p>
+    <div class="box b-key">
+      <span class="bt">Deux leviers d'abondement</span>
+      <p><b>AFDAS</b> pour les intermittents, <b>France Travail</b> pour les personnes en reconversion. Il reste un <b>reste à charge</b> (~200 €), sauf pour les demandeurs d'emploi. En dessous d'environ <b>70 €/h</b>, une formation est finançable à ~100 % presque partout — un argument de vente décisif.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s9" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">9</div><div><h2>Le parcours d'inscription du stagiaire</h2><div class="tc">33:00 — 37:00</div></div></div>
+  <div class="cbody">
+    <p>Une fois certifié, on enregistre la formation sur <b>EDOF</b> (et le Greta) : elle devient trouvable sur les mots-clés et la géolocalisation.</p>
+    <div class="box b-key">
+      <span class="bt">Les trois étapes côté stagiaire</span>
+      <p><b>1.</b> Se connecter avec son <b>identité numérique</b>. <b>2.</b> Faire une <b>demande de devis</b> (étape non engageante) : on valide dates et rythme. <b>3.</b> Valider et <b>payer le reste à charge</b> / demander l'abondement. Garder idéalement <b>20 jours ouvrés</b> entre la demande et le début.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Le cas des intermittents</span>
+      <p>Un intermittent peut passer par le CPF avec abondement AFDAS, ou déposer directement sur l'interface AFDAS (demander ~un mois avant). Dans tous les cas : <b>feuilles d'émargement</b>, livrables, puis facture.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s10" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">10</div><div><h2>Suivi, conformité et matériel pédagogique</h2><div class="tc">37:00 — 49:00</div></div></div>
+  <div class="cbody">
+    <p>Le plus dur n'est pas l'administratif ponctuel (une IA peut monter les dossiers conformes Qualiopi), c'est le <b>suivi des stagiaires</b> : l'organisme porte 100 % du risque (relances tracées, registres, et une journée d'absence en présentiel = une journée non facturable).</p>
+    <div class="box b-key">
+      <span class="bt">Le programme, jour par jour</span>
+      <p>Jour 1 : le studio, le placement micro, le rôle de l'ingé son. Jour 2 : les genres de voix off, les <b>bandes rythmo</b>, la lecture à vue chronométrée. Garder <b>comptes rendus et exercices</b> comme livrables de preuve.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Le vrai point dur : le matériel</span>
+      <p>Trouver des <b>extraits de films avec bande rythmo</b> déjà incrustée est un vrai sujet (pas besoin de monter soi-même la rythmo — c'est un métier). Piste : récupérer des démos auprès des formateurs, chercher des extraits en ligne, s'appuyer sur des contenus libres. À anticiper avant la première session.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s11" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">11</div><div><h2>Lancer sa propre certification</h2><div class="tc">49:00 — 56:00</div></div></div>
+  <div class="cbody">
+    <p>Au départ, on peut passer par un organisme de formation partenaire (en <b>sous-traitance</b> studio + formateurs) pour lancer vite ; en parallèle, on monte sa <b>propre demande d'accès</b> (comptez ~deux mois).</p>
+    <div class="box b-warn">
+      <span class="bt">Le risque de refus EDOF : le CV</span>
+      <p>Le blocage vient souvent du <b>CV du dirigeant</b> : un analyste qui ne connaît pas le métier peut refuser si le parcours ne colle pas au domaine. Il faut <b>focaliser tout le dossier</b> (dirigeant, formateurs, studio) sur le doublage / la voix off, quitte à enlever le reste. Un refus coûte ~deux mois : viser le premier coup.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s12" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">12</div><div><h2>Trouver des clients : contenu, réseau, pub</h2><div class="tc">56:00 — 1 h 18</div></div></div>
+  <div class="cbody">
+    <p>Le vrai moteur, c'est le <b>contenu</b> : un plan éditorial (deux bons articles de blog par mois, longs, avec de l'expérience vécue), des <b>vidéos</b> (témoignages de stagiaires, sessions filmées), une fiche Google Business avec des <b>avis</b>. Ça met en confiance et nourrit le référencement, y compris auprès des IA.</p>
+    <div class="box b-key">
+      <span class="bt">Réseau et partenariats « give first »</span>
+      <p>Se rendre visible auprès de l'<b>audience des autres organismes</b> (interagir, partager), et nouer des <b>partenariats</b> d'échange de leads par zone géographique — en <b>donnant d'abord</b> (envoyer un premier lead qualifié). Aller aussi sur le terrain : conseillers AFDAS / France Travail, salons de la reconversion, <b>troupes de théâtre</b>, et les autres formations (la « diplomite » : on enchaîne volontiers une formation après une autre).</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">La pub géolocalisée qui parle à une cible « aware »</span>
+      <p>Cibler des gens <b>déjà en recherche</b>, en géolocalisation : « vous voulez vous former au doublage sans passer une semaine à Paris (coûts de déplacement, hébergement, temps…) ? Un studio pro et des formateurs certifiés sont près de chez vous. » On peut même préciser qu'on prépare <b>la même certification</b> — en approchant l'audience d'un concurrent avec tact, pas en bourrin.</p>
+    </div>
+  </div>
+</section>
+
+<div class="faq">
+  <div class="bar"></div>
+  <div class="faqhead">
+    <h2>Questions / Réponses</h2>
+    <p>Les points traités pendant la session, regroupés par thème — généralisés, sans noms propres.</p>
+  </div>
+  <div class="faqbody">
+
+    <div class="faqcat">La certification</div>
+    <div class="qa"><div class="q"><span>Q1.</span>Que faut-il pour vendre sur le CPF ?</div><div class="a"><p>S'adosser à une <strong>certification enregistrée</strong> portée par un organisme certificateur, et respecter son cadre (durée, présentiel, compétences).</p></div></div>
+    <div class="qa"><div class="q"><span>Q2.</span>Quelles contraintes impose le certificateur ?</div><div class="a"><p>Durée minimale (ici 40 h), <strong>présentiel</strong>, programme aligné sur le référentiel, prérequis (CV + entretien) et au moins <strong>trois intervenants</strong> expérimentés.</p></div></div>
+    <div class="qa"><div class="q"><span>Q3.</span>Combien coûte la certification ?</div><div class="a"><p>Un <strong>coût par stagiaire</strong> (~300 € HT + frais de plateforme), dû même en cas d'abandon et <strong>payable d'avance</strong>. Pas de droits annuels fixes ici.</p></div></div>
+
+    <div class="faqcat">Programme et formateurs</div>
+    <div class="qa"><div class="q"><span>Q4.</span>Comment répartir les intervenants ?</div><div class="a"><p>Un <strong>ingé son compétent</strong> le premier jour, un intervenant plus standard ensuite. Pas besoin des trois en même temps.</p></div></div>
+    <div class="qa"><div class="q"><span>Q5.</span>Comment construire le programme ?</div><div class="a"><p>En l'<strong>alignant sur les compétences</strong> du référentiel, sur cinq jours. L'IA peut le générer à partir des documents du certificateur.</p></div></div>
+
+    <div class="faqcat">Économie d'une session</div>
+    <div class="qa"><div class="q"><span>Q6.</span>Comment fixer son prix ?</div><div class="a"><p>En partant du <strong>tarif du certificateur</strong> ramené à un tarif horaire, aligné sur ses coûts. Démarrer plutôt <strong>bas</strong> : plus facile d'augmenter.</p></div></div>
+    <div class="qa"><div class="q"><span>Q7.</span>Quelle marge espérer ?</div><div class="a"><p>Sur ~10 stagiaires à 2 500 €, après formateurs et frais de certif, il reste une <strong>marge confortable</strong> pour une semaine de travail.</p></div></div>
+    <div class="qa"><div class="q"><span>Q8.</span>Quelle trésorerie prévoir ?</div><div class="a"><p>On avance les frais de certif et on est payé après (CPF ~30 j) : prévoir un <strong>fond de roulement d'environ six semaines</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q9.</span>Combien de stagiaires par session ?</div><div class="a"><p>Viser <strong>cinq</strong> en studio (un sixième possible) pour la qualité. Rentable dès trois. Au moins 70 % doivent valider la certif.</p></div></div>
+
+    <div class="faqcat">Le jury</div>
+    <div class="qa"><div class="q"><span>Q10.</span>Qui compose le jury ?</div><div class="a"><p>Deux <strong>professionnels extérieurs</strong> + un membre de l'organisme, chacun expérimenté. Un intervenant ne peut pas être formateur ET juré sur la même session.</p></div></div>
+    <div class="qa"><div class="q"><span>Q11.</span>Pourquoi faire le jury soi-même ?</div><div class="a"><p>Parce qu'une grande part du coût par stagiaire correspond au <strong>jury</strong> : le gérer en interne (quand c'est permis) économise beaucoup. À confirmer avec le certificateur.</p></div></div>
+
+    <div class="faqcat">Financement et inscription</div>
+    <div class="qa"><div class="q"><span>Q12.</span>Quels financements ?</div><div class="a"><p>Le <strong>CPF</strong> (jusqu'à ~1 500 €), complété par <strong>AFDAS</strong> (intermittents) ou <strong>France Travail</strong> (reconversion), avec un reste à charge ~200 €.</p></div></div>
+    <div class="qa"><div class="q"><span>Q13.</span>Qu'est-ce qui rend finançable à 100 % ?</div><div class="a"><p>En dessous d'environ <strong>70 €/h</strong>, une formation est finançable à ~100 % presque partout — un vrai argument de vente.</p></div></div>
+    <div class="qa"><div class="q"><span>Q14.</span>Comment le stagiaire s'inscrit-il ?</div><div class="a"><p>En trois étapes sur EDOF : <strong>identité numérique</strong>, <strong>demande de devis</strong>, puis validation + paiement du reste à charge. Prévoir ~20 jours ouvrés avant le début.</p></div></div>
+
+    <div class="faqcat">Suivi et matériel</div>
+    <div class="qa"><div class="q"><span>Q15.</span>Quel est le vrai point dur ?</div><div class="a"><p>Le <strong>suivi des stagiaires</strong> : l'organisme porte 100 % du risque (relances tracées, absences non facturables en présentiel).</p></div></div>
+    <div class="qa"><div class="q"><span>Q16.</span>Comment gérer la conformité Qualiopi ?</div><div class="a"><p>En <strong>automatisant</strong> les dossiers (convention, devis, émargements, relances) avec une IA : les documents sont répétitifs, seules changent les dates et le profil.</p></div></div>
+    <div class="qa"><div class="q"><span>Q17.</span>Quel matériel pédagogique anticiper ?</div><div class="a"><p>Des <strong>extraits de films avec bande rythmo</strong> déjà incrustée (démos des formateurs, contenus en ligne). À préparer avant la première session.</p></div></div>
+
+    <div class="faqcat">Lancer et vendre</div>
+    <div class="qa"><div class="q"><span>Q18.</span>Pourquoi un dossier EDOF est-il refusé ?</div><div class="a"><p>Souvent à cause du <strong>CV du dirigeant</strong>. Il faut focaliser tout le dossier sur le domaine. Un refus coûte ~deux mois : viser le premier coup.</p></div></div>
+    <div class="qa"><div class="q"><span>Q19.</span>Comment trouver ses premiers clients ?</div><div class="a"><p>Par le <strong>contenu</strong> (blog, vidéos, avis), les <strong>partenariats</strong> d'échange de leads « give first », et le terrain (AFDAS, théâtre, autres formations).</p></div></div>
+    <div class="qa"><div class="q"><span>Q20.</span>Quelle accroche publicitaire marche ?</div><div class="a"><p>Cibler une audience <strong>déjà en recherche</strong>, en géolocalisation : « se former près de chez soi sans aller une semaine à Paris » (coûts cachés évités).</p></div></div>
+
+  </div>
+</div>
+
+<div class="plan">
+  <h2>Plan d'action</h2>
+  <p>Cochez au fur et à mesure. Quatre phases : obtenir la certif, cadrer l'économie, se mettre en conformité, vendre.</p>
+
+  <div class="phase">Phase 1 — Obtenir la certification</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Intervenants</b>Réunir trois intervenants expérimentés et un ingé son compétent</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Dossier</b>Monter le dossier (Kbis, Qualiopi, CV focalisés sur le domaine) avec l'aide de l'IA</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Programme</b>Générer un programme aligné sur les compétences, réparti sur cinq jours</span></li>
+  </ul>
+
+  <div class="phase">Phase 2 — Cadrer l'économie</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Prix</b>Fixer un prix aligné sur les coûts, démarrer bas ; viser cinq stagiaires</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Jury</b>Vérifier qui porte le jury et, si possible, le gérer en interne pour économiser</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Trésorerie</b>Prévoir un fond de roulement de six semaines et tenir un tableur des coûts</span></li>
+  </ul>
+
+  <div class="phase">Phase 3 — Mettre en conformité</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>EDOF</b>Enregistrer la formation sur EDOF et le Greta une fois certifié</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Suivi</b>Automatiser les dossiers Qualiopi et le suivi (émargements, relances tracées)</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Matériel</b>Réunir des extraits avec bande rythmo avant la première session</span></li>
+  </ul>
+
+  <div class="phase">Phase 4 — Vendre</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Contenu</b>Deux bons articles/mois, vidéos et témoignages, fiche Google Business avec avis</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Réseau</b>Partenariats « give first » par zone, terrain (AFDAS, théâtre, autres formations)</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Pub</b>Cibler une audience « aware » en géolocalisation avec l'argument « près de chez soi »</span></li>
+  </ul>
+</div>
+
+<div class="quiz">
+  <h2>Quiz — 8 questions</h2>
+  <p>Pour vérifier que les mécanismes de la session sont bien assimilés.</p>
+
+  <div class="qz" data-g="2">
+    <p class="qt">1. Que faut-il pour vendre une formation sur le CPF ?</p>
+    <div class="opt">Un simple site web</div>
+    <div class="opt">Un agrément de la mairie</div>
+    <div class="opt">S'adosser à une certification enregistrée et respecter son cadre</div>
+    <div class="fb">Il faut une certification portée par un organisme certificateur, avec ses contraintes (durée, présentiel, compétences, intervenants).</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">2. Le coût de certification par stagiaire est…</p>
+    <div class="opt">Payé seulement si le stagiaire réussit</div>
+    <div class="opt">Dû même en cas d'abandon, et payable d'avance</div>
+    <div class="opt">Offert la première année</div>
+    <div class="fb">Le coût par stagiaire est dû même en cas d'abandon et payable d'avance : c'est une vraie avance de trésorerie à anticiper.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">3. Combien de stagiaires viser en studio ?</p>
+    <div class="opt">Le plus possible, au moins quinze</div>
+    <div class="opt">Un seul, en cours particulier</div>
+    <div class="opt">Autour de cinq, pour viser la qualité (ils vous notent)</div>
+    <div class="fb">Cinq (un sixième possible) : les stagiaires vous évaluent et ces notes pèsent sur le référencement CPF. Rentable dès trois.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">4. Pourquoi envisager de faire le jury soi-même ?</p>
+    <div class="opt">C'est obligatoire</div>
+    <div class="opt">Une grande part du coût par stagiaire correspond au jury</div>
+    <div class="opt">Pour éviter le présentiel</div>
+    <div class="fb">Le jury pèse lourd dans le coût par stagiaire : le gérer en interne (quand c'est permis) économise beaucoup — à confirmer avec le certificateur.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">5. Qu'est-ce qui rend une formation finançable à ~100 % ?</p>
+    <div class="opt">Un tarif en dessous d'environ 70 €/h</div>
+    <div class="opt">Un tarif très élevé qui rassure</div>
+    <div class="opt">Être gratuite</div>
+    <div class="fb">En dessous d'environ 70 €/h, c'est finançable à ~100 % presque partout (CPF + abondement AFDAS ou France Travail).</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">6. Quel est le vrai point dur d'un organisme de formation ?</p>
+    <div class="opt">Écrire le programme</div>
+    <div class="opt">Trouver une salle</div>
+    <div class="opt">Le suivi des stagiaires (l'OF porte 100 % du risque)</div>
+    <div class="fb">Relances tracées, registres, et en présentiel une absence = une journée non facturable. L'administratif ponctuel, lui, s'automatise.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">7. Pourquoi un dossier EDOF est-il souvent refusé ?</p>
+    <div class="opt">À cause du prix</div>
+    <div class="opt">À cause d'un CV de dirigeant pas assez focalisé sur le domaine</div>
+    <div class="opt">À cause du nombre de formateurs</div>
+    <div class="fb">Un analyste qui ne connaît pas le métier refuse si le parcours ne colle pas. Il faut focaliser tout le dossier sur le domaine — un refus coûte ~deux mois.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">8. Quel est le meilleur moteur pour trouver des clients ?</p>
+    <div class="opt">Le contenu (blog, vidéos, avis) et les partenariats « give first »</div>
+    <div class="opt">Uniquement la pub à froid</div>
+    <div class="opt">Attendre les demandes spontanées</div>
+    <div class="fb">Le contenu met en confiance et nourrit le référencement (y compris IA). On y ajoute les partenariats d'échange de leads et le terrain.</div>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="wrap">
+    <p><b>Producteur à Succès</b> — Session studio du 14 décembre 2026</p>
+    <p>198 chapitres · 12 sections · 20 questions-réponses · plan d'action en 4 phases</p>
+    <p>Les personnes et l'organisme certificateur cités ne sont pas nommés. Les montants, délais et règles sont des repères donnés à l'oral, pas des avis professionnels : chaque cas se vérifie auprès de l'organisme concerné ou d'un professionnel.</p>
+  </div>
+</footer>
+
+<script>
+var CH = [[27, "Retour sur un événement récent"], [60, "Des nouvelles d'un contact du réseau"], [116, "Le piège de trop se disperser"], [125, "Un contact qui veut se lancer en formation"], [161, "La bonne nouvelle du jour"], [171, "Un retour du certificateur"], [205, "La certification doublage/voix off débloquée"], [222, "Les modalités de la certification"], [254, "La durée de formation du certificateur"], [270, "Peut-on réduire la durée ?"], [288, "Minimum 40 heures de formation"], [297, "Créer un programme conforme"], [320, "Un format de cinq journées"], [364, "Les prérequis : CV et entretien"], [377, "Formation en présentiel obligatoire"], [405, "Au moins trois intervenants exigés"], [423, "Les critères des intervenants"], [444, "Ne pas évaluer soi-même au départ"], [452, "Pas de droits annuels fixes à payer"], [470, "Le coût de certification par stagiaire"], [493, "Un coût dû même en cas d'abandon"], [505, "Un besoin de trésorerie à anticiper"], [527, "L'avantage : mobiliser le CPF"], [539, "Le dossier administratif à fournir"], [547, "Trouver trois formateurs"], [572, "Aligner le programme sur les compétences"], [580, "Un ingé son parmi les intervenants"], [602, "Répartir les rôles des intervenants"], [629, "Les compétences secondaires à expédier"], [643, "Les compétences floues du référentiel"], [668, "La cible : des profils déjà initiés"], [692, "Valider le prérequis de pratique amateur"], [703, "Regarder le prix du certificateur"], [716, "Le tarif de référence du certificateur"], [743, "Repérer la bonne offre de référence"], [758, "Ramener le prix à un tarif horaire"], [782, "À quel prix vendre la formation"], [801, "Rémunérer les formateurs"], [807, "Un seuil minimum pour ouvrir une session"], [832, "Pas besoin des trois formateurs en même temps"], [872, "Estimer la marge d'une session"], [902, "Un bon ingé son le premier jour"], [932, "Les deux niveaux de coûts"], [955, "Pas de stagiaire, pas de frais"], [987, "Le coût par tête, payable d'avance"], [1005, "Avancer les frais au démarrage"], [1020, "Une simulation réelle de délais"], [1041, "Six semaines de fond de roulement"], [1058, "Construire un tableur des coûts"], [1076, "Combien de stagiaires par session ?"], [1093, "Viser cinq stagiaires au départ"], [1109, "Viser la qualité : les stagiaires vous notent"], [1129, "Au moins 70% de réussite exigé"], [1144, "Prévoir une place de plus"], [1165, "Le seuil de rentabilité d'une session"], [1192, "Lancer par une session d'essai"], [1209, "Bâtir un système d'acquisition"], [1233, "Un prix d'abord aligné sur les coûts"], [1245, "Commencer bas puis augmenter"], [1260, "Faire le jury soi-même pour réduire les frais"], [1297, "La composition du jury"], [1308, "Les critères des membres du jury"], [1347, "Le certificateur observe la 1re session"], [1375, "Économiser en faisant le jury dès le départ"], [1390, "Un formateur peut-il être juré ?"], [1405, "On ne cumule pas formateur et juré"], [1440, "Pourquoi le jury maison fait économiser"], [1470, "Moins d'avance de trésorerie à sortir"], [1501, "Décomposer les 365 € : droit + jury"], [1530, "Annoncer la composition du jury d'emblée"], [1555, "Le coût du jury, finalement non inclus"], [1560, "Gérer le jury, une obligation"], [1580, "L'économie possible à grande échelle"], [1601, "Constituer son propre jury"], [1620, "Ici, le jury reste à la charge de l'OF"], [1691, "Le dossier administratif à préparer"], [1701, "Les pièces attendues : CV des formateurs"], [1709, "Un entretien formateur possible"], [1739, "Pourquoi un entretien peut être demandé"], [1756, "Générer le programme avec l'IA"], [1801, "Valider puis chiffrer le programme"], [1850, "CPF, AFDAS et abondements"], [1865, "AFDAS pour les intermittents"], [1872, "France Travail pour les reconversions"], [1876, "Les 200 € de reste à charge"], [1894, "Le seuil de 70 €/h pour le financement"], [1905, "Jusqu'à 1 500 € de CPF mobilisables"], [1940, "Comment un stagiaire trouve la formation"], [1955, "Enregistrer la formation sur EDOF"], [1973, "Référencer aussi via le Greta"], [1998, "Étape 1 : l'identité numérique"], [2009, "Étape 2 : la demande de devis"], [2029, "Qui reçoit la demande de devis"], [2058, "Valider dates et rythme"], [2072, "Étape 3 : paiement et abondement"], [2076, "Respecter le délai avant démarrage"], [2115, "Le cas des intermittents"], [2129, "Déposer une demande sur My AFDAS"], [2158, "Les feuilles d'émargement"], [2222, "Automatiser la conformité Qualiopi"], [2251, "Automatiser les dossiers avec une IA"], [2271, "Le vrai casse-tête : le suivi des stagiaires"], [2277, "L'OF prend 100% du risque"], [2290, "L'obligation de relance en cas d'absence"], [2339, "Le risque de l'absentéisme en présentiel"], [2356, "L'IA prépare déjà le programme"], [2409, "L'IA lit tous les détails du référentiel"], [2427, "L'IA repère les points faibles du dossier"], [2460, "Le certificateur récupère vos stagiaires"], [2475, "Un certificateur qui a intérêt à vous aider"], [2490, "Le programme finalisé à valider"], [2554, "Un programme réparti sur cinq jours"], [2562, "Corriger les détails du programme"], [2579, "Jour 1 : le studio et le placement micro"], [2612, "Garder des livrables comme preuves"], [2636, "Jour 2 : les genres de voix off"], [2650, "Travailler sur des bandes rythmo"], [2663, "Des exercices à garder en preuve"], [2692, "Le nerf de la guerre : le matériel"], [2704, "Des films avec la rythmo déjà incrustée"], [2729, "Simplifier : la rythmo déjà dans le film"], [2734, "Récupérer des exemples existants"], [2778, "Travailler sur de vrais extraits"], [2802, "Demander aux formateurs leurs démos"], [2857, "Trouver des bandes rythmo, un vrai sujet"], [2878, "Se renseigner sur les sources possibles"], [2884, "La liste des éléments pour le dossier"], [2912, "Monter puis valider le dossier ensemble"], [2938, "Un rendez-vous avec le certificateur"], [2956, "Le schéma : OF et sous-traitance"], [2981, "Monter sa propre certification en parallèle"], [2994, "Deux mois pour obtenir sa certif"], [3033, "Le point matériel à clarifier"], [3047, "Ce qu'est vraiment une bande rythmo"], [3064, "Ne pas présumer d'avoir les films"], [3076, "En trouver sur Internet"], [3124, "Des extraits adaptés pour s'entraîner"], [3157, "Le doublage, un loisir qui monte"], [3197, "Des séries faciles à trouver"], [3242, "Un vrai levier pour démarrer vite"], [3260, "Lancer sa propre demande d'accès"], [3288, "Orienter son CV vers le domaine"], [3310, "Le risque de refus EDOF"], [3339, "Focaliser tout le dossier sur le domaine"], [3359, "Convaincre un analyste loin du métier"], [3376, "Un refus coûte deux mois"], [3394, "Trouver des clients : le blog d'abord"], [3412, "Miser sur la création de contenu"], [3421, "Témoignages vidéo des stagiaires"], [3455, "Aller vers l'audience des concurrents"], [3475, "Les partenariats intelligents"], [3489, "Reprendre la main en direct"], [3506, "S'échanger les leads par zone"], [3543, "Être recommandé par les IA"], [3572, "« Give first » : donner avant de recevoir"], [3615, "100 à 150 stagiaires par an visés"], [3621, "Les contenus, le vrai moteur"], [3654, "Bâtir un plan éditorial"], [3666, "Deux bons articles par mois, pas plus"], [3683, "Google Business et les avis"], [3719, "Une activité à forte marge"], [3733, "Une marge directement mobilisable"], [3769, "Un modèle rentable quand c'est bien géré"], [3797, "Peu de risque comparé à d'autres activités"], [3823, "Organiser les prochaines sessions"], [3856, "Des sessions à la demande"], [3874, "Passer en mode à la demande"], [3916, "Les prochaines étapes côté formateurs"], [3962, "Le travail de terrain en local"], [3964, "Rencontrer les conseillers AFDAS"], [4002, "Les salons de la reconversion"], [4022, "Chercher ses clients chez les autres formateurs"], [4031, "La « diplomite » : enchaîner les formations"], [4061, "Pourquoi le voisinage fait vendre"], [4102, "Se rendre visible auprès de leur clientèle"], [4132, "Contacter le monde du théâtre"], [4146, "Cibler les amateurs qui veulent se pro"], [4160, "La meilleure accroche publicitaire"], [4170, "Viser une cible déjà en recherche"], [4186, "Jouer la carte de la géolocalisation"], [4193, "L'argument : se former près de chez soi"], [4226, "Un exemple de ciblage par les coûts cachés"], [4244, "Mettre en avant les coûts cachés du concurrent"], [4289, "« C'est la même certification »"], [4311, "Approcher l'audience d'un concurrent avec tact"], [4331, "Caler les sessions à la demande"], [4374, "Objectif : une première session en janvier"], [4411, "Vulgariser le dispositif auprès d'un partenaire"], [4428, "L'argument simple pour vendre"], [4447, "Insister sur la marge auprès d'un partenaire"], [4497, "Comparer sa propre marge à la leur"], [4506, "Présenter un modèle scalable"], [4527, "Argumenter avec des chiffres du secteur"], [4540, "L'IA ne remplace pas encore la voix off"], [4564, "La voix off, un métier aux débouchés variés"], [4582, "Le format journal télévisé en entreprise"], [4620, "Préparer le rendez-vous du lendemain"], [4640, "La suite : monter et envoyer le dossier"]];
+
+var frame = document.getElementById('vimeoPlayer');
+
+function fmt(s){ var m = Math.floor(s/60), x = s%60; return m + ':' + (x<10?'0':'') + x; }
+
+function seek(sec){
+  if (!frame || !frame.contentWindow) return;
+  try {
+    frame.contentWindow.postMessage(JSON.stringify({method:'setCurrentTime', value: sec}), '*');
+    frame.contentWindow.postMessage(JSON.stringify({method:'play'}), '*');
+  } catch(e){}
+  var top = frame.getBoundingClientRect().top + window.pageYOffset - 20;
+  window.scrollTo({top: top < 0 ? 0 : top, behavior:'smooth'});
+}
+
+(function(){
+  var host = document.getElementById('chlist');
+  if (!host) return;
+  CH.forEach(function(c){
+    var b = document.createElement('button');
+    var t = document.createElement('b'); t.textContent = fmt(c[0]);
+    var s = document.createElement('span'); s.textContent = c[1];
+    b.appendChild(t); b.appendChild(s);
+    b.addEventListener('click', function(){ seek(c[0]); });
+    host.appendChild(b);
+  });
+})();
+
+(function(){
+  document.querySelectorAll('.tc').forEach(function(el){
+    var parts = el.textContent.split(/(\d+:\d{2})/);
+    if (parts.length < 2) return;
+    el.textContent = '';
+    parts.forEach(function(p){
+      if (/^\d+:\d{2}$/.test(p)) {
+        var mm = p.split(':');
+        var sec = parseInt(mm[0],10)*60 + parseInt(mm[1],10);
+        var btn = document.createElement('button');
+        btn.className = 'seek'; btn.textContent = p;
+        btn.addEventListener('click', function(){ seek(sec); });
+        el.appendChild(btn);
+      } else {
+        el.appendChild(document.createTextNode(p));
+      }
+    });
+  });
+})();
+
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  document.getElementById('progress').style.width = p + '%';
+});
+
+document.querySelectorAll('.chk li').forEach(function(li){
+  li.addEventListener('click', function(){ li.classList.toggle('done'); });
+});
+
+(function(){
+  var total = document.querySelectorAll('.qz').length, answered = 0, good = 0;
+  document.querySelectorAll('.qz').forEach(function(qz){
+    var g = parseInt(qz.getAttribute('data-g'), 10);
+    var opts = qz.querySelectorAll('.opt');
+    var fb = qz.querySelector('.fb');
+    opts.forEach(function(opt, i){
+      opt.addEventListener('click', function(){
+        if (qz.classList.contains('answered')) return;
+        qz.classList.add('answered');
+        answered++;
+        if (i === g) { opt.classList.add('good'); good++; }
+        else { opt.classList.add('bad'); opts[g].classList.add('good'); }
+        fb.classList.add('show');
+        if (answered === total) {
+          var sc = document.getElementById('score');
+          sc.textContent = 'Score : ' + good + ' / ' + total + (good === total ? ' — parfait.' : ' — relisez les chapitres concernés.');
+          sc.classList.add('show');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

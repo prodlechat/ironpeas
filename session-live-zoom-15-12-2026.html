@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session live Zoom — 15 décembre 2026 : droits, prospection et développement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#6C3AED; --primary-dark:#4C1D95; --primary-light:#EDE9FE;
+  --accent:#F59E0B; --accent-light:#FEF3C7;
+  --success:#10B981; --success-light:#D1FAE5;
+  --danger:#EF4444; --danger-light:#FEE2E2;
+  --info:#3B82F6; --info-light:#DBEAFE;
+  --ink:#1A1523; --muted:#5B5670; --line:#E7E4EF; --bg:#FAF9FC; --card:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(108,58,237,.12);z-index:999}
+#progress{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .1s linear}
+.wrap{max-width:940px;margin:0 auto;padding-inline:20px}
+
+.hero{background:linear-gradient(140deg,#3B1D80 0%,#6C3AED 55%,#8B5CF6 100%);color:#fff;padding-block:60px 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{content:"";position:absolute;left:-60px;bottom:-120px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.05)}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:700;margin-bottom:14px;position:relative;z-index:2}
+.hero .sub{font-size:17px;opacity:.92;max-width:690px;position:relative;z-index:2}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:2}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:10px;font-size:13.5px;font-weight:500}
+
+/* LECTEUR */
+.player-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:-32px;position:relative;z-index:6;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.vid{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chx{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#FBFAFE}
+.chx summary{cursor:pointer;padding:12px 16px;font-weight:650;font-size:14.5px;color:var(--primary-dark);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chx summary::-webkit-details-marker{display:none}
+.chx summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+.chx[open] summary::before{content:"▾ "}
+.chx summary em{font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}
+.chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:2px;max-height:330px;overflow-y:auto;padding:0 10px 12px}
+.chlist button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;line-height:1.45;transition:background .12s}
+.chlist button:hover{background:var(--primary-light);color:var(--primary-dark)}
+.chlist b{flex-shrink:0;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;min-width:54px}
+button.seek{background:var(--primary-light);border:1px solid #DDD3FA;color:var(--primary-dark);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;cursor:pointer;font-variant-numeric:tabular-nums;transition:all .12s}
+button.seek:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.player-wrap + .toc{margin-top:26px}
+
+.toc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:-32px;position:relative;z-index:5;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.toc h2{font-family:'Space Grotesk',sans-serif;font-size:18px;margin-bottom:16px;color:var(--primary-dark)}
+.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+.toc li{counter-increment:toc}
+.toc a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;font-size:14.5px;transition:background .15s}
+.toc a:hover{background:var(--primary-light);color:var(--primary-dark)}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--primary);font-size:13px;flex-shrink:0;padding-top:1px}
+
+section.chap{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+section.chap>.bar{height:5px;background:var(--primary)}
+.chap[data-c="a"]>.bar{background:var(--accent)} .chap[data-c="g"]>.bar{background:var(--success)}
+.chap[data-c="b"]>.bar{background:var(--info)} .chap[data-c="r"]>.bar{background:var(--danger)}
+.chead{padding:26px 28px 0;display:flex;gap:14px;align-items:center}
+.cnum{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.chap[data-c="a"] .cnum{background:var(--accent-light);color:#92400E}
+.chap[data-c="g"] .cnum{background:var(--success-light);color:#065F46}
+.chap[data-c="b"] .cnum{background:var(--info-light);color:#1E40AF}
+.chap[data-c="r"] .cnum{background:var(--danger-light);color:#991B1B}
+.chead h2{font-family:'Space Grotesk',sans-serif;font-size:22px;line-height:1.25;font-weight:700}
+.tc{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-top:3px}
+.cbody{padding:18px 28px 28px}
+.cbody p{margin-bottom:14px}
+.cbody h3{font-family:'Space Grotesk',sans-serif;font-size:16.5px;margin:22px 0 10px;color:var(--primary-dark)}
+.cbody ul,.cbody ol{margin:0 0 14px 20px}
+.cbody li{margin-bottom:7px}
+strong{font-weight:650;color:#2D2540}
+em.q{font-style:italic;color:#413655}
+
+.box{border-radius:12px;padding:16px 18px;margin:18px 0;border-left:4px solid;font-size:15px}
+.box .bt{display:block;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child{margin-bottom:0}
+.b-key{background:var(--primary-light);border-color:var(--primary)} .b-key .bt{color:var(--primary-dark)}
+.b-warn{background:var(--accent-light);border-color:var(--accent)} .b-warn .bt{color:#92400E}
+.b-tip{background:var(--success-light);border-color:var(--success)} .b-tip .bt{color:#065F46}
+.b-info{background:var(--info-light);border-color:var(--info)} .b-info .bt{color:#1E40AF}
+.b-danger{background:var(--danger-light);border-color:var(--danger)} .b-danger .bt{color:#991B1B}
+
+.tbl{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+thead th{background:var(--primary);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13.5px}
+tbody td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#FBFAFE}
+
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.pc>div{border-radius:12px;padding:16px 18px;font-size:14.5px}
+.pc .ok{background:var(--success-light);border:1px solid #A7F3D0}
+.pc .ko{background:var(--danger-light);border:1px solid #FECACA}
+.pc h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.pc .ok h4{color:#065F46} .pc .ko h4{color:#991B1B}
+.pc ul{margin:0 0 0 18px} .pc li{margin-bottom:5px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.card{background:#FBFAFE;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:6px;color:var(--primary-dark)}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.stat h4{font-size:22px;font-family:'Space Grotesk',sans-serif}
+
+.tl{list-style:none;margin:18px 0;padding-left:26px;border-left:2px dashed var(--line)}
+.tl li{position:relative;margin-bottom:16px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 2px var(--primary-light)}
+.tl b{display:block;font-family:'Space Grotesk',sans-serif;color:var(--primary-dark)}
+
+details{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#FBFAFE}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;color:var(--primary-dark);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+details[open] summary::before{content:"▾ "}
+details .dc{padding:0 18px 16px;font-size:14.5px}
+
+.pull{margin:22px 0;padding:20px 24px;border-radius:14px;background:linear-gradient(120deg,#2D1B69,#4C1D95);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.45;font-weight:600}
+.pull span{display:block;margin-top:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;opacity:.7;letter-spacing:.03em}
+
+.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+.faq>.bar{height:5px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.faqhead{padding:26px 28px 0}
+.faqhead h2{font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--primary-dark)}
+.faqhead p{color:var(--muted);font-size:15px;margin-top:4px}
+.faqbody{padding:18px 28px 28px}
+.faqcat{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.faqcat:first-child{margin-top:6px}
+.qa{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:#FDFCFF}
+.qa .q{background:linear-gradient(90deg,var(--primary-light),#F6F3FF);padding:13px 18px;font-weight:650;color:var(--primary-dark);font-size:15.5px;display:flex;gap:10px}
+.qa .q span{flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.qa .a{padding:15px 18px;font-size:15px}
+.qa .a p{margin-bottom:10px} .qa .a p:last-child{margin-bottom:0}
+
+.plan{background:linear-gradient(140deg,#0F172A,#1E1B4B);color:#fff;border-radius:18px;padding:30px 28px;margin-top:26px}
+.plan h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:8px}
+.plan>p{opacity:.8;margin-bottom:20px;font-size:15px}
+.phase{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:22px 0 10px}
+.phase:first-of-type{margin-top:0}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:11px;margin-bottom:9px;font-size:15px;cursor:pointer;transition:background .15s}
+.chk li:hover{background:rgba(255,255,255,.09)}
+.chk .bx{flex-shrink:0;width:20px;height:20px;border:2px solid rgba(255,255,255,.4);border-radius:6px;margin-top:3px;display:grid;place-items:center;font-size:13px;font-weight:700;color:transparent}
+.chk li.done .bx{background:var(--success);border-color:var(--success);color:#fff}
+.chk li.done .tx{opacity:.5;text-decoration:line-through}
+.chk .tx b{display:block;font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;margin-top:26px}
+.quiz h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:6px;color:var(--primary-dark)}
+.quiz>p{color:var(--muted);margin-bottom:22px;font-size:15px}
+.qz{margin-bottom:24px;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+.qz:last-of-type{border-bottom:none}
+.qz .qt{font-weight:650;margin-bottom:12px;font-size:15.5px}
+.opt{display:block;width:100%;text-align:left;background:#FBFAFE;border:1.5px solid var(--line);border-radius:10px;padding:11px 15px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:14.5px;color:var(--ink);transition:all .15s}
+.opt:hover{border-color:var(--primary);background:var(--primary-light)}
+.opt.good{background:var(--success-light);border-color:var(--success);font-weight:600}
+.opt.bad{background:var(--danger-light);border-color:var(--danger)}
+.fb{display:none;margin-top:10px;padding:12px 15px;border-radius:10px;font-size:14.5px;background:var(--info-light);border-left:4px solid var(--info)}
+.fb.show{display:block}
+.score{margin-top:20px;padding:16px;border-radius:12px;background:var(--primary-light);text-align:center;font-weight:650;color:var(--primary-dark);display:none}
+.score.show{display:block}
+
+footer{text-align:center;padding-block:40px 50px;color:var(--muted);font-size:14px}
+footer b{color:var(--primary-dark);font-family:'Space Grotesk',sans-serif}
+
+@media(max-width:640px){
+  .pc{grid-template-columns:1fr}
+  .chead,.faqhead{padding:22px 18px 0} .cbody,.faqbody{padding:16px 18px 22px}
+  .toc{padding:22px 18px} .plan,.quiz{padding:24px 18px}
+  .hero h1{font-size:27px} .pull{font-size:17px;padding:18px}
+  .player-wrap{padding:14px} .chlist{grid-template-columns:1fr;max-height:280px}
+}
+@media print{
+  .progress-wrap{display:none} body{background:#fff}
+  section.chap,.toc,.quiz,.faq{box-shadow:none;break-inside:avoid}
+  .opt{display:none}
+  .vid{display:none} .player-wrap{box-shadow:none;margin-top:20px}
+  .chlist{max-height:none;overflow:visible} .chlist button{padding:3px 0}
+  button.seek{background:none;border:0;padding:0;color:var(--primary-dark)}
+}
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div id="progress"></div></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">Session live Zoom · 15 décembre 2026</div>
+    <h1>Droits, prospection<br>et développement</h1>
+    <p class="sub">Une session live collective de questions-réponses : accueil, nouveautés du secteur, puis les questions des membres. La session déroule le concret — l'entraide entre artistes, les nouveautés IA sur les plateformes et la déclaration des contenus générés, le rôle réel de l'éditeur aujourd'hui, la négociation d'un deal 360, la SACEM en pratique (programmes live, droits à récupérer), la prospection par email (légalité et délivrabilité), l'inversion de risque pour vendre une date, trois méthodes pour décrocher des concerts, comment fixer son prix, et la logique réseau des festivals.</p>
+    <div class="meta">
+      <span>⏱ 2 h 27</span>
+      <span>🎙 Tarik Hamiche</span>
+      <span>👥 Session live collective</span>
+      <span>📌 204 chapitres</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="player-wrap">
+  <div class="vid">
+    <iframe id="vimeoPlayer"
+      src="https://player.vimeo.com/video/1255634649?h=f6881fbd60"
+      title="Session live Zoom du 15 décembre 2026"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <details class="chx" id="chx">
+    <summary><span>Les 204 chapitres de la session</span><em>Cliquez un chapitre pour y aller</em></summary>
+    <div class="chlist" id="chlist"></div>
+  </details>
+</div>
+
+<nav class="toc">
+  <h2>Au programme</h2>
+  <ol>
+    <li><a href="#s1">Comment lire ce support</a></li>
+    <li><a href="#s2">L'entraide et le réseau entre artistes</a></li>
+    <li><a href="#s3">Nouveautés IA : plateformes et déclaration</a></li>
+    <li><a href="#s4">Réseaux sociaux et frais SACEM</a></li>
+    <li><a href="#s5">Le rôle de l'éditeur aujourd'hui</a></li>
+    <li><a href="#s6">Négocier un deal 360 et les statuts</a></li>
+    <li><a href="#s7">SPPF, SACEM et réseaux professionnels</a></li>
+    <li><a href="#s8">La SACEM en pratique : toucher ses droits</a></li>
+    <li><a href="#s9">Prospection email : légalité et délivrabilité</a></li>
+    <li><a href="#s10">Bon interlocuteur et inversion de risque</a></li>
+    <li><a href="#s11">Décrocher des dates et fixer son prix</a></li>
+    <li><a href="#s12">Festivals, communauté locale et tremplins</a></li>
+  </ol>
+</nav>
+
+<section class="chap" id="s1" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">1</div><div><h2>Comment lire ce support</h2><div class="tc">00:00 — 09:56</div></div></div>
+  <div class="cbody">
+    <p>Cette session est un <b>live collectif de rattrapage</b> en trois temps : accueil et présentations, point sur les nouveautés du secteur, puis questions-réponses des membres.</p>
+    <div class="box b-info">
+      <span class="bt">Ce que ce support ne contient pas</span>
+      <p>Les participants ne sont pas nommés. Les montants, règles et délais (SACEM, SPPF, CNM, URSSAF, CPF) sont des <b>repères donnés à l'oral</b> : chaque cas se vérifie auprès de l'organisme concerné ou d'un professionnel.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s2" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">2</div><div><h2>L'entraide et le réseau entre artistes</h2><div class="tc">09:56 — 18:45</div></div></div>
+  <div class="cbody">
+    <p>Un échange important lance la session : pourquoi l'espace communautaire s'essouffle, et pourquoi c'est un problème.</p>
+    <div class="box b-key">
+      <span class="bt">Un artiste isolé ne s'en sort pas</span>
+      <p>Les artistes qui réussissent <b>s'entraident</b> et se connaissent tous. Créer des connexions doit devenir un <b>réflexe</b> : aller chercher un compositeur, un conseil, une collaboration dans sa communauté plutôt que de rester seul. Les meilleures formations sont celles où une vraie communauté se forme et où les plus avancés aident les autres.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">S'approprier l'espace</span>
+      <p>Faute de pouvoir imposer les interactions (contraintes légales), l'espace est désormais <b>à s'approprier</b> : proposer des apéros, des échanges, des collaborations. On ne soupçonne pas le niveau des profils qu'on peut y croiser.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s3" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">3</div><div><h2>Nouveautés IA : plateformes et déclaration</h2><div class="tc">18:45 — 32:48</div></div></div>
+  <div class="cbody">
+    <p>Le secteur bouge vite côté IA, plutôt <b>contre</b> l'IA « presse-bouton ».</p>
+    <div class="box b-key">
+      <span class="bt">Les plateformes font le ménage</span>
+      <p>Plusieurs plateformes <b>démonétisent</b> les titres générés par IA ; de nouveaux outils détectent les <b>voix clonées</b> et alertent les ayants droit ; les réseaux sociaux <b>dégagent</b> les contenus IA non signalés (un contenu à visage humain doit porter l'étiquette IA ; dessins, montages et retouches légères passent encore). Déclarer l'IA ne pénalise pas — c'est ne pas la déclarer qui pénalise.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Les trois options de droits</span>
+      <p><b>1.</b> Pas d'IA : règles classiques. <b>2.</b> 100 % IA : pas de dépôt possible, contenu retiré. <b>3.</b> IA en partie : à déclarer, sans seuil officiel pour l'instant (à l'appréciation de chacun). La règle d'or : si c'est <b>documenté</b> et qu'on prouve une vraie démarche créative, l'IA en complément (idées d'arrangement, une piste d'appoint) ne pose pas de problème. Attention aux <b>watermarks</b> inaudibles que les réseaux détectent.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s4" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">4</div><div><h2>Réseaux sociaux et frais SACEM</h2><div class="tc">32:48 — 39:00</div></div></div>
+  <div class="cbody">
+    <div class="box b-key">
+      <span class="bt">Deux signaux faibles à suivre</span>
+      <p>Certains réseaux perdent en visibilité (jusqu'à <b>-50 %</b> de portée, -⅓ d'interactions vs 2025), avec une <b>explosion</b> de l'usage en <b>messages privés</b> (invisible) : il y a une stratégie à penser pour des morceaux qui se partagent en privé. Et les <b>petits comptes</b> (moins de ~2 000 abonnés) ont aujourd'hui un bien meilleur potentiel de croissance que les gros.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">La SACEM baisse ses frais en ligne</span>
+      <p>Les frais de gestion sur les droits collectés en ligne sont passés à ~<b>7 %</b>. Une pression existe pour corriger les inégalités de répartition liées au streaming.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s5" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">5</div><div><h2>Le rôle de l'éditeur aujourd'hui</h2><div class="tc">39:00 — 47:00</div></div></div>
+  <div class="cbody">
+    <p>Historiquement, l'éditeur était un <b>financier</b> (fabrication des supports, développement, protection des œuvres, tracking) qui prenait 50 % des droits — un vrai métier à l'époque.</p>
+    <div class="box b-key">
+      <span class="bt">Pourquoi il sert moins aujourd'hui</span>
+      <p>Avec le digital, produire coûte 100 fois moins, il n'y a plus de support à fabriquer, le juridique se fait par contrats types, et le tracking par outils. Résultat : beaucoup de producteurs sont aussi <b>éditeurs</b> de leurs titres.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Faut-il s'éditer soi-même ?</span>
+      <p>Si vous êtes auteur-compositeur sans intervenant : inutile, faites des dépôts inédits. Mais si vous travaillez souvent avec des tiers et que votre part se <b>dilue</b>, se positionner comme éditeur permet de récupérer des recettes sur l'exploitation. Et sortir d'un contrat d'édition qui dort est très difficile — l'éditeur montre toujours « une exploitation ».</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s6" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">6</div><div><h2>Négocier un deal 360 et les statuts</h2><div class="tc">47:00 — 53:00</div></div></div>
+  <div class="cbody">
+    <div class="box b-key">
+      <span class="bt">Négocier un 360 pôle par pôle</span>
+      <p>Face à une maison de disques qui veut tout (licence, édition, booking), on <b>valorise chaque pôle séparément</b> et on les deale par étapes : « on parle d'abord de la production, le reste sort de l'équation ». On revient obstinément au point central jusqu'à ce que l'autre entre dans le cadre — et on peut <b>conserver</b> un pôle clé (ex. le booking) par une lettre d'engagement.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Statut d'entrepreneur individuel</span>
+      <p>Sans chiffre d'affaires, pas de cotisation (on ne déclare que le CA à l'URSSAF) ; seule la <b>CFE</b> tombe en fin d'année (souvent exonérée sous un certain CA). Attention : sans CA pendant ~24 mois, on peut perdre son statut.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s7" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">7</div><div><h2>SPPF, SACEM et réseaux professionnels</h2><div class="tc">53:00 — 57:00</div></div></div>
+  <div class="cbody">
+    <div class="box b-key">
+      <span class="bt">Adhérer tôt</span>
+      <p>Adhérer à la SPPF (ou SCPP) dès <b>cinq titres inédits</b>. L'ordre : d'abord la <b>SACEM</b> si l'on est auteur-compositeur, puis ADAMI, SPEDIDAM, SCPP/SPPF. L'<b>ancienneté</b> compte pour les subventions.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Ces organismes sont un réseau</span>
+      <p>Allez aux <b>AG</b> (SACEM en juin, SPPF…) : on y croise énormément de gros artistes et producteurs faciles à aborder. En tant que membre, un simple appel peut aussi débloquer un contact ou une mise en relation. Et les invitations à concerts/festivals pleuvent.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s8" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">8</div><div><h2>La SACEM en pratique : toucher ses droits</h2><div class="tc">57:00 — 77:35</div></div></div>
+  <div class="cbody">
+    <p>La SACEM collecte et reverse, mais pas toujours spontanément : il faut parfois lui dire et la relancer. Deux réflexes à connaître.</p>
+    <div class="box b-key">
+      <span class="bt">Déposer à temps, déclarer ses lives</span>
+      <p>Sur le digital, déposer ses titres <b>l'année de la sortie</b> (sinon on perd une année de collecte, souvent la plus riche). Pour la scène, déclarer un <b>programme</b> des titres joués : le diffuseur paie la SACEM de toute façon, donc autant qu'une partie des droits vous revienne (avec une attestation ou une simple preuve de présence).</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Le cas des DJ et des lieux</span>
+      <p>Un établissement paie la SACEM à l'année. Un DJ peut rejoindre le dispositif qui lui reverse un <b>douzième</b> des droits du lieu en déclarant ses playlists — et il a tout intérêt à y inclure ses propres titres. Des artistes récupèrent ainsi des <b>droits rétroactifs</b> (jusqu'à plusieurs années) avec les justificatifs. À prévoir dès le contrat : une clause obligeant le diffuseur à signer le programme type.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Domaine public et contrats</span>
+      <p>En France, une œuvre tombe dans le domaine public <b>70 ans après la mort</b> du dernier ayant droit (variable selon les pays). Les contrats (cession, édition) se font en structure ou en nom propre — sauf le contrat d'artiste (droit du travail), déconseillé en nom propre.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s9" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">9</div><div><h2>Prospection email : légalité et délivrabilité</h2><div class="tc">77:35 — 96:00</div></div></div>
+  <div class="cbody">
+    <div class="box b-warn">
+      <span class="bt">Un cadre à connaître</span>
+      <p>La prospection à froid (emails non sollicités) est en principe <b>illégale</b>, avec une tolérance pour les emails professionnels. En pratique : si quelqu'un se plaint, on supprime et on passe à autre chose, sans insister.</p>
+    </div>
+    <div class="box b-key">
+      <span class="bt">Préchauffer son domaine</span>
+      <p>Pour ne pas « griller » son nom de domaine : commencer par des emails à des gens qui <b>répondront</b> (contacts, offres gratuites), puis monter très doucement — <b>15-20 mails/jour</b> au début, ~50/semaine, en espaçant les vagues. Soigner les réglages techniques (DKIM, SPF) avec l'aide d'une IA, et viser une bonne réputation (taux d'ouverture ~25 % à froid, pas de rebond/spam).</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Tout se joue sur le premier email</span>
+      <p><b>70 %</b> du résultat vient du premier email : un bon objet fait ouvrir, un bon corps fait cliquer, et parfois répondre. Exemple marquant reçu par le mentor — objet « Un père et son fils vous demandent un conseil », une lettre « page 27 » avec une question « qui ne peut pas attendre plus d'une semaine ». Mettre l'<b>EPK</b> dès le premier mail ; court vaut mieux que long, mais un long très bien écrit bat un court mal écrit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s10" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">10</div><div><h2>Bon interlocuteur et inversion de risque</h2><div class="tc">96:00 — 108:00</div></div></div>
+  <div class="cbody">
+    <div class="box b-key">
+      <span class="bt">Trouver le bon interlocuteur avec l'IA</span>
+      <p>Ne pas se contenter de la liste que l'IA donne : lui faire <b>creuser</b> chaque cible (articles, conférences, podcasts, autres fonctions, proches collaborateurs). On applique alors l'<b>encerclement</b> (toucher l'entourage d'abord) et le <b>retargeting</b> publicitaire sur ces personnes avant de les démarcher — quand elles vous reconnaissent, le contact se crée.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">L'inversion de risque</span>
+      <p>Si l'organisateur <b>n'a pas de budget</b>, on ne relance pas. Mais s'il a un budget <b>limité</b>, on lève le frein : petit acompte qui verrouille la date, ou paiement <b>indexé sur la jauge</b> (« tant qu'on ne fait pas X entrées, vous ne me devez pas le solde ; au-delà, ça déclenche le paiement »). On entre ainsi dans la place, et une fois le lien créé, tout devient plus facile.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s11" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">11</div><div><h2>Décrocher des dates et fixer son prix</h2><div class="tc">108:00 — 124:00</div></div></div>
+  <div class="cbody">
+    <div class="box b-key">
+      <span class="bt">Trois méthodes pour trouver des dates</span>
+      <p><b>1.</b> Si vous avez une fan base, <b>vendez les dates d'avance</b> et trouvez n'importe quel lieu (c'est ce qui rapporte le plus ; jusqu'à six dates/an sans licence d'entrepreneur de spectacle). <b>2.</b> <b>Traquez des artistes similaires</b> (via leurs passages, les studios, les ingés son) et passez derrière sur les mêmes lieux. <b>3.</b> <b>Créez votre marché</b> là où personne ne vous attend (restos, bars), avec des deals sur les entrées et le bar.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Fixer son prix via la concurrence</span>
+      <p>Appelez les artistes que vous traquez en vous faisant passer pour un organisateur : ils vous donnent leurs prix <b>et</b> leurs meilleurs arguments de vente. Démarrez en <b>fourchette basse</b> puis augmentez (plus facile de monter que de baisser). Pour un DJ, la vraie valeur est la <b>capacité à ramener du public</b> : devenez celui qui remplit, et vous faites jouer la concurrence entre les lieux.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s12" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">12</div><div><h2>Festivals, communauté locale et tremplins</h2><div class="tc">124:00 — 2 h 27</div></div></div>
+  <div class="cbody">
+    <div class="box b-key">
+      <span class="bt">Les festivals, c'est du réseau</span>
+      <p>Les gros festivals ne se <b>démarchent</b> pas : l'offre et la demande jouent contre vous, et ils remplissent des « cases » imposées par leurs financeurs via une poignée d'<b>intermédiaires</b>. Quand les têtes d'affiche sont annoncées, la prog est déjà bouclée. La voie, c'est la <b>connexion</b> : se relier à quelqu'un déjà dans le réseau, ou activer une relation locale — souvent un petit geste ou un lien ancien qui ressort des années plus tard.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Bâtir une communauté locale</span>
+      <p>Pour un artiste ou un DJ, le plus puissant est de devenir incontournable <b>localement</b> : celui qui peut déplacer des centaines de personnes n'a plus à se vendre. On développe d'abord sa <b>visibilité</b>, on teste des <b>concepts</b> (soirées, événements) jusqu'à celui qui prend, et on garde son identité. Les <b>scènes tremplins</b> sont bonnes à prendre pour l'expérience et les rencontres, même si les retombées immédiates sont variables.</p>
+    </div>
+  </div>
+</section>
+
+<div class="faq">
+  <div class="bar"></div>
+  <div class="faqhead">
+    <h2>Questions / Réponses</h2>
+    <p>Les points traités pendant le live, regroupés par thème — généralisés, sans noms propres.</p>
+  </div>
+  <div class="faqbody">
+
+    <div class="faqcat">Entraide et réseau</div>
+    <div class="qa"><div class="q"><span>Q1.</span>Pourquoi créer des connexions entre artistes ?</div><div class="a"><p>Parce qu'un artiste <strong>isolé ne s'en sort pas</strong>. Ceux qui réussissent s'entraident et se connaissent. Aller chercher dans sa communauté doit devenir un réflexe.</p></div></div>
+    <div class="qa"><div class="q"><span>Q2.</span>Comment faire vivre un espace communautaire ?</div><div class="a"><p>En se l'<strong>appropriant</strong> : proposer des échanges, des apéros, des collaborations. On y croise des profils insoupçonnés.</p></div></div>
+
+    <div class="faqcat">IA et droits</div>
+    <div class="qa"><div class="q"><span>Q3.</span>Que font les plateformes face à l'IA ?</div><div class="a"><p>Elles <strong>démonétisent</strong> le 100 % IA, détectent les voix clonées, et retirent les contenus IA <strong>non signalés</strong>. Déclarer ne pénalise pas.</p></div></div>
+    <div class="qa"><div class="q"><span>Q4.</span>Quand déclarer de l'IA sur un morceau ?</div><div class="a"><p>Trois cas : pas d'IA (règles classiques), 100 % IA (pas de dépôt possible), IA en partie (à déclarer). Pas de seuil officiel : à documenter.</p></div></div>
+    <div class="qa"><div class="q"><span>Q5.</span>Peut-on utiliser l'IA sans risque ?</div><div class="a"><p>Oui, en <strong>complément</strong> d'un vrai travail créatif, et si c'est documenté. Attention aux watermarks inaudibles que les réseaux détectent.</p></div></div>
+
+    <div class="faqcat">Tendances</div>
+    <div class="qa"><div class="q"><span>Q6.</span>Que deviennent les réseaux sociaux ?</div><div class="a"><p>Baisse de portée (jusqu'à -50 %), mais <strong>explosion des messages privés</strong> et avantage net aux <strong>petits comptes</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q7.</span>Quoi de neuf à la SACEM ?</div><div class="a"><p>Les frais sur les droits collectés en ligne baissent (~<strong>7 %</strong>), avec une pression pour corriger les inégalités du streaming.</p></div></div>
+
+    <div class="faqcat">Éditeur et 360</div>
+    <div class="qa"><div class="q"><span>Q8.</span>À quoi sert l'éditeur aujourd'hui ?</div><div class="a"><p>Beaucoup moins qu'avant (digital, contrats types, outils de tracking). D'où la double casquette <strong>producteur-éditeur</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q9.</span>Faut-il s'éditer soi-même ?</div><div class="a"><p>Inutile si l'on est seul auteur-compositeur. Utile si l'on travaille avec des tiers et que sa part se <strong>dilue</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q10.</span>Comment négocier un deal 360 ?</div><div class="a"><p>En <strong>valorisant chaque pôle</strong> (licence, édition, booking) séparément, pôle par pôle, et en conservant ce qui compte via une lettre d'engagement.</p></div></div>
+
+    <div class="faqcat">Statuts et organismes</div>
+    <div class="qa"><div class="q"><span>Q11.</span>Entrepreneur individuel sans CA : des charges ?</div><div class="a"><p>Pas de cotisation sans chiffre d'affaires ; seule la <strong>CFE</strong> tombe (souvent exonérée sous un seuil). Sans CA ~24 mois, on perd le statut.</p></div></div>
+    <div class="qa"><div class="q"><span>Q12.</span>Quand adhérer à la SPPF ?</div><div class="a"><p>Dès <strong>cinq titres inédits</strong>. Ordre : SACEM d'abord, puis ADAMI, SPEDIDAM, SCPP/SPPF. L'ancienneté compte pour les aides.</p></div></div>
+    <div class="qa"><div class="q"><span>Q13.</span>Pourquoi aller aux AG des organismes ?</div><div class="a"><p>C'est un <strong>réseau</strong> : on y aborde facilement de gros acteurs, et un appel en tant que membre peut débloquer un contact.</p></div></div>
+
+    <div class="faqcat">La SACEM en pratique</div>
+    <div class="qa"><div class="q"><span>Q14.</span>Quand déposer ses titres ?</div><div class="a"><p>L'<strong>année de la sortie</strong> digitale, sinon on perd une année de collecte — souvent la plus riche.</p></div></div>
+    <div class="qa"><div class="q"><span>Q15.</span>Comment toucher des droits sur ses concerts ?</div><div class="a"><p>En déclarant un <strong>programme</strong> des titres joués : le diffuseur paie déjà la SACEM, autant qu'une partie vous revienne (avec un justificatif de présence).</p></div></div>
+    <div class="qa"><div class="q"><span>Q16.</span>Et pour un DJ ?</div><div class="a"><p>Rejoindre le dispositif qui reverse un <strong>douzième</strong> des droits du lieu en déclarant ses playlists. Des droits sont récupérables de façon <strong>rétroactive</strong>.</p></div></div>
+
+    <div class="faqcat">Prospection et booking</div>
+    <div class="qa"><div class="q"><span>Q17.</span>Combien d'emails envoyer au début ?</div><div class="a"><p><strong>15-20/jour</strong> maximum, ~50/semaine, en préchauffant son domaine — sinon on le « grille » et on tombe en spam.</p></div></div>
+    <div class="qa"><div class="q"><span>Q18.</span>Qu'est-ce qui fait la différence en prospection ?</div><div class="a"><p>Le <strong>premier email</strong> (~70 % du résultat) : bon objet, bon corps, lien vers l'EPK. Un long très bien écrit bat un court bâclé.</p></div></div>
+    <div class="qa"><div class="q"><span>Q19.</span>L'organisateur dit ne pas avoir de budget : que faire ?</div><div class="a"><p>Pas de budget = on ne relance pas. Budget <strong>limité</strong> = on inverse le risque (acompte, paiement indexé sur la jauge).</p></div></div>
+    <div class="qa"><div class="q"><span>Q20.</span>Comment décrocher des dates et fixer son prix ?</div><div class="a"><p>Vendre d'avance, traquer les artistes similaires, ou créer son marché. Pour le prix : s'appuyer sur la <strong>concurrence</strong> et démarrer bas.</p></div></div>
+
+  </div>
+</div>
+
+<div class="plan">
+  <h2>Plan d'action</h2>
+  <p>Cochez au fur et à mesure. Quatre axes : se protéger, se connecter, prospecter, se produire.</p>
+
+  <div class="phase">Axe 1 — Droits et statut</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Dépôts</b>Adhérer tôt (SACEM puis droits voisins) et déposer ses titres l'année de la sortie</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>IA</b>Déclarer tout usage d'IA et documenter sa démarche créative</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Édition</b>Ne s'éditer soi-même que si sa part se dilue avec des tiers ; négocier un 360 pôle par pôle</span></li>
+  </ul>
+
+  <div class="phase">Axe 2 — Réseau</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Communauté</b>Faire de l'entraide un réflexe ; aller chercher les bons profils autour de soi</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>AG</b>Aller aux AG des organismes et activer ses contacts membres</span></li>
+  </ul>
+
+  <div class="phase">Axe 3 — Prospection</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Email</b>Préchauffer son domaine, envoyer 15-20 mails/jour, soigner le premier email et l'EPK</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Ciblage</b>Faire creuser l'IA sur chaque cible, puis encercler et recibler avant de démarcher</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Inversion de risque</b>Face à un budget limité, proposer un acompte ou un paiement indexé sur la jauge</span></li>
+  </ul>
+
+  <div class="phase">Axe 4 — Se produire</div>
+  <ul class="chk">
+    <li><span class="bx">✓</span><span class="tx"><b>Dates</b>Vendre d'avance, traquer les artistes similaires ou créer son propre marché</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Prix</b>Se caler sur la concurrence, démarrer bas puis augmenter</span></li>
+    <li><span class="bx">✓</span><span class="tx"><b>Local</b>Bâtir une communauté locale et déclarer ses lives à la SACEM pour récupérer ses droits</span></li>
+  </ul>
+</div>
+
+<div class="quiz">
+  <h2>Quiz — 8 questions</h2>
+  <p>Pour vérifier que les mécanismes de la session sont bien assimilés.</p>
+
+  <div class="qz" data-g="1">
+    <p class="qt">1. Que faire d'un morceau partiellement généré par IA ?</p>
+    <div class="opt">Ne rien dire, personne ne le saura</div>
+    <div class="opt">Le déclarer et documenter sa démarche créative</div>
+    <div class="opt">Le retirer de toutes les plateformes</div>
+    <div class="fb">L'IA en partie se déclare (pas de seuil officiel). Déclarer ne pénalise pas ; ne pas déclarer fait retirer le contenu. Attention aux watermarks.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">2. Quel compte a le meilleur potentiel de croissance aujourd'hui ?</p>
+    <div class="opt">Un compte de plus de 100 000 abonnés</div>
+    <div class="opt">Peu importe la taille</div>
+    <div class="opt">Un petit compte (moins de ~2 000 abonnés)</div>
+    <div class="fb">Les changements récents favorisent nettement les petits comptes. En parallèle, l'usage bascule vers les messages privés.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">3. Faut-il s'éditer soi-même ?</p>
+    <div class="opt">Toujours, c'est plus rentable</div>
+    <div class="opt">Jamais, c'est le rôle d'un éditeur</div>
+    <div class="opt">Seulement si sa part se dilue en travaillant avec des tiers</div>
+    <div class="fb">Seul auteur-compositeur : inutile, dépôts inédits. Avec des tiers qui diluent votre part : se positionner comme éditeur a du sens.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">4. Comment négocier un deal 360 ?</p>
+    <div class="opt">Accepter l'enveloppe globale proposée</div>
+    <div class="opt">Valoriser chaque pôle séparément et dealer par étapes</div>
+    <div class="opt">Refuser systématiquement</div>
+    <div class="fb">On valorise licence, édition et booking séparément, on revient au point central, et on peut conserver un pôle via une lettre d'engagement.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">5. Quand déposer ses titres à la SACEM ?</p>
+    <div class="opt">L'année de la sortie digitale</div>
+    <div class="opt">Dès qu'on a le temps, sans urgence</div>
+    <div class="opt">Seulement s'ils passent en radio</div>
+    <div class="fb">Il faut déposer l'année de la sortie : sinon on perd une année de collecte, souvent la plus riche.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">6. Comment un DJ touche-t-il des droits sur les lieux où il mixe ?</p>
+    <div class="opt">Il ne peut pas</div>
+    <div class="opt">En facturant la SACEM lui-même</div>
+    <div class="opt">En déclarant ses playlists via le dispositif dédié</div>
+    <div class="fb">Le lieu paie déjà la SACEM ; en déclarant ses playlists, le DJ récupère un douzième des droits — et a intérêt à y inclure ses titres.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">7. Combien d'emails de prospection envoyer au début ?</p>
+    <div class="opt">Tout d'un coup, pour aller vite</div>
+    <div class="opt">15-20 par jour, en préchauffant son domaine</div>
+    <div class="opt">Un par semaine</div>
+    <div class="fb">Envoyer trop d'un coup grille le domaine (spam). On commence par des contacts qui répondent, puis on monte doucement.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">8. L'organisateur a un budget limité. Que faire ?</p>
+    <div class="opt">Baisser fortement son prix d'emblée</div>
+    <div class="opt">Refuser toute discussion</div>
+    <div class="opt">Inverser le risque (acompte, paiement indexé sur la jauge)</div>
+    <div class="fb">Pas de budget = on ne relance pas. Budget limité = on lève le frein avec un petit acompte ou un paiement déclenché au-delà d'une jauge.</div>
+  </div>
+  <div class="score" id="score"></div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="wrap">
+    <p><b>Producteur à Succès</b> — Session live Zoom du 15 décembre 2026</p>
+    <p>204 chapitres · 12 sections · 20 questions-réponses · plan d'action en 4 axes</p>
+    <p>Les participants ne sont pas nommés. Les montants, règles et délais sont des repères donnés à l'oral, pas des avis professionnels : chaque cas se vérifie auprès de l'organisme concerné ou d'un professionnel.</p>
+  </div>
+</footer>
+
+<script>
+var CH = [[65, "Ouverture de la session live"], [110, "Comment se déroule une session live"], [127, "Les règles de prise de parole"], [166, "Le tour des présentations"], [201, "Un point sur les nouveautés"], [235, "Le temps des questions"], [283, "Pourquoi certaines questions sont reformulées"], [350, "Présentation d'un participant DJ"], [405, "La difficulté de percer sur les réseaux"], [420, "Un premier classement obtenu"], [466, "Présentation d'un participant beatmaker"], [493, "Comprendre les rouages de l'industrie"], [596, "Le constat : peu d'entraide en ligne"], [635, "Les artistes qui réussissent s'entraident"], [713, "Créer des connexions, un réflexe vital"], [783, "Le réflexe d'aller chercher dans le réseau"], [802, "Trop de réseaux, une charge mentale"], [861, "Quand l'interaction était imposée"], [928, "S'approprier l'espace d'entraide"], [978, "La force d'une vraie communauté"], [1047, "Le niveau réel des membres présents"], [1087, "Une première petite victoire"], [1125, "Nouveauté : l'IA bouge beaucoup"], [1130, "Les plateformes démonétisent l'IA"], [1150, "La détection des voix clonées"], [1201, "L'étiquette IA obligatoire sur les réseaux"], [1226, "Ce qui passe encore sans étiquette IA"], [1297, "Déclarer l'IA ne pénalise pas"], [1357, "L'IA en complément d'un travail créatif"], [1409, "Prouver qu'on est l'auteur : documenter"], [1424, "Utiliser l'IA pour générer des idées"], [1449, "Les limites d'une création 100% IA"], [1504, "Quand faut-il déclarer de l'IA"], [1562, "Les watermarks détectés par les réseaux"], [1603, "Une démarche créative exigée"], [1763, "Les trois options de droits face à l'IA"], [1820, "Le cas d'une voix IA sur une compo humaine"], [1858, "Vers des ratios de déclaration IA"], [1968, "Les réseaux perdent de la visibilité"], [2003, "L'explosion des messages privés"], [2021, "Les petits comptes, grands gagnants"], [2101, "La SACEM baisse ses frais en ligne"], [2159, "Les inégalités du streaming à corriger"], [2340, "Question : le rôle de l'éditeur"], [2360, "L'éditeur, historiquement un financier"], [2433, "Les fonctions historiques de l'éditeur"], [2460, "L'ère du producteur-éditeur"], [2506, "Des outils qui simplifient le juridique"], [2534, "Les contrats types, faciles à adapter"], [2554, "Le tracking, bien plus facile aujourd'hui"], [2658, "Pourquoi l'éditeur sert moins aujourd'hui"], [2667, "Produire et éditer soi-même"], [2727, "L'éditeur se concentre sur ce qui rapporte"], [2779, "Quand ne pas se poser la question de l'édition"], [2820, "Les deals 360 des maisons de disques"], [2851, "Négocier un 360 : valoriser chaque pôle"], [2892, "Dealer les pôles par étapes"], [2949, "Revenir au point central en négociation"], [2988, "Garder un pôle par une lettre d'engagement"], [3035, "Question : le statut d'entrepreneur individuel"], [3066, "Pas de cotisation sans chiffre d'affaires"], [3069, "La CFE, seule taxe qui tombe"], [3158, "Perdre son statut après 24 mois sans CA"], [3180, "Question : adhérer à la SPPF ?"], [3192, "Adhérer dès cinq titres"], [3222, "L'ordre : SACEM puis droits voisins"], [3237, "L'ancienneté compte pour les subventions"], [3251, "Aller aux AG pour réseauter"], [3286, "Être membre ouvre des portes"], [3364, "Les invitations réservées aux membres"], [3419, "Question : à quoi sert la SACEM"], [3430, "Collecter et reverser : la théorie"], [3482, "Déposer ses titres l'année de la sortie"], [3517, "Déclarer un programme de live"], [3601, "Le diffuseur paie la SACEM de toute façon"], [3647, "Sans déclaration, rien ne vous revient"], [3685, "Les justificatifs d'un programme live"], [3711, "Mettre ses propres titres dans le programme"], [3732, "Le cas d'un DJ et sa playlist"], [3761, "Comment une discothèque paie la SACEM"], [3801, "Comment la SACEM sait ce qui est joué"], [3828, "Le dispositif playlist pour les DJ"], [3893, "Déclarer ses titres pour toucher plus"], [3925, "Programme type et programme DJ"], [3951, "Toucher un douzième des droits du lieu"], [4010, "Jouer les titres où l'on a le plus de droits"], [4074, "Déclarer même si le lieu ne le fait pas"], [4111, "Ce que paie une petite salle à la SACEM"], [4173, "Réclamer des droits rétroactifs"], [4199, "Des délégations SACEM plus ou moins souples"], [4226, "Un artiste qui récupère des milliers d'euros"], [4253, "11% de la billetterie en droits"], [4282, "Garder les droits non réclamés"], [4323, "Comment fournir sa déclaration"], [4338, "L'ordre : contrat, facture, programme type"], [4359, "Prévoir le programme type au contrat"], [4488, "Question : le domaine public"], [4493, "70 ans après la mort en France"], [4544, "Le cas des œuvres de commande"], [4617, "Contrats en nom propre ou en structure"], [4629, "Le contrat d'artiste déconseillé en nom propre"], [4655, "Question : la prospection email"], [4677, "La prospection à froid est illégale"], [4712, "L'exception des emails professionnels"], [4744, "Préchauffer son domaine d'envoi"], [4770, "Combien d'emails envoyer au début"], [4803, "Le piège d'envoyer trop d'un coup"], [4847, "Commencer par des contacts qui répondent"], [4904, "Monter la cadence tout doucement"], [4949, "Comprendre le taux de rebond"], [4977, "Une cadence de croisière raisonnable"], [5035, "Les réglages techniques (DKIM, SPF)"], [5091, "70% du résultat vient du premier email"], [5145, "Soigner son premier email de prospection"], [5154, "L'exemple d'un email qui a marqué"], [5390, "Un objet d'email qui capte"], [5412, "Un email qui crée l'urgence"], [5479, "L'email fait la différence"], [5585, "Tutoyer ou vouvoyer un programmateur ?"], [5600, "Mettre l'EPK dès le premier email"], [5617, "Un mail long se lit-il ?"], [5655, "Le réflexe : des emails courts"], [5727, "Des exemples de copywriters hors pair"], [5791, "Trouver le bon interlocuteur"], [5808, "Ne pas se contenter de ce que l'IA donne"], [5855, "Faire creuser l'IA sur une cible"], [5905, "Trouver les proches collaborateurs"], [5922, "La technique de l'encerclement"], [5936, "Retargeter une cible avant de la démarcher"], [5988, "Un clip remarquable ouvre les portes"], [6003, "L'encerclement avant un salon pro"], [6067, "Question : l'organisateur sans budget"], [6075, "Pas de budget, on ne relance pas"], [6094, "Un budget limité se travaille"], [6111, "L'inversion de risque expliquée"], [6167, "Baisser la barrière à l'entrée"], [6231, "Pourquoi l'inconnu fait peur"], [6294, "Vendre une date avec un petit acompte"], [6367, "Garantir un paiement lié à la jauge"], [6369, "L'inversion de risque avec les mairies"], [6467, "Une fois entré, tout devient plus facile"], [6501, "Le cas d'un DJ qui veut se développer"], [6506, "Question : cibler des salles sans public"], [6531, "Les trois méthodes pour trouver des dates"], [6536, "Méthode 1 : vendre les dates d'avance"], [6551, "Amener son public à un lieu"], [6582, "Pourquoi créer son marché rapporte le plus"], [6601, "L'exemple d'une date auto-organisée"], [6657, "Le modèle du bar : la conso, pas l'entrée"], [6713, "Les licences 2 et 3 d'entrepreneur de spectacle"], [6756, "Jusqu'à six dates sans licence"], [6772, "Le détour par le fan club"], [6849, "Méthode 2 : traquer les artistes similaires"], [6903, "Élargir à l'échelle nationale"], [6917, "L'exemple d'un groupe très agile"], [6946, "Traquer via les studios et ingés son"], [6977, "Dire oui à tout pour créer du lien"], [7029, "Méthode 3 : créer son propre marché"], [7045, "Se proposer là où personne ne vous attend"], [7084, "Des deals avec les lieux (entrées, bar)"], [7099, "Quand les orgas finissent par vous appeler"], [7132, "La fan base reste le moteur"], [7152, "Question : comment fixer son tarif"], [7174, "Fixer son prix via la concurrence"], [7235, "Tester un prix par de fausses annonces"], [7253, "Appeler les autres pour connaître leurs prix"], [7277, "Récupérer les arguments de vente des autres"], [7300, "Démarrer bas puis augmenter"], [7339, "Plus facile de monter que de baisser un prix"], [7370, "Comment les objections révèlent des méthodes"], [7474, "Les festivals, une autre logique : le réseau"], [7525, "Les cases imposées par les financeurs"], [7568, "Le passage obligé par les intermédiaires"], [7578, "Quand la prog est déjà bouclée"], [7599, "Ça ne se démarche pas, ça se connecte"], [7635, "Le petit marché des apporteurs de projets"], [7681, "Une date décrochée par une vieille connexion"], [7717, "Un petit geste qui ouvre une porte"], [7787, "Le réseau, rien que le réseau"], [7792, "Une connexion locale inattendue"], [7860, "Choisir ses intermédiaires"], [7900, "D'abord développer sa visibilité"], [7922, "Bâtir une communauté locale"], [7926, "Devenir celui qui peut bouger 1000 personnes"], [7934, "L'exemple du DJ qui remplit un hangar"], [7996, "Prouver sa capacité à ramener du public"], [8063, "Le public, seule vraie valeur en club"], [8078, "Faire jouer la concurrence entre clubs"], [8138, "Le quotidien d'un DJ en agence"], [8275, "Garder son identité musicale"], [8347, "Trouver un concept qui prend"], [8353, "L'exemple d'une DJ qui vend ses soirées"], [8387, "Le public au cœur du modèle d'affaires"], [8403, "Question : les scènes tremplins"], [8414, "Les tremplins, des retombées variables"], [8450, "Choisir les bons tremplins"], [8479, "Un tremplin qui a vraiment porté"], [8524, "Les tremplins, avant tout des rencontres"], [8570, "Tous les dossiers sont désormais contrôlés"], [8580, "Réagir vite en cas de contrôle"], [8600, "Bientôt une nouvelle plateforme"], [8682, "Un membre récompensé pour ses recommandations"], [8760, "Un futur système de recommandation"], [8800, "Les prochains rendez-vous et la clôture"]];
+
+var frame = document.getElementById('vimeoPlayer');
+
+function fmt(s){ var m = Math.floor(s/60), x = s%60; return m + ':' + (x<10?'0':'') + x; }
+
+function seek(sec){
+  if (!frame || !frame.contentWindow) return;
+  try {
+    frame.contentWindow.postMessage(JSON.stringify({method:'setCurrentTime', value: sec}), '*');
+    frame.contentWindow.postMessage(JSON.stringify({method:'play'}), '*');
+  } catch(e){}
+  var top = frame.getBoundingClientRect().top + window.pageYOffset - 20;
+  window.scrollTo({top: top < 0 ? 0 : top, behavior:'smooth'});
+}
+
+(function(){
+  var host = document.getElementById('chlist');
+  if (!host) return;
+  CH.forEach(function(c){
+    var b = document.createElement('button');
+    var t = document.createElement('b'); t.textContent = fmt(c[0]);
+    var s = document.createElement('span'); s.textContent = c[1];
+    b.appendChild(t); b.appendChild(s);
+    b.addEventListener('click', function(){ seek(c[0]); });
+    host.appendChild(b);
+  });
+})();
+
+(function(){
+  document.querySelectorAll('.tc').forEach(function(el){
+    var parts = el.textContent.split(/(\d+:\d{2})/);
+    if (parts.length < 2) return;
+    el.textContent = '';
+    parts.forEach(function(p){
+      if (/^\d+:\d{2}$/.test(p)) {
+        var mm = p.split(':');
+        var sec = parseInt(mm[0],10)*60 + parseInt(mm[1],10);
+        var btn = document.createElement('button');
+        btn.className = 'seek'; btn.textContent = p;
+        btn.addEventListener('click', function(){ seek(sec); });
+        el.appendChild(btn);
+      } else {
+        el.appendChild(document.createTextNode(p));
+      }
+    });
+  });
+})();
+
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  document.getElementById('progress').style.width = p + '%';
+});
+
+document.querySelectorAll('.chk li').forEach(function(li){
+  li.addEventListener('click', function(){ li.classList.toggle('done'); });
+});
+
+(function(){
+  var total = document.querySelectorAll('.qz').length, answered = 0, good = 0;
+  document.querySelectorAll('.qz').forEach(function(qz){
+    var g = parseInt(qz.getAttribute('data-g'), 10);
+    var opts = qz.querySelectorAll('.opt');
+    var fb = qz.querySelector('.fb');
+    opts.forEach(function(opt, i){
+      opt.addEventListener('click', function(){
+        if (qz.classList.contains('answered')) return;
+        qz.classList.add('answered');
+        answered++;
+        if (i === g) { opt.classList.add('good'); good++; }
+        else { opt.classList.add('bad'); opts[g].classList.add('good'); }
+        fb.classList.add('show');
+        if (answered === total) {
+          var sc = document.getElementById('score');
+          sc.textContent = 'Score : ' + good + ' / ' + total + (good === total ? ' — parfait.' : ' — relisez les chapitres concernés.');
+          sc.classList.add('show');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

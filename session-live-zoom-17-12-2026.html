@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Zoom 17.12.26 (2 parties) — plateformes, contrats, radio et fan base</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#6C3AED; --primary-dark:#4C1D95; --primary-light:#EDE9FE;
+  --accent:#F59E0B; --accent-light:#FEF3C7;
+  --success:#10B981; --success-light:#D1FAE5;
+  --danger:#EF4444; --danger-light:#FEE2E2;
+  --info:#3B82F6; --info-light:#DBEAFE;
+  --ink:#1A1523; --muted:#5B5670; --line:#E7E4EF; --bg:#FAF9FC; --card:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(108,58,237,.12);z-index:999}
+#progress{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .1s linear}
+.wrap{max-width:940px;margin:0 auto;padding-inline:20px}
+
+.hero{background:linear-gradient(140deg,#3B1D80 0%,#6C3AED 55%,#8B5CF6 100%);color:#fff;padding-block:60px 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{content:"";position:absolute;left:-60px;bottom:-120px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.05)}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:700;margin-bottom:14px;position:relative;z-index:2}
+.hero .sub{font-size:17px;opacity:.92;max-width:690px;position:relative;z-index:2}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:2}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:10px;font-size:13.5px;font-weight:500}
+
+/* LECTEUR */
+.player-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:-32px;position:relative;z-index:6;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.vid{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chx{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#FBFAFE}
+.chx summary{cursor:pointer;padding:12px 16px;font-weight:650;font-size:14.5px;color:var(--primary-dark);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chx summary::-webkit-details-marker{display:none}
+.chx summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+.chx[open] summary::before{content:"▾ "}
+.chx summary em{font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}
+.chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:2px;max-height:330px;overflow-y:auto;padding:0 10px 12px}
+.chlist button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;line-height:1.45;transition:background .12s}
+.chlist button:hover{background:var(--primary-light);color:var(--primary-dark)}
+.chlist b{flex-shrink:0;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;min-width:54px}
+button.seek{background:var(--primary-light);border:1px solid #DDD3FA;color:var(--primary-dark);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;cursor:pointer;font-variant-numeric:tabular-nums;transition:all .12s}
+button.seek:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.player-wrap + .toc{margin-top:26px}
+
+.toc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:-32px;position:relative;z-index:5;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.toc h2{font-family:'Space Grotesk',sans-serif;font-size:18px;margin-bottom:16px;color:var(--primary-dark)}
+.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+.toc li{counter-increment:toc}
+.toc a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;font-size:14.5px;transition:background .15s}
+.toc a:hover{background:var(--primary-light);color:var(--primary-dark)}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--primary);font-size:13px;flex-shrink:0;padding-top:1px}
+
+section.chap{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+section.chap>.bar{height:5px;background:var(--primary)}
+.chap[data-c="a"]>.bar{background:var(--accent)} .chap[data-c="g"]>.bar{background:var(--success)}
+.chap[data-c="b"]>.bar{background:var(--info)} .chap[data-c="r"]>.bar{background:var(--danger)}
+.chead{padding:26px 28px 0;display:flex;gap:14px;align-items:center}
+.cnum{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.chap[data-c="a"] .cnum{background:var(--accent-light);color:#92400E}
+.chap[data-c="g"] .cnum{background:var(--success-light);color:#065F46}
+.chap[data-c="b"] .cnum{background:var(--info-light);color:#1E40AF}
+.chap[data-c="r"] .cnum{background:var(--danger-light);color:#991B1B}
+.chead h2{font-family:'Space Grotesk',sans-serif;font-size:22px;line-height:1.25;font-weight:700}
+.tc{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-top:3px}
+.cbody{padding:18px 28px 28px}
+.cbody p{margin-bottom:14px}
+.cbody h3{font-family:'Space Grotesk',sans-serif;font-size:16.5px;margin:22px 0 10px;color:var(--primary-dark)}
+.cbody ul,.cbody ol{margin:0 0 14px 20px}
+.cbody li{margin-bottom:7px}
+strong{font-weight:650;color:#2D2540}
+em.q{font-style:italic;color:#413655}
+
+.box{border-radius:12px;padding:16px 18px;margin:18px 0;border-left:4px solid;font-size:15px}
+.box .bt{display:block;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child{margin-bottom:0}
+.b-key{background:var(--primary-light);border-color:var(--primary)} .b-key .bt{color:var(--primary-dark)}
+.b-warn{background:var(--accent-light);border-color:var(--accent)} .b-warn .bt{color:#92400E}
+.b-tip{background:var(--success-light);border-color:var(--success)} .b-tip .bt{color:#065F46}
+.b-info{background:var(--info-light);border-color:var(--info)} .b-info .bt{color:#1E40AF}
+.b-danger{background:var(--danger-light);border-color:var(--danger)} .b-danger .bt{color:#991B1B}
+
+.tbl{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+thead th{background:var(--primary);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13.5px}
+tbody td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#FBFAFE}
+
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.pc>div{border-radius:12px;padding:16px 18px;font-size:14.5px}
+.pc .ok{background:var(--success-light);border:1px solid #A7F3D0}
+.pc .ko{background:var(--danger-light);border:1px solid #FECACA}
+.pc h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.pc .ok h4{color:#065F46} .pc .ko h4{color:#991B1B}
+.pc ul{margin:0 0 0 18px} .pc li{margin-bottom:5px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.card{background:#FBFAFE;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:6px;color:var(--primary-dark)}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.stat h4{font-size:22px;font-family:'Space Grotesk',sans-serif}
+
+.tl{list-style:none;margin:18px 0;padding-left:26px;border-left:2px dashed var(--line)}
+.tl li{position:relative;margin-bottom:16px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 2px var(--primary-light)}
+.tl b{display:block;font-family:'Space Grotesk',sans-serif;color:var(--primary-dark)}
+
+details{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#FBFAFE}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;color:var(--primary-dark);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+details[open] summary::before{content:"▾ "}
+details .dc{padding:0 18px 16px;font-size:14.5px}
+
+.pull{margin:22px 0;padding:20px 24px;border-radius:14px;background:linear-gradient(120deg,#2D1B69,#4C1D95);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.45;font-weight:600}
+.pull span{display:block;margin-top:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;opacity:.7;letter-spacing:.03em}
+
+.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+.faq>.bar{height:5px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.faqhead{padding:26px 28px 0}
+.faqhead h2{font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--primary-dark)}
+.faqhead p{color:var(--muted);font-size:15px;margin-top:4px}
+.faqbody{padding:18px 28px 28px}
+.faqcat{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.faqcat:first-child{margin-top:6px}
+.qa{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:#FDFCFF}
+.qa .q{background:linear-gradient(90deg,var(--primary-light),#F6F3FF);padding:13px 18px;font-weight:650;color:var(--primary-dark);font-size:15.5px;display:flex;gap:10px}
+.qa .q span{flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.qa .a{padding:15px 18px;font-size:15px}
+.qa .a p{margin-bottom:10px} .qa .a p:last-child{margin-bottom:0}
+
+.plan{background:linear-gradient(140deg,#0F172A,#1E1B4B);color:#fff;border-radius:18px;padding:30px 28px;margin-top:26px}
+.plan h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:8px}
+.plan>p{opacity:.8;margin-bottom:20px;font-size:15px}
+.phase{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:22px 0 10px}
+.phase:first-of-type{margin-top:0}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:11px;margin-bottom:9px;font-size:15px;cursor:pointer;transition:background .15s}
+.chk li:hover{background:rgba(255,255,255,.09)}
+.chk .bx{flex-shrink:0;width:20px;height:20px;border:2px solid rgba(255,255,255,.4);border-radius:6px;margin-top:3px;display:grid;place-items:center;font-size:13px;font-weight:700;color:transparent}
+.chk li.done .bx{background:var(--success);border-color:var(--success);color:#fff}
+.chk li.done .tx{opacity:.5;text-decoration:line-through}
+.chk .tx b{display:block;font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;margin-top:26px}
+.quiz h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:6px;color:var(--primary-dark)}
+.quiz>p{color:var(--muted);margin-bottom:22px;font-size:15px}
+.qz{margin-bottom:24px;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+.qz:last-of-type{border-bottom:none}
+.qz .qt{font-weight:650;margin-bottom:12px;font-size:15.5px}
+.opt{display:block;width:100%;text-align:left;background:#FBFAFE;border:1.5px solid var(--line);border-radius:10px;padding:11px 15px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:14.5px;color:var(--ink);transition:all .15s}
+.opt:hover{border-color:var(--primary);background:var(--primary-light)}
+.opt.good{background:var(--success-light);border-color:var(--success);font-weight:600}
+.opt.bad{background:var(--danger-light);border-color:var(--danger)}
+.fb{display:none;margin-top:10px;padding:12px 15px;border-radius:10px;font-size:14.5px;background:var(--info-light);border-left:4px solid var(--info)}
+.fb.show{display:block}
+.score{margin-top:20px;padding:16px;border-radius:12px;background:var(--primary-light);text-align:center;font-weight:650;color:var(--primary-dark);display:none}
+.score.show{display:block}
+
+footer{text-align:center;padding-block:40px 50px;color:var(--muted);font-size:14px}
+footer b{color:var(--primary-dark);font-family:'Space Grotesk',sans-serif}
+
+@media(max-width:640px){
+  .pc{grid-template-columns:1fr}
+  .chead,.faqhead{padding:22px 18px 0} .cbody,.faqbody{padding:16px 18px 22px}
+  .toc{padding:22px 18px} .plan,.quiz{padding:24px 18px}
+  .hero h1{font-size:27px} .pull{font-size:17px;padding:18px}
+  .player-wrap{padding:14px} .chlist{grid-template-columns:1fr;max-height:280px}
+}
+@media print{
+  .progress-wrap{display:none} body{background:#fff}
+  section.chap,.toc,.quiz,.faq{box-shadow:none;break-inside:avoid}
+  .opt{display:none}
+  .vid{display:none} .player-wrap{box-shadow:none;margin-top:20px}
+  .chlist{max-height:none;overflow:visible} .chlist button{padding:3px 0}
+  button.seek{background:none;border:0;padding:0;color:var(--primary-dark)}
+}
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div id="progress"></div></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">Session live Zoom · 17 décembre 2026 · 2 parties</div>
+    <h1>Plateformes, contrats,<br>radio et fan base</h1>
+    <p class="sub">Le replay complet d'un live collectif de questions-réponses, en deux parties réunies sur cette page. On y déroule le concret : réussir une formation financée, acheter de la visibilité et optimiser ses sorties, convertir les vues en streams, négocier un contrat de label, comprendre le vrai rôle des maisons de disques, les statuts et les cachets, la stratégie single/EP (crédit d'impôt, subventions), la cohérence artistique, transformer une date en fans, le cadre légal de la scène, puis en partie 2 : les plateformes où publier, gérer tout son administratif, les attachés de presse radio, le suivi et les revenus radio, le mindset fan base, la capture d'emails, et l'IA avec la fenêtre de tir du référencement génératif (GEO).</p>
+    <div class="meta">
+      <span>⏱ 2 parties · ≈ 4 h 50</span>
+      <span>🎙 Producteur à Succès</span>
+      <span>👥 Session live collective</span>
+      <span>📌 183 + 157 chapitres</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="player-wrap">
+  <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--primary-dark);margin-bottom:12px;font-size:15px">▶︎ Partie 1 — Plateformes, contrats et scène (2 h 26)</div>
+  <div class="vid">
+    <iframe id="vimeoPlayer1"
+      src="https://player.vimeo.com/video/1256265662?h=524c890f1e"
+      title="Session live Zoom 17.12.26 — partie 1"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <details class="chx" id="chx1">
+    <summary><span>Les 183 chapitres de la partie 1</span><em>Cliquez un chapitre pour y aller</em></summary>
+    <div class="chlist" id="chlist1"></div>
+  </details>
+</div>
+
+<div class="player-wrap" style="margin-top:22px">
+  <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--primary-dark);margin-bottom:12px;font-size:15px">▶︎ Partie 2 — Gestion, radio, fan base et IA (2 h 22)</div>
+  <div class="vid">
+    <iframe id="vimeoPlayer2"
+      src="https://player.vimeo.com/video/1256265663?h=7c9a777470"
+      title="Session live Zoom 17.12.26 — partie 2"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <details class="chx" id="chx2">
+    <summary><span>Les 157 chapitres de la partie 2</span><em>Cliquez un chapitre pour y aller</em></summary>
+    <div class="chlist" id="chlist2"></div>
+  </details>
+</div>
+
+<nav class="toc">
+  <h2>Au programme — Partie 1</h2>
+  <ol>
+    <li><a href="#s1">Comment lire ce support</a></li>
+    <li><a href="#s2">Réussir une formation financée (CPF)</a></li>
+    <li><a href="#s3">Acheter de la visibilité : Discovery Mode, Marquee, Showcase</a></li>
+    <li><a href="#s4">Optimiser profil et sorties sur les plateformes</a></li>
+    <li><a href="#s5">Convertir les vues en streams</a></li>
+    <li><a href="#s6">Négocier avec un label : les deux seuls bons cas</a></li>
+    <li><a href="#s7">La technique de négociation d'une avance</a></li>
+    <li><a href="#s8">Le vrai rôle des maisons de disques</a></li>
+    <li><a href="#s9">Statuts, matériel et cachets</a></li>
+    <li><a href="#s10">Single ou EP : CIPP, subventions, crédibilité</a></li>
+    <li><a href="#s11">Cohérence artistique et changement de style</a></li>
+    <li><a href="#s12">Transformer une date en fans</a></li>
+    <li><a href="#s13">Le cadre légal de la rémunération sur scène</a></li>
+  </ol>
+  <h2 style="margin-top:22px">Au programme — Partie 2</h2>
+  <ol start="14">
+    <li><a href="#s14">Les plateformes où publier (DSP)</a></li>
+    <li><a href="#s15">Gérer son administratif et ses droits</a></li>
+    <li><a href="#s16">Le format DDEX et la migration de catalogue</a></li>
+    <li><a href="#s17">Distribution : rester, partir, récupérer ses droits</a></li>
+    <li><a href="#s18">Les attachés de presse radio</a></li>
+    <li><a href="#s19">Radio : suivi, revenus, timing et langue</a></li>
+    <li><a href="#s20">Le mindset fan base : le vrai chemin</a></li>
+    <li><a href="#s21">Capturer des emails et bâtir sa base</a></li>
+    <li><a href="#s22">IA et visibilité : la fenêtre de tir du GEO</a></li>
+  </ol>
+</nav>
+
+
+<section class="chap" id="s1" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">1</div><div><h2>Comment lire ce support</h2><div class="tc">00:00 — 19:19</div></div></div>
+  <div class="cbody">
+    <p>Cette session est un <b>live collectif de questions-réponses</b> en plusieurs blocs : accueil et présentation des nouveaux membres, apports sur l'actualité, puis réponses aux questions du groupe.</p>
+    <div class="box b-info">
+      <span class="bt">Ce que ce support ne contient pas</span>
+      <p>Les participants ne sont pas nommés et les échanges personnels ont été écartés. Les montants, règles et délais (CPF, SACEM, SPPF, CNM, URSSAF, crédit d'impôt) sont des <b>repères donnés à l'oral</b> : chaque cas se vérifie auprès de l'organisme concerné ou d'un professionnel.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s2" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">2</div><div><h2>Réussir une formation financée (CPF)</h2><div class="tc">02:19 — 18:00</div></div></div>
+  <div class="cbody">
+    <p>Un rappel important pour les membres en financement : prenez le temps de suivre réellement la formation.</p>
+    <div class="box b-warn">
+      <span class="bt">100 % des dossiers sont contrôlés</span>
+      <p>Depuis le durcissement des contrôles, <b>tous</b> les dossiers sont vérifiés. Un taux de complétion gonflé (quelques secondes par vidéo) face à un temps de connexion ridicule est <b>refusé</b>, et peut entraîner un <b>remboursement intégral</b> de la somme mobilisée.</p>
+    </div>
+    <div class="box b-key">
+      <span class="bt">Les bons réflexes</span>
+      <p>Faire ses <b>50 heures</b> réellement, faire les <b>QCM</b> d'évaluation, faire les <b>exercices</b> (fortement recommandés — ils prouvent le sérieux en cas de contrôle), et <b>cliquer tous les liens</b> pour garantir une complétion à 100 %.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Tracking : les pièges</span>
+      <p>Le suivi du temps fonctionne <b>mal sur mobile</b> : préférer un navigateur sur ordinateur. Le <b>VPN</b> empêche le tracking. Agir <b>en amont</b> : il reste du temps, et des solutions existent si c'est compliqué (prévenir, demander un report pour motif valable).</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s3" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">3</div><div><h2>Acheter de la visibilité : Discovery Mode, Marquee, Showcase</h2><div class="tc">20:58 — 27:51</div></div></div>
+  <div class="cbody">
+    <p>Trois mécanismes payants d'une grande plateforme de streaming — à ne pas confondre.</p>
+    <div class="box b-info">
+      <span class="bt">Régie publicitaire</span>
+      <p>Les « Studio Ads » touchent des non-abonnés : à <b>éviter</b> pour un artiste. <b>Showcase</b> s'active assez librement (comme une pub dans le fil). <b>Marquee</b> ne s'active que jusqu'à <b>deux semaines après une sortie</b>, et uniquement vers des gens qui vous ont <b>déjà écouté</b>. Un seuil minimum de streams/auditeurs est requis.</p>
+    </div>
+    <div class="box b-key">
+      <span class="bt">Le Discovery Mode</span>
+      <p>Réservé aux <b>distributeurs</b> : la plateforme propose de réactiver un <b>titre du back-catalogue</b> à potentiel. En échange d'une <b>commission plus forte</b>, le titre est poussé (playlists éditoriales, algorithmiques, fanbases ciblées). Des titres passés de quelques milliers à plusieurs centaines de milliers de streams. <b>Il faut l'accepter</b> : mieux vaut une plus petite part d'un gâteau qui grossit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s4" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">4</div><div><h2>Optimiser profil et sorties sur les plateformes</h2><div class="tc">27:59 — 32:17</div></div></div>
+  <div class="cbody">
+    <p>Pour qu'une plateforme vous mette en avant, la règle est simple : <b>tout utiliser, sans exception</b>.</p>
+    <div class="box b-key">
+      <span class="bt">Remplir toutes les cases</span>
+      <p>Réclamer son profil artiste dès la première sortie, remplir <b>chaque</b> champ (bio, photos, liens, don, merch, billetterie) même vide : plus le profil est complet, plus la <b>note de référencement</b> monte.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Référencer intelligemment</span>
+      <p>Mettre dans la bio des <b>mots-clés pertinents</b> (nom du morceau, style de niche, nom de sa ville) et les répéter : l'algorithme lit la bio. Une IA peut aider à retravailler ce référencement. Ajouter des balises sur les images, un <b>compte à rebours</b>, des clips et des <b>canvas vidéo</b> sur chaque sortie.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Toutes les plateformes</span>
+      <p>Le même travail de profil existe sur les autres services (Apple Music, Deezer, Amazon, Tidal, Bandcamp…). Partout où il y a un espace à personnaliser, le faire.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s5" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">5</div><div><h2>Convertir les vues en streams</h2><div class="tc">32:17 — 36:14</div></div></div>
+  <div class="cbody">
+    <p>Une passerelle récente entre un réseau vidéo court et une plateforme de streaming.</p>
+    <div class="box b-key">
+      <span class="bt">Vues → streams</span>
+      <p>Chaque vue d'une vidéo courte où le <b>titre est ajouté dans la publication</b> peut se convertir en <b>stream</b> sur une plateforme musicale. Une vidéo à fort trafic peut donc générer des streams massifs — preuve sociale, placements, compteurs qui s'agitent.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">La condition</span>
+      <p>Il faut ajouter le son <b>dans la publication au moment de poster</b>, pas dans le fichier de montage, sinon il n'est pas forcément reconnu. Quand le format ne s'y prête pas (live filmé), on ne force pas — mais dès que possible, on le fait.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s6" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">6</div><div><h2>Négocier avec un label : les deux seuls bons cas</h2><div class="tc">36:00 — 43:00</div></div></div>
+  <div class="cbody">
+    <p>Comment négocier quand on est indépendant avec peu de levier ? D'abord, <b>déconstruire ses croyances</b>.</p>
+    <div class="box b-key">
+      <span class="bt">Il n'existe que deux cas</span>
+      <p><b>Cas 1</b> : vous explosez, une maison de disques vient à vous — vous êtes en <b>position de force ultime</b> et pouvez imposer vos conditions. <b>Cas 2</b> : il ne se passe rien et vous avez une « proposition » — dans ce cas, <b>on ne signe pas</b>.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Repérer le faux contrat</span>
+      <p>Le cas 2 démarre par un <b>rendez-vous de courtoisie</b> aux mots toujours identiques (« on adore ta démarche, ton univers »). En réalité, rien à proposer : ils veulent juste se positionner si ça explose. Un deal du type « 40 % sans avance parce que tu es en développement » se <b>refuse</b>.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Les clauses de sortie</span>
+      <p>Un bon contrat prévoit des <b>clauses de sortie</b> (pas de nouvelles pendant deux ans, pas de reddition de royalties après relances…). Les refuser est un <b>red flag</b> — comme un contrat de mariage dont on ne pourrait jamais partir.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s7" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">7</div><div><h2>La technique de négociation d'une avance</h2><div class="tc">43:00 — 50:00</div></div></div>
+  <div class="cbody">
+    <p>Quand vous êtes en position de force, voici comment mener la négociation.</p>
+    <div class="box b-key">
+      <span class="bt">Des extrêmes justifiés, un point à la fois</span>
+      <p>Visez haut (« je serais à l'aise à 100 000 » → demandez 500 000), sérieusement. Commencez par <b>l'avance</b> et ne parlez que d'elle : « c'est ce qui me montre votre niveau d'engagement, votre <b>skin in the game</b> ». Faites monter par <b>paliers</b> sans lâcher, puis attaquez le point suivant (taux, territoire, durée).</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">La posture</span>
+      <p>Toujours avec <b>tact et bienveillance</b> : la négociation ferme leur montre à quel point ils vous veulent, mais trop d'agressivité fait fuir. Jouez sur les leviers émotionnels et montrez que vous êtes prêt à vous défoncer une fois d'accord. Cette posture n'est tenable <b>qu'en phase montante</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s8" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">8</div><div><h2>Le vrai rôle des maisons de disques</h2><div class="tc">50:00 — 75:30</div></div></div>
+  <div class="cbody">
+    <p>Faut-il signer, et pour quoi faire ? Point de départ : aujourd'hui, un artiste peut <b>presque tout faire seul</b>.</p>
+    <div class="box b-key">
+      <span class="bt">Faire le gros du travail d'abord</span>
+      <p>Quand on n'existe pas, on <b>ne démarche pas</b> : on crée, on développe sa visibilité et sa fanbase. On démarche à partir d'un <b>EP</b>, en y consacrant ~10 % de son temps. Les pros regardent votre <b>capacité à produire</b> et à vous développer, et suivent des dizaines d'artistes en parallèle pour se positionner au bon moment.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Deux rôles : amplifier et ouvrir le réseau</span>
+      <p>Une maison de disques <b>amplifie</b> (radio, télé, grosses opérations) et <b>ouvre des portes</b> fermées autrement, y compris pour les featurings. Mais elle ne fait plus le travail de base que vous faites déjà. Ce sont devenus des <b>banques et des amplificateurs</b>.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Négocier dur, viser gagnant-gagnant</span>
+      <p>Quand ils veulent vous signer, ils ont <b>besoin de vous</b>. Il faut être clair sur l'assiette de calcul, les taux, la répartition des droits — et ne pas hésiter à négocier des points forts (jusqu'à un taux digital très bas quand un distributeur suffit). Viser un deal <b>gagnant-gagnant</b>, sans les laisser gagner plus que vous.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s9" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">9</div><div><h2>Statuts, matériel et cachets</h2><div class="tc">75:30 — 83:00 · 109:00 — 110:00</div></div></div>
+  <div class="cbody">
+    <p>Quelques points pratiques soulevés par les questions.</p>
+    <div class="box b-info">
+      <span class="bt">Improvisateur</span>
+      <p>Il existe un <b>régime de compositeur-improvisateur-interprète</b> à la SACEM (sur demande, avec un enregistrement où l'on apparaît comme tel) qui permet de toucher des droits sur ses impros. Ce n'est <b>pas</b> un mode déclaratif de revenus : pour cela, c'est le statut d'artiste-auteur.</p>
+    </div>
+    <div class="box b-key">
+      <span class="bt">Matériel d'occasion</span>
+      <p>Jamais de fausse facture. On peut faire signer une <b>attestation de vente</b> au vendeur pour justifier la dépense. Au-delà de <b>500 €</b>, un bien s'amortit ; en dessous, on le passe en charge directement.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Les cachets</span>
+      <p>Un <b>cachet est un salaire</b> : il se déclare, même si l'on n'en a qu'un dans l'année et qu'on ne vise pas l'intermittence (sinon c'est du travail dissimulé). Pensez à réclamer vos <b>congés spectacles</b> ; les cachets comptent sur <b>12 mois glissants</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s10" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">10</div><div><h2>Single ou EP : CIPP, subventions, crédibilité</h2><div class="tc">83:00 — 93:00 · 105:00 — 106:30</div></div></div>
+  <div class="cbody">
+    <p>Deux écoles, les deux valables — mais la structuration change la stratégie.</p>
+    <div class="box b-key">
+      <span class="bt">Le crédit d'impôt et les aides</span>
+      <p>Seul, on porte 100 % du risque. <b>Structuré</b> (idéalement un label en société), on peut activer le <b>crédit d'impôt phonographique</b> (~40 % des dépenses remboursées) — mais uniquement sur un projet <b>EP ou album</b>, pas un single. Les subventions exigent aussi un projet et <b>cinq titres inédits</b>.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Crédibilité média</span>
+      <p>Les médias accueillent « dans le cadre de la sortie d'un EP/album », jamais d'un single seul : un EP montre une <b>continuité</b> et donne de la matière pour un échange de fond. Un objet physique renforce cette crédibilité.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Créer son label tôt</span>
+      <p>Le crédit d'impôt et l'affiliation (ex. CNM) ne sont accessibles qu'<b>un an après</b> la création de la structure : mieux vaut créer son label <b>le plus tôt possible</b>, sans attendre d'avoir le projet parfait.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s11" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">11</div><div><h2>Cohérence artistique et changement de style</h2><div class="tc">93:00 — 106:00</div></div></div>
+  <div class="cbody">
+    <p>En phase <b>laboratoire</b>, tout essayer : électro, reggae, rock la même semaine, aucun problème. Mais dès qu'un projet vise un développement médiatique, il faut de la <b>cohérence</b>.</p>
+    <div class="box b-key">
+      <span class="bt">Pourquoi la cohérence</span>
+      <p>Le public écoute de tout — mais les <b>médias</b> ont une ligne éditoriale. Changer brutalement de style (ou de langue, de valeurs, d'image) après un début de succès fait <b>perdre les médias et une partie du public</b> qui s'étaient greffés sur cette case.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Si l'on veut changer</span>
+      <p>Un virage est possible (plusieurs artistes l'ont réussi) mais <b>sensible</b> : il s'amène via le storytelling et les réseaux avant de sortir quelque chose. Faire plusieurs projets sous des <b>pseudos</b> différents est possible, mais c'est un travail multiplié d'autant.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s12" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">12</div><div><h2>Transformer une date en fans</h2><div class="tc">110:00 — 127:00</div></div></div>
+  <div class="cbody">
+    <p>Quand du monde vient vous voir mais que « ça ne bouge pas vos curseurs », plusieurs techniques existent.</p>
+    <div class="box b-key">
+      <span class="bt">Pendant le concert</span>
+      <p>Des <b>QR codes</b> sur chaque place (sur un beau flyer), des visuels/QR sur scène et sur les écrans, et un <b>appel à l'action en direct</b> : faire streamer la salle en même temps crée un <b>pic de streams</b> qui envoie un signal fort à l'algorithme. Récupérer les coordonnées à l'entrée pour continuer l'échange ensuite.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Open mic et release party</span>
+      <p>Organiser un <b>open mic</b> où chaque artiste amène ses fans. Pour une <b>release party</b> : place « offerte » contre une <b>caution remboursable</b> (ex. 25 €) — évite le surbooking, et sur place une <b>offre irrésistible</b> (vinyle, ou offre digitale sans coût) convertit à plus de 80 %. Viser la captation photo/vidéo plutôt que la marge.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">L'intérêt du physique</span>
+      <p>Un support physique, c'est un objet qu'on emporte et que d'autres voient : une <b>carte de visite en plus grand</b>, support de communication à part entière.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s13" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">13</div><div><h2>Le cadre légal de la rémunération sur scène</h2><div class="tc">127:00 — 146:30</div></div></div>
+  <div class="cbody">
+    <p>Un sujet sensible, résumé par une règle simple.</p>
+    <div class="box b-key">
+      <span class="bt">Règle n°1 : un cachet par artiste</span>
+      <p>Tout artiste sur scène doit être <b>rémunéré</b> ; le statut « amateur » ne se décide pas soi-même (c'est l'URSSAF). Avoir une présence pro en ligne suffit souvent à ne plus être considéré comme amateur. Dans le doute, <b>déclarez chaque date</b> (minimum conventionnel au besoin).</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Les cas particuliers</span>
+      <p>Le <b>non lucratif</b> pur (jouer bénévolement, sans billetterie ni personne qui gagne d'argent) passe. Un amateur dans un show rémunéré suppose une déclaration et une <b>convention avec une collectivité</b>. Le <b>chapeau</b> est une recette d'exploitation à déclarer. Et si <b>une</b> personne est payée sur l'événement, <b>tout le monde</b> doit l'être.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Les contrôles s'enchaînent</span>
+      <p>Un contrôle en entraîne d'autres (chacun « balance » sans le vouloir les lieux où il a joué). D'où l'intérêt d'être carré : des <b>montages légaux déclarés</b> (association, cachets) existent et sécurisent la retraite, la couverture santé et l'accès à l'intermittence.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="chap" id="s14" data-c="b" data-p="2">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">14</div><div><h2>Les plateformes où publier (DSP)</h2><div class="tc">P2 · 00:00 — 03:10</div></div></div>
+  <div class="cbody">
+    <p>Au-delà des plateformes évidentes, il existe beaucoup d'autres DSP (fournisseurs de services digitaux) où créer un profil.</p>
+    <div class="box b-info">
+      <span class="bt">Les complémentaires et les incontournables régionaux</span>
+      <p>Selon votre style : SoundCloud, Audiomack, Beatport (électro), Bandcamp. Et surtout, pour viser à l'international : <b>Boomplay</b> (incontournable en Afrique), <b>Anghami</b> (région MENA, l'Égypte streame énormément), <b>JioSaavn</b> (Inde). À noter : une mise à jour sur Apple Music se répercute automatiquement sur plusieurs services.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s15" data-c="g" data-p="2">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">15</div><div><h2>Gérer son administratif et ses droits</h2><div class="tc">P2 · 03:30 — 25:00</div></div></div>
+  <div class="cbody">
+    <p>Démonstration d'un outil de gestion qui centralise l'administratif du label et de l'artiste — l'idée générale, utile quel que soit l'outil que vous utilisez.</p>
+    <div class="box b-key">
+      <span class="bt">Centraliser contacts, œuvres et contrats</span>
+      <p>Une <b>fiche contacts</b> que l'ayant droit remplit lui-même et qui se met à jour partout ; l'<b>import de son catalogue</b> depuis plusieurs sources (répertoires des organismes, sorties digitales) pour repérer les <b>droits oubliés</b> ; la génération automatique des <b>contrats</b> (modifiables à trois niveaux) avec <b>signature électronique horodatée</b>, qui valide en même temps les <b>dépôts d'œuvres</b> auprès des organismes.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Protéger une œuvre avant de signer</span>
+      <p>Un dépôt horodaté <b>à valeur juridique</b> avant tout contrat évite le cas classique du collaborateur « oublié » au dépôt : on protège dès le studio, avant même d'exporter la session.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Un engagement souple</span>
+      <p>Au mois ou à l'année, avec changement de formule possible en cours de route (prorata). On choisit aussi les <b>mandats</b> que l'on confie (production, interprète, auteur-compositeur, éditeur) pour ne jamais se retrouver en porte-à-faux avec un mandataire existant.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s16" data-c="r" data-p="2">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">16</div><div><h2>Le format DDEX et la migration de catalogue</h2><div class="tc">P2 · 22:00 — 25:00</div></div></div>
+  <div class="cbody">
+    <p>Un point technique qui peut vous sauver un jour : le <b>DDEX</b>.</p>
+    <div class="box b-key">
+      <span class="bt">Un export qui réimporte tout partout</span>
+      <p>Le DDEX est un format international qui contient <b>toutes</b> les données d'un catalogue. Avec lui, on réuploade l'intégralité des titres sur les plateformes en quelques clics (utile en cas d'incident, ou pour changer de distributeur). Sans lui, il faut tout réimporter à la main, titre par titre.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">À négocier dès le contrat</span>
+      <p>Certains distributeurs ne fournissent <b>pas</b> l'export DDEX, ou le font payer cher. Demandez par contrat que l'export vous soit fourni <b>sur simple demande</b> : sinon, récupérer son propre catalogue peut devenir long et coûteux.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s17" data-c="a" data-p="2">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">17</div><div><h2>Distribution : rester, partir, récupérer ses droits</h2><div class="tc">P2 · 28:00 — 36:00</div></div></div>
+  <div class="cbody">
+    <p>Un contrat de distribution arrivé à terme soulève trois questions : les droits, le transfert, et le choix de rester ou partir.</p>
+    <div class="box b-key">
+      <span class="bt">Les royalties continuent d'arriver</span>
+      <p>Même après la fin du contrat, le distributeur peut percevoir des sommes pour vous pendant <b>6 à 18 mois</b>. Continuez à demander un relevé (revers de royalties) tous les six mois, et un « solde de tout compte » lors du transfert vers un nouveau distributeur.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Rester ou partir : une décision de coût/besoin</span>
+      <p>Un distributeur physique et numérique qui permet de demander des subventions coûte plus cher mais apporte ces services ; un distributeur à bas coût (abonnement annuel léger, sans contrainte) suffit si vous n'avez pas besoin de ces services. Décidez selon votre projet — et évitez de tout changer d'un coup si ça se passe bien.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s18" data-c="b" data-p="2">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">18</div><div><h2>Les attachés de presse radio</h2><div class="tc">P2 · 36:00 — 66:00</div></div></div>
+  <div class="cbody">
+    <p>Un attaché de presse radio est un <b>intermédiaire</b> qui vous connecte à un décideur média — pas une baguette magique. S'il n'y a rien derrière (pas de public, pas d'argument), il ne se passera rien.</p>
+    <div class="box b-warn">
+      <span class="bt">Inutile sans fan base, et ça coûte cher</span>
+      <p>N'y recourez que dans deux cas : vous avez déjà un vrai travail de visibilité derrière, ou vous assumez de « jouer au loto ». Comptez <b>~3 000 € en moyenne</b> pour qu'un titre soit travaillé ~3 mois (en pratique quelques rendez-vous d'écoute). La radio fonctionne en <b>pyramide</b> : sans réseau national, on n'attaque pas les régionales.</p>
+    </div>
+    <div class="box b-key">
+      <span class="bt">Trois types d'attachés de presse</span>
+      <p><b>Low cost</b> : prend tout, ne travaille vraiment que 2-3 projets, le reste génère de la marge. <b>« High level »</b> : a les accès, mais prend 50 projets et n'en pousse réellement que ceux qui accrochent au premier rendez-vous. <b>Éthique</b> : ne prend que les projets auxquels il croit, prévient honnêtement du risque, et propose soit une <b>part du projet</b>, soit un <b>paiement conditionné au résultat</b>. C'est ce troisième type qu'il faut privilégier.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Payés au moyen, pas au résultat</span>
+      <p>C'est tellement aléatoire (une playlist radio change un titre sur 50 tous les 15 jours) que tous se font payer au <b>moyen</b>. On ne peut pas leur en vouloir de ça ; le vrai défaut, c'est de <b>masquer le risque</b> avec un discours flatteur. Un intermédiaire reconnu apporte surtout de la crédibilité et évite de mal présenter les choses — comme un avocat au tribunal.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s19" data-c="g" data-p="2">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">19</div><div><h2>Radio : suivi, revenus, timing et langue</h2><div class="tc">P2 · 66:00 — 80:00</div></div></div>
+  <div class="cbody">
+    <p>Quelques points pratiques sur la radio.</p>
+    <div class="box b-key">
+      <span class="bt">Suivi et revenus</span>
+      <p>Le seul suivi fiable des diffusions passe par un outil de tracking (type Yacast) — utile aussi pour vérifier les annonces d'un intermédiaire. Ce que rapporte une diffusion est <b>très variable</b> : les radios paient la SACEM sur un forfait + un pourcentage de leur chiffre d'affaires, avec des versements décalés, et le montant dépend de l'heure de diffusion.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Le timing</span>
+      <p>On envoie aux radios <b>le jour de la sortie ou juste après</b> (une radio ne diffuse pas un titre que le public ne peut pas écouter tout de suite) — sauf star attendue. Astuce : les classements de diffusion comptent souvent à partir du <b>jeudi</b> ; viser un envoi le jeudi matin peut faire démarrer sur une semaine complète.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">La langue n'a plus d'importance</span>
+      <p>Les quotas de langue française ne « manquent » plus aux radios. Aujourd'hui, des <b>consultants</b> pilotent la programmation à partir des <b>scores de stream</b> : une fan base qui répond peut déloger un titre international. Chantez donc dans la langue que vous voulez — ce qui compte, c'est l'impact du titre.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s20" data-c="r" data-p="2">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">20</div><div><h2>Le mindset fan base : le vrai chemin</h2><div class="tc">P2 · 80:00 — 103:00</div></div></div>
+  <div class="cbody">
+    <p>Le message central de la session, à retenir absolument.</p>
+    <div class="box b-key">
+      <span class="bt">Avec un public, tout devient facile</span>
+      <p>Beaucoup d'artistes sont prêts à galérer dix ans pour atteindre la radio (qui ne bâtit pas de public durable), mais presque aucun à travailler <b>deux ans à fond sa fan base</b> pour s'assurer ensuite des années tranquilles. Or c'est le seul chemin : quand on a un public, les fonds, les streams, les dates, tout s'ouvre.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Un travail de l'ombre, invisible</span>
+      <p>Bâtir un public, c'est un travail « de galérien », tous les jours, sans résultat visible — jusqu'à ce que ça explose. Comme un patrimoine qui se compte en décennies et ne se voit pas. Beaucoup d'artistes vivent très bien de leur musique grâce à une fan base <b>massive mais invisible</b> (une grosse base de contacts engagés). Mesurez votre succès à ce qui ne se voit pas.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Le pouvoir d'une base, et le cas des reprises</span>
+      <p>Avec une base, on peut vendre une date <b>avant même</b> de bloquer le lieu (exemple : un concert privé vendu en quelques heures). Les <b>reprises</b> peuvent aider à fédérer (c'est légal tant qu'on ne modifie pas l'œuvre, mais sans droits SACEM) — attention au piège : un public venu pour les covers n'adhère pas toujours à vos compositions. Assumez clairement votre identité d'auteur.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s21" data-c="a" data-p="2">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">21</div><div><h2>Capturer des emails et bâtir sa base</h2><div class="tc">P2 · 103:00 — 118:00</div></div></div>
+  <div class="cbody">
+    <p>Concrètement, comment constituer cette base de contacts ?</p>
+    <div class="box b-key">
+      <span class="bt">Le « free + shipping »</span>
+      <p>Offrir un objet (livre, album, vinyle, produit dérivé) <b>contre les coordonnées</b>, le fan ne payant que les frais d'envoi. Qu'il paie ou non (on peut proposer une version digitale pour ceux qui refusent les frais), <b>dans tous les cas on récupère le contact</b>. Bonus : un objet physique laisse une trace visible chez le fan.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Le quiz et la segmentation</span>
+      <p>Un <b>quiz</b> (type test de personnalité orienté goûts musicaux, avec un petit cadeau ou une réponse à débloquer) capture très bien les emails et permet de <b>segmenter</b> sa base par tags pour cibler ses envois. L'échange peut aussi être un live privé, une rencontre, un accès membre symbolique.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Entretenir sa base</span>
+      <p>Nettoyer régulièrement les inactifs, soigner la <b>délivrabilité</b> (ne pas finir en spam) et viser un bon taux d'ouverture (au-delà de 20-30 %). Une base propre vaut mieux qu'une grosse base morte.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s22" data-c="b" data-p="2">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">22</div><div><h2>IA et visibilité : la fenêtre de tir du GEO</h2><div class="tc">P2 · 125:00 — 141:00</div></div></div>
+  <div class="cbody">
+    <p>Deux temps : la musique, puis le music business.</p>
+    <div class="box b-info">
+      <span class="bt">Côté musique</span>
+      <p>Les plateformes vont vers la <b>fin du 100 % IA</b> (démonétisation, retrait des contenus non déclarés). La musique <b>assistée</b> par IA reste tolérée mais de plus en plus encadrée : d'où le fait qu'on rappelle désormais des musiciens pour <b>rejouer en humain</b> ce que l'IA a esquissé. Restez force de proposition : c'est ce qui vous garde dans la course. La détection reste imparfaite (même des connaisseurs se font piéger par des playlists 100 % IA).</p>
+    </div>
+    <div class="box b-key">
+      <span class="bt">Côté business : le GEO, maintenant</span>
+      <p>Il y a une vraie <b>fenêtre de tir</b> sur le <b>GEO</b> (Generative Engine Optimization) : se rendre référençable par les IA. De plus en plus de recherches passent par des modèles d'IA, et bientôt on découvrira les artistes en demandant une playlist à une IA (avec des comptes interconnectés, la lecture se lançant directement). Si vous ne contrôlez pas cette narrative <b>dès maintenant</b>, les IA ne sauront pas vous recommander — et quand les majors s'en empareront, la place sera verrouillée.</p>
+    </div>
+  </div>
+</section>
+
+<section class="plan">
+  <h2>🎯 Votre plan d'action</h2>
+  <p class="plan-intro">Cochez au fur et à mesure.</p>
+  <div class="phase">
+    <h3>Plateformes &amp; sorties</h3>
+    <ul class="chk">
+      <li>Créer et remplir à 100 % mes profils, y compris les DSP régionaux utiles</li>
+      <li>Travailler mots-clés, canvas vidéo et compte à rebours sur chaque sortie</li>
+      <li>Ajouter le son dans mes vidéos courtes au moment de poster</li>
+      <li>Accepter un Discovery Mode / Marquee / Showcase quand il est proposé</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <h3>Gestion &amp; droits</h3>
+    <ul class="chk">
+      <li>Centraliser contacts, œuvres et contrats ; repérer mes droits oubliés</li>
+      <li>Protéger chaque œuvre (dépôt horodaté) avant de signer</li>
+      <li>Exiger l'export DDEX dans mes contrats de distribution</li>
+      <li>Réclamer mes relevés de royalties tous les six mois</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <h3>Contrats &amp; radio</h3>
+    <ul class="chk">
+      <li>Ne démarcher qu'à partir d'un EP, ne signer qu'en position de force</li>
+      <li>Négocier l'avance d'abord, avec des clauses de sortie</li>
+      <li>Ne recourir à un attaché de presse éthique qu'avec une fan base derrière</li>
+      <li>Envoyer aux radios le jour de la sortie, suivre mes diffusions</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <h3>Fan base &amp; IA</h3>
+    <ul class="chk">
+      <li>Mettre toute mon énergie sur la fan base (free + shipping, quiz, segmentation)</li>
+      <li>Entretenir ma base (nettoyage, délivrabilité)</li>
+      <li>Transformer mes dates en fans (QR codes, release party à caution)</li>
+      <li>Commencer dès maintenant mon référencement auprès des IA (GEO)</li>
+    </ul>
+  </div>
+</section>
+
+<div class="faq">
+  <div class="bar"></div>
+  <div class="faqhead">
+    <h2>Questions / Réponses</h2>
+    <p>Les points traités pendant les deux parties, regroupés par thème — généralisés, sans noms propres.</p>
+  </div>
+  <div class="faqbody">
+
+    <div class="faqcat">Formation financée</div>
+    <div class="qa"><div class="q"><span>Q1.</span>Pourquoi suivre réellement la formation ?</div><div class="a"><p><strong>100 % des dossiers</strong> sont contrôlés. Une complétion gonflée face à un temps de connexion ridicule est refusée et peut entraîner un <strong>remboursement intégral</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q2.</span>Comment sécuriser son suivi ?</div><div class="a"><p>Faire ses <strong>50 heures</strong>, les QCM et les exercices, sur <strong>navigateur ordinateur</strong> (pas mobile, pas de VPN), et cliquer tous les liens.</p></div></div>
+
+    <div class="faqcat">Visibilité payante &amp; profils</div>
+    <div class="qa"><div class="q"><span>Q3.</span>Marquee et Showcase valent-ils le coup ?</div><div class="a"><p>Oui si vous avez du flux : ils ciblent des gens qui vous ont <strong>déjà écouté</strong>. Marquee s'active jusqu'à <strong>deux semaines</strong> après une sortie.</p></div></div>
+    <div class="qa"><div class="q"><span>Q4.</span>Faut-il accepter un Discovery Mode ?</div><div class="a"><p>Oui. En échange d'une <strong>commission plus forte</strong>, un titre dormant est poussé et peut exploser.</p></div></div>
+    <div class="qa"><div class="q"><span>Q5.</span>Quels outils utiliser pour une sortie ?</div><div class="a"><p><strong>Tous, sans exception.</strong> Remplir chaque case fait monter la note de référencement. Des mots-clés dans la bio, l'algorithme la lit.</p></div></div>
+    <div class="qa"><div class="q"><span>Q6.</span>Comment convertir des vues en streams ?</div><div class="a"><p>Ajouter le <strong>son dans la publication</strong> d'une vidéo courte au moment de poster : chaque vue peut devenir un stream.</p></div></div>
+
+    <div class="faqcat">Négociation &amp; labels</div>
+    <div class="qa"><div class="q"><span>Q7.</span>Quand un deal de label vaut-il le coup ?</div><div class="a"><p>Deux cas seulement : vous <strong>explosez</strong> (position de force) ou… rien — et alors <strong>on ne signe pas</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q8.</span>Comment négocier une avance ?</div><div class="a"><p>Viser haut sérieusement, ne parler que de <strong>l'avance d'abord</strong>, faire monter par paliers, puis attaquer un point à la fois — avec tact.</p></div></div>
+    <div class="qa"><div class="q"><span>Q9.</span>Qu'est-ce qu'un red flag dans un contrat ?</div><div class="a"><p>L'absence (ou le refus) de <strong>clauses de sortie</strong>. Un contrat dont on ne peut jamais partir ne se signe pas.</p></div></div>
+    <div class="qa"><div class="q"><span>Q10.</span>À quoi servent vraiment les maisons de disques ?</div><div class="a"><p>À <strong>amplifier</strong> (radio, télé, grosses OP) et <strong>ouvrir le réseau</strong>. Elles ne font plus le travail de base que vous faites déjà.</p></div></div>
+
+    <div class="faqcat">Statuts, cachets &amp; formats</div>
+    <div class="qa"><div class="q"><span>Q11.</span>Faut-il déclarer tous les cachets ?</div><div class="a"><p>Oui : un cachet est un <strong>salaire</strong>. Même un seul dans l'année se déclare, et se cumule sur <strong>12 mois glissants</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q12.</span>Matériel d'occasion : comment faire ?</div><div class="a"><p>Jamais de fausse facture : une <strong>attestation de vente</strong> signée. Au-delà de <strong>500 €</strong>, on amortit ; en dessous, on passe en charge.</p></div></div>
+    <div class="qa"><div class="q"><span>Q13.</span>Single ou EP pour démarrer ?</div><div class="a"><p>Les deux écoles valent. Mais le <strong>crédit d'impôt</strong> (~40 %) et les subventions n'existent que sur un projet <strong>EP/album</strong> avec cinq inédits.</p></div></div>
+    <div class="qa"><div class="q"><span>Q14.</span>Quand créer son label ?</div><div class="a"><p>Le plus <strong>tôt possible</strong> : crédit d'impôt et affiliations ne s'ouvrent qu'un an après la création de la structure.</p></div></div>
+
+    <div class="faqcat">Image &amp; scène</div>
+    <div class="qa"><div class="q"><span>Q15.</span>Peut-on changer de style librement ?</div><div class="a"><p>En phase labo, oui. Dès qu'un projet prend, un virage brutal fait <strong>perdre médias et public</strong> : il s'amène en douceur.</p></div></div>
+    <div class="qa"><div class="q"><span>Q16.</span>Comment transformer une date en fans ?</div><div class="a"><p>QR codes, appels à l'action, faire streamer la salle en direct, et une <strong>release party</strong> à caution remboursable avec une offre irrésistible.</p></div></div>
+    <div class="qa"><div class="q"><span>Q17.</span>Un artiste amateur peut-il jouer sans cachet ?</div><div class="a"><p>Seulement en <strong>non lucratif</strong> pur. Dès qu'il y a billetterie ou qu'une personne est payée, tout le monde doit l'être : dans le doute, <strong>déclarer</strong>.</p></div></div>
+
+    <div class="faqcat">Plateformes &amp; gestion (partie 2)</div>
+    <div class="qa"><div class="q"><span>Q18.</span>Sur quelles plateformes publier ?</div><div class="a"><p>Toutes les évidentes, plus les régionales clés selon la cible : <strong>Boomplay</strong> (Afrique), <strong>Anghami</strong> (MENA), <strong>JioSaavn</strong> (Inde).</p></div></div>
+    <div class="qa"><div class="q"><span>Q19.</span>C'est quoi le DDEX et pourquoi le négocier ?</div><div class="a"><p>Un format qui contient tout votre catalogue et permet de tout réimporter en quelques clics. Certains distributeurs ne le donnent pas : exigez-le <strong>par contrat</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q20.</span>Que deviennent mes droits après un contrat de distribution ?</div><div class="a"><p>Des sommes arrivent encore <strong>6 à 18 mois</strong>. Demandez vos relevés tous les six mois et un solde de tout compte au transfert.</p></div></div>
+
+    <div class="faqcat">Radio &amp; attachés de presse (partie 2)</div>
+    <div class="qa"><div class="q"><span>Q21.</span>Un attaché de presse radio, c'est utile ?</div><div class="a"><p>C'est un <strong>intermédiaire</strong>, pas une baguette magique. Inutile sans fan base. Compter ~3 000 € ; privilégier le type <strong>éthique</strong> (paiement au résultat).</p></div></div>
+    <div class="qa"><div class="q"><span>Q22.</span>Comment savoir si mon titre passe en radio ?</div><div class="a"><p>Via un outil de <strong>tracking</strong> (type Yacast). Ce que ça rapporte est très variable (forfait SACEM + pourcentage, selon l'heure de diffusion).</p></div></div>
+    <div class="qa"><div class="q"><span>Q23.</span>Quand envoyer son titre aux radios ?</div><div class="a"><p>Le jour de la sortie ou juste après (jamais avant, sauf star). Astuce : viser le <strong>jeudi</strong> pour démarrer sur une semaine de classement complète.</p></div></div>
+    <div class="qa"><div class="q"><span>Q24.</span>Faut-il chanter en français ?</div><div class="a"><p>Non, la langue n'a <strong>plus d'importance</strong> : les radios suivent les scores de stream. Ce qui compte, c'est l'impact du titre.</p></div></div>
+
+    <div class="faqcat">Fan base, emails &amp; IA (partie 2)</div>
+    <div class="qa"><div class="q"><span>Q25.</span>Quel est le vrai chemin vers le succès ?</div><div class="a"><p>La <strong>fan base</strong>. Deux ans de travail de l'ombre valent mieux que dix ans à courir après la radio. Avec un public, tout devient facile.</p></div></div>
+    <div class="qa"><div class="q"><span>Q26.</span>Que proposer contre une adresse mail ?</div><div class="a"><p>Un objet en <strong>free + shipping</strong> (le fan paie l'envoi), un <strong>quiz</strong>, un live privé, un accès membre. Dans tous les cas, on récupère le contact.</p></div></div>
+    <div class="qa"><div class="q"><span>Q27.</span>Les reprises, bonne idée ?</div><div class="a"><p>Oui pour fédérer (légal sans modifier l'œuvre, mais sans droits SACEM). Piège : un public de covers n'adhère pas toujours à vos compositions.</p></div></div>
+    <div class="qa"><div class="q"><span>Q28.</span>Que faire face à l'IA ?</div><div class="a"><p>Rester <strong>force de proposition</strong> (rejouer en humain) et se rendre référençable par les IA dès maintenant : le <strong>GEO</strong> est une fenêtre de tir qui se refermera.</p></div></div>
+
+  </div>
+</div>
+
+<div class="quiz">
+  <h2>Quiz — 12 questions</h2>
+  <p>Pour vérifier que les mécanismes des deux sessions sont bien assimilés.</p>
+
+  <div class="qz" data-g="1">
+    <p class="qt">1. Quelle part des dossiers de formation financée est contrôlée ?</p>
+    <div class="opt">Environ 10 %, par échantillon</div>
+    <div class="opt">100 % des dossiers</div>
+    <div class="opt">Seulement en cas de plainte</div>
+    <div class="fb">Tous les dossiers sont contrôlés : une complétion non cohérente peut entraîner un remboursement intégral.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">2. Marquee cible…</p>
+    <div class="opt">N'importe quel utilisateur de la plateforme</div>
+    <div class="opt">Des gens qui vous ont déjà écouté, après une sortie</div>
+    <div class="opt">Uniquement des non-abonnés</div>
+    <div class="fb">Marquee ne s'active que jusqu'à deux semaines après une sortie et vise vos auditeurs existants.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">3. Que faire des cases d'un profil artiste ?</p>
+    <div class="opt">Ne remplir que l'essentiel</div>
+    <div class="opt">Toutes les remplir, même vides</div>
+    <div class="opt">Les laisser vides pour faire épuré</div>
+    <div class="fb">Plus le profil est complet, plus la note de référencement monte.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">4. Dans quel cas signer avec un label ?</p>
+    <div class="opt">Dès qu'une proposition arrive</div>
+    <div class="opt">Seulement en position de force (quand ça explose)</div>
+    <div class="opt">Quand on a peu de visibilité, pour être aidé</div>
+    <div class="fb">Deux cas : position de force, ou rien. Le rendez-vous de courtoisie n'est pas une offre.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">5. Dans une négociation d'avance, on commence par…</p>
+    <div class="opt">L'avance seule, un point à la fois</div>
+    <div class="opt">Lister tous les points à changer d'un coup</div>
+    <div class="opt">Le territoire et la durée</div>
+    <div class="fb">On ne parle que de l'avance d'abord ; puis on attaque le point suivant.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">6. Le crédit d'impôt phonographique s'applique…</p>
+    <div class="opt">À n'importe quel single</div>
+    <div class="opt">Sans aucune structure</div>
+    <div class="opt">Sur un projet EP/album, avec une structure</div>
+    <div class="fb">Le CIPP (~40 %) et les subventions nécessitent un projet EP/album et une structure.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">7. Un artiste amateur peut jouer sans cachet…</p>
+    <div class="opt">Dès qu'il se déclare amateur</div>
+    <div class="opt">En non lucratif pur, sans billetterie ni personne payée</div>
+    <div class="opt">Dans n'importe quel bar</div>
+    <div class="fb">Le statut amateur ne se décide pas soi-même. Dès qu'il y a billetterie ou une personne payée, tout le monde doit l'être.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">8. Pourquoi négocier l'export DDEX ?</p>
+    <div class="opt">Pour payer moins d'abonnement</div>
+    <div class="opt">Pour pouvoir récupérer et réimporter tout son catalogue</div>
+    <div class="opt">Pour être mieux référencé</div>
+    <div class="fb">Le DDEX contient tout le catalogue ; sans lui, tout est à réimporter à la main, et certains le font payer cher.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">9. Un attaché de presse radio, c'est avant tout…</p>
+    <div class="opt">Une garantie de passage en radio</div>
+    <div class="opt">Inutile dans tous les cas</div>
+    <div class="opt">Un intermédiaire — inutile sans fan base derrière</div>
+    <div class="fb">C'est un connecteur, pas une baguette magique : sans argument ni public, il ne se passe rien.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">10. Aujourd'hui, pour une radio, chanter en français…</p>
+    <div class="opt">Est un gros avantage</div>
+    <div class="opt">Est éliminatoire</div>
+    <div class="opt">N'a plus d'importance : c'est l'impact du titre qui compte</div>
+    <div class="fb">Les radios suivent les scores de stream via des consultants ; la langue n'est plus un critère.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">11. Le vrai chemin vers une carrière durable, c'est…</p>
+    <div class="opt">Courir après la radio pendant dix ans</div>
+    <div class="opt">Bâtir une fan base, même si c'est long et invisible</div>
+    <div class="opt">Signer vite avec un label</div>
+    <div class="fb">Avec un public, tout devient facile. Deux ans de fan base valent mieux que dix ans à viser la radio.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">12. Le GEO (Generative Engine Optimization) consiste à…</p>
+    <div class="opt">Optimiser ses balises YouTube</div>
+    <div class="opt">Acheter de la pub sur les moteurs</div>
+    <div class="opt">Se rendre référençable par les IA, dès maintenant</div>
+    <div class="fb">Bientôt on découvrira les artistes via l'IA : contrôler cette narrative maintenant est une fenêtre de tir.</div>
+  </div>
+
+  <div class="score" id="score"></div>
+</div>
+
+</div>
+
+<script>
+var CH1 = [[16, "Accueil des participants"], [43, "Rappel : couper son micro"], [84, "Une nouvelle interface de formation"], [129, "Une annonce importante"], [156, "Prenez le temps de suivre la formation"], [181, "Des contrôles CPF renforcés"], [210, "Le piège du survol des vidéos"], [264, "Faire les QCM d'évaluation"], [289, "Prouver sa complétion en cas de contrôle"], [315, "Les 50 heures à réaliser"], [357, "Pourquoi un faible taux de complétion bloque"], [400, "Des solutions si c'est compliqué"], [458, "Le tracking fonctionne mal sur mobile"], [490, "Attention au VPN et au tracking"], [514, "Agir en amont, il reste du temps"], [548, "Un formalisme subi mais nécessaire"], [589, "Première participation à un live ?"], [623, "Les règles de ces sessions live"], [662, "Le déroulé type d'une session"], [718, "Un bloc de questions reçues dans la quinzaine"], [759, "Présentation : des parcours variés"], [784, "Monter production et édition"], [813, "Présentation : artiste auteur-interprète"], [876, "Ouvrir un label pour se structurer"], [953, "Préparer un nouvel album"], [1005, "Des délais de formation stricts"], [1075, "Les motifs de report recevables"], [1159, "Place aux questions"], [1232, "Émargements et accès aux replays"], [1275, "Discovery Mode, Marquee, Showcase : utile ?"], [1306, "Acheter de la visibilité sur une plateforme"], [1369, "Marquee : fenêtre après la sortie"], [1430, "Un budget pub plafonné par la plateforme"], [1463, "Un seuil minimum pour y accéder"], [1485, "Un dispositif réservé aux distributeurs"], [1553, "Une commission plus forte en échange"], [1586, "Des titres qui décollent grâce au dispositif"], [1613, "Un cercle vertueux sur le back-catalogue"], [1636, "Actionner ces leviers dès que possible"], [1658, "Moins d'un gâteau plus gros"], [1685, "Quels outils pour une sortie ?"], [1726, "Réclamer son profil artiste dès la 1re sortie"], [1760, "Compléter fait monter le référencement"], [1791, "Des mots-clés pertinents dans la bio"], [1823, "Pourquoi votre profil ne ressort pas"], [1856, "Ajouter le nom de sa ville"], [1880, "Des balises sur vos images"], [1903, "La page de compte à rebours"], [1925, "Ajouter des canvas vidéo"], [1963, "Convertir les vues TikTok en streams"], [1986, "Des vues qui deviennent des streams"], [2061, "Ajouter le son dans la plateforme, pas au montage"], [2110, "Le faire quand le format s'y prête"], [2143, "Le deal entre deux plateformes"], [2211, "Négocier quand on a peu de levier"], [2250, "Déconstruire ses croyances"], [2276, "Cas 1 : en position de force"], [2320, "Cas 2 : une proposition sans traction"], [2343, "Dans ce cas, on ne signe pas"], [2374, "Toujours le même discours séducteur"], [2444, "Sans pitié, mais bienveillant"], [2564, "Les trois seules vraies portes ouvertes"], [2600, "Un contrat qui les couvre, pas vous"], [2630, "Négocier avec des extrêmes justifiés"], [2653, "Demander beaucoup, mais sérieusement"], [2684, "Le label doit mettre sa peau en jeu"], [2708, "Jouer sur les leviers émotionnels"], [2741, "Faire monter l'avance par paliers"], [2785, "Ne négocier qu'un point à la fois"], [2823, "Les gains les plus faciles"], [2871, "Avancer pas à pas, sous-estimé"], [2921, "La négo révèle à quel point ils vous veulent"], [2967, "Se mettre dans la tête de l'autre"], [3024, "Possible seulement en phase montante"], [3057, "Signer avec un éditeur petit ou moyen ?"], [3082, "On peut presque tout faire seul"], [3117, "Demander à appeler ses artistes au hasard"], [3178, "Reconnaître un bon partenaire"], [3208, "Ne pas craindre le contrat, l'encadrer"], [3252, "Refuser une clause de sortie : red flag"], [3331, "Quand on n'existe pas, on ne démarche pas"], [3359, "Consacrer 10 % de son temps à démarcher"], [3404, "Ils regardent votre capacité à produire"], [3452, "Ils suivent des dizaines d'artistes"], [3526, "Un pro qui vous guide vers le déclencheur"], [3589, "Faire le gros du travail avant eux"], [3641, "Le plus dur est déjà fait"], [3671, "Le double rôle d'une maison de disques"], [3768, "Le bond de chiffre d'affaires possible"], [3817, "Second rôle : ouvrir le réseau"], [3845, "Le poids des majors sur le streaming"], [3879, "Faciliter les featurings"], [3928, "Des banques et des amplificateurs"], [3958, "Quand ils veulent signer, ils ont besoin de vous"], [4002, "Quand une avance ne fait pas tanguer"], [4048, "Jusqu'où ils peuvent modifier un contrat"], [4100, "Négocier le taux digital à zéro"], [4153, "Un deal taillé sur mesure"], [4183, "La négociation est-elle enseignée ?"], [4247, "Un module dédié aux contrats"], [4280, "Certains interlocuteurs sont redoutables"], [4318, "Viser un deal gagnant-gagnant"], [4376, "Des concessions parfois regrettées"], [4405, "Les exploitations secondaires"], [4477, "Un titre repris lors d'un défilé"], [4519, "Négocier un fee en plus des droits"], [4564, "Un statut pour les improvisateurs ?"], [4687, "Récupérer ses droits sur ses improvisations"], [4740, "Le régime de compositeur improvisateur"], [4778, "Attention : ce n'est pas un statut fiscal"], [4912, "Acheter du matériel d'occasion"], [4936, "Jamais de fausse facture"], [4965, "La règle d'amortissement au-delà de 500 €"], [5013, "Faut-il commencer par des singles ?"], [5052, "Seul, on porte tout le risque"], [5096, "Le crédit d'impôt phonographique (CIPP)"], [5128, "Les aides exigent un EP ou un album"], [5154, "Les subventions demandent un projet"], [5218, "Un single n'est pas crédible pour les médias"], [5286, "La règle des cinq titres inédits"], [5319, "Un EP montre une continuité de carrière"], [5348, "Le parallèle avec un livre et ses chapitres"], [5401, "Juger un univers sur un seul single"], [5446, "Un objet physique donne de la crédibilité"], [5498, "Adapter les techniques comme en arts martiaux"], [5541, "Le crédit d'impôt, un an après la création"], [5566, "Créer son label le plus tôt possible"], [5626, "Le rétroplanning vaut aussi pour un single"], [5679, "L'énergie promo diffère selon le format"], [5744, "Varier les styles en singles"], [5774, "La phase laboratoire : tout essayer"], [5796, "Un projet médiatique exige de la cohérence"], [5818, "Les médias ont une ligne éditoriale"], [5880, "Changer de style fait tout perdre"], [5929, "Plusieurs styles : des pseudos différents ?"], [6003, "La cohérence entre plusieurs singles"], [6069, "Changer de langue, un virage sensible"], [6158, "Préparer un changement via le storytelling"], [6302, "Un virage sensible à maîtriser"], [6365, "Un EP avec d'anciens titres ?"], [6426, "S'enregistrer comme artiste-auteur"], [6513, "Un code d'activité parfois surprenant"], [6547, "Faut-il déclarer tous les cachets ?"], [6573, "Un cachet est un salaire à déclarer"], [6600, "Les cachets comptés sur 12 mois glissants"], [6675, "Convertir le public d'un concert"], [6726, "Des QR codes sur chaque place"], [6783, "Des visuels et QR codes sur scène"], [6855, "Un appel à l'action en plein concert"], [6899, "Faire streamer la salle en direct"], [6928, "Un pic de streams envoie un signal fort"], [6983, "Récupérer les coordonnées à l'entrée"], [7058, "Organiser un open mic"], [7115, "Organiser une release party"], [7140, "Le système de caution remboursable"], [7182, "Éviter le surbooking par la caution"], [7237, "Une offre irrésistible à la sortie"], [7278, "Un taux de conversion très élevé"], [7315, "Viser la captation, pas la marge"], [7346, "Faire des concerts privés"], [7383, "Vendre une fois le public conquis"], [7458, "Une offre digitale sans coût"], [7570, "Vendre sans donner l'impression d'acheter"], [7618, "Le disque, une grande carte de visite"], [7695, "Tout artiste sur scène doit être rémunéré"], [7752, "Des structures qui font jouer gratuitement"], [7790, "Le cadre non lucratif"], [7856, "L'amateur dans un show rémunéré"], [7886, "La convention avec une collectivité"], [7919, "Organiser soi-même son concert"], [7949, "Le cas de la musique de rue"], [7984, "Vendre une date en autoprod sur facture"], [8027, "Un flou laissé à l'appréciation du contrôleur"], [8077, "Dans le doute, déclarer chaque date"], [8173, "Musique de rue : difficile à contrôler"], [8286, "Le cas du reversement caritatif"], [8402, "Si l'un est payé, tous doivent l'être"], [8533, "Pourquoi les contrôles s'enchaînent"], [8585, "Une idée de seuil de rémunération débattue"], [8659, "Le risque pour l'intermittence et la retraite"], [8694, "Pas de pause : on termine plus tôt"], [8727, "Rendez-vous pour la deuxième partie"], [8760, "Des questions qui viennent du terrain"]];
+var CH2 = [[10, "Reprise de la session"], [42, "La liste des plateformes où créer un profil"], [67, "Les DSP, c'est quoi ?"], [106, "Les plateformes complémentaires"], [136, "Boomplay, un incontournable en Afrique"], [177, "Apple Music se répercute partout"], [223, "Un outil de gestion : à quoi ça sert ?"], [258, "Que devient le catalogue si on arrête ?"], [335, "La procédure d'arrêt et de transfert"], [392, "Le cas de la succession"], [481, "Une fiche contacts qui se met à jour partout"], [530, "Importer et recouper son catalogue"], [566, "Générer ses codes ISRC"], [627, "Les contrats générés automatiquement"], [681, "Modifier un contrat : trois niveaux"], [704, "Signature électronique horodatée"], [734, "Déposer ses œuvres aux organismes"], [756, "Une interconnexion avec les organismes"], [790, "Gérer la distribution digitale"], [856, "Protéger une œuvre avant de signer"], [911, "Booking et pactes de préférence"], [936, "Les différences entre les formules"], [978, "Créer son label à moindre coût"], [1006, "Résoudre les problèmes sur les plateformes"], [1041, "Contrôler les répartitions de droits"], [1072, "Déclarer ses programmes et ses dates"], [1166, "Un engagement au mois ou à l'année"], [1306, "Choisir les mandats que l'on confie"], [1339, "Migrer un catalogue existant"], [1379, "Le format DDEX, à connaître absolument"], [1445, "Négocier l'export DDEX au contrat"], [1506, "Un membre s'abonne en direct"], [1606, "Les logiciels de montage conseillés"], [1635, "Filmer son écran gratuitement"], [1672, "Entraîner une IA à monter ses shorts"], [1709, "Organiser ses publications sur un tableur"], [1778, "Ne pas payer pour du stockage inutile"], [1829, "Un contrat de distribution arrivé à terme"], [1855, "Les royalties dus après la fin du contrat"], [1899, "Transférer et demander un solde de tout compte"], [1935, "Rester ou partir selon son projet"], [1974, "Un distributeur qui facture chaque service"], [2012, "Comparer le coût d'un distributeur low cost"], [2044, "Éviter de tout changer d'un coup"], [2082, "Des services parfois surfacturés"], [2178, "Attaché de presse radio : rôle et coût"], [2220, "Un connecteur, pas une baguette magique"], [2268, "Deux cas seulement pour y recourir"], [2321, "Le coût moyen d'un attaché de presse"], [2349, "La radio fonctionne en pyramide"], [2429, "Les trois types d'attachés de presse"], [2517, "Le type « high level »"], [2590, "Le troisième type, plus éthique"], [2630, "Prendre une part du projet"], [2705, "Choisir un intermédiaire éthique"], [2743, "Ne recommander que des gens testés"], [3102, "Être honnête : les artistes paient quand même"], [3151, "Un intermédiaire honnête qui prévient du risque"], [3224, "Financer au modèle d'affaires"], [3293, "Payés au moyen, pas au résultat"], [3334, "Le vrai défaut : masquer le risque"], [3360, "Le piège du rendez-vous flatteur"], [3431, "Des relevés de diffusion falsifiés"], [3468, "Un titre jamais vraiment envoyé"], [3523, "Chaque intermédiaire a ses spécialités"], [3684, "Passer par une structure au début"], [3711, "La crédibilité d'un intermédiaire reconnu"], [3758, "Le cas de l'artiste local"], [3823, "Une radio locale ne change pas une carrière"], [3889, "Repérer les bons contacts via les playlists radio"], [3985, "Savoir si son titre passe en radio"], [4020, "Suivre n'importe quel titre"], [4062, "Ce que rapporte une diffusion radio"], [4148, "Le coût d'un envoi promo radio"], [4187, "Le titre doit être déjà sorti"], [4235, "Viser le jeudi pour l'envoi radio"], [4295, "L'exemple de l'exclusivité radio"], [4337, "Des stratégies réservées aux gros deals"], [4441, "Chanter en français, anglais ou espagnol ?"], [4483, "Les quotas ne manquent plus aujourd'hui"], [4555, "Le titre anglais, autrefois désavantagé"], [4598, "La tendance s'inverse"], [4625, "Des stars qui streament peu en France"], [4662, "Une fan base peut déloger un titre international"], [4757, "La langue n'a plus d'importance"], [4834, "Un public radio plutôt âgé"], [4857, "Tout repose sur la fan base"], [4881, "Dix ans pour la radio, deux ans pour un public"], [4935, "Avec un public, tout devient facile"], [4996, "Le parallèle avec le patrimoine invisible"], [5039, "Des artistes à succès qu'on ne voit pas"], [5061, "Une fan base massive mais invisible"], [5152, "Mesurer le succès à ce qui ne se voit pas"], [5199, "L'exemple d'une artiste qui a tout changé"], [5277, "Accepter que ça prenne du temps"], [5323, "Un parcours vécu deux fois"], [5394, "Un noyau dur qui achète à chaque sortie"], [5426, "Le même schéma au lancement de l'activité"], [5465, "Des débuts sans aucune vue"], [5526, "La première vente, après un an et demi"], [5552, "Être critiqué malgré les résultats"], [5593, "Un succès réel mais invisible"], [5631, "Le rejet systématique des débutants"], [5694, "Dix ans de l'ombre avant l'explosion"], [5731, "Vendre avant même de bloquer la date"], [5771, "Remplir une salle en un clic"], [5813, "Un concert privé vendu en quelques heures"], [5840, "450 places vendues sur une idée simple"], [5883, "Le pouvoir de la fan base"], [5934, "Les reprises pour renforcer une fan base"], [5996, "La légalité des reprises"], [6053, "Assumer « je ne suis pas un artiste à reprises »"], [6124, "La durée idéale d'un titre pour la radio"], [6153, "Un genre de niche qui change les règles"], [6232, "Des créneaux d'entretien individuel"], [6281, "La répartition des rôles dans l'équipe"], [6370, "Ce qui justifie une urgence réelle"], [6441, "Que proposer contre une adresse mail ?"], [6472, "Le produit dérivé en free plus shipping"], [6498, "Offrir un objet contre les coordonnées"], [6582, "Les frais d'envoi à la charge du fan"], [6632, "Désamorcer la réticence en vidéo"], [6719, "Dans tous les cas, on récupère le contact"], [6758, "Un objet qui laisse une trace visible"], [6800, "Un live privé ou un accès membre en échange"], [6842, "Comprendre ce qui intéresse son public"], [6872, "Le quiz pour capturer des emails"], [6951, "Nettoyer sa base des inactifs"], [7035, "Segmenter sa base grâce au quiz"], [7072, "Les repères d'un bon taux d'ouverture"], [7102, "Soigner la délivrabilité"], [7134, "Un futur membre pose ses questions"], [7297, "Un accompagnement à la carte"], [7336, "L'espace communautaire expliqué"], [7374, "Bâtir son réseau dans la communauté"], [7446, "Un suivi et un agenda d'étapes"], [7505, "Les perspectives face à l'IA"], [7564, "Vers la fin du 100 % IA"], [7597, "Rejouer en humain ce que l'IA a créé"], [7673, "Les droits des contenus générés par IA"], [7784, "Une fenêtre de tir sur la visibilité IA"], [7827, "La bascule des recherches vers l'IA"], [7870, "Contrôler sa narrative dès maintenant"], [7944, "Un rapprochement annoncé entre streaming et IA"], [7976, "Des comptes interconnectés : la playlist se lance"], [8002, "Les majors finiront par se positionner"], [8029, "L'inondation de playlists IA"], [8075, "Compter sur la régulation"], [8143, "Reconnaître et distinguer les contenus IA"], [8188, "Comment détecter l'IA, vraiment ?"], [8234, "Ce que les détecteurs savent faire"], [8268, "Les signatures laissées par certains outils"], [8329, "Reconnaître une voix générée par IA"], [8388, "Un directeur de label trompé par un artiste IA"], [8422, "Même les connaisseurs se font avoir"], [8449, "Il est trop tôt pour conclure"], [8496, "Clôture de la session"]];
+var frame1 = document.getElementById('vimeoPlayer1');
+var frame2 = document.getElementById('vimeoPlayer2');
+
+function fmt(s){ var m = Math.floor(s/60), x = s%60; return m + ':' + (x<10?'0':'') + x; }
+
+function seek(frame, sec){
+  if (!frame || !frame.contentWindow) return;
+  try {
+    frame.contentWindow.postMessage(JSON.stringify({method:'setCurrentTime', value: sec}), '*');
+    frame.contentWindow.postMessage(JSON.stringify({method:'play'}), '*');
+  } catch(e){}
+  var top = frame.getBoundingClientRect().top + window.pageYOffset - 20;
+  window.scrollTo({top: top < 0 ? 0 : top, behavior:'smooth'});
+}
+
+function buildList(hostId, arr, frame){
+  var host = document.getElementById(hostId);
+  if (!host) return;
+  arr.forEach(function(c){
+    var b = document.createElement('button');
+    var t = document.createElement('b'); t.textContent = fmt(c[0]);
+    var s = document.createElement('span'); s.textContent = c[1];
+    b.appendChild(t); b.appendChild(s);
+    b.addEventListener('click', function(){ seek(frame, c[0]); });
+    host.appendChild(b);
+  });
+}
+buildList('chlist1', CH1, frame1);
+buildList('chlist2', CH2, frame2);
+
+(function(){
+  document.querySelectorAll('section.chap').forEach(function(sec){
+    var p = sec.getAttribute('data-p') === '2' ? frame2 : frame1;
+    sec.querySelectorAll('.tc').forEach(function(el){
+      var parts = el.textContent.split(/(\d+:\d{2})/);
+      if (parts.length < 2) return;
+      el.textContent = '';
+      parts.forEach(function(seg){
+        if (/^\d+:\d{2}$/.test(seg)) {
+          var mm = seg.split(':');
+          var s = parseInt(mm[0],10)*60 + parseInt(mm[1],10);
+          var btn = document.createElement('button');
+          btn.className = 'seek'; btn.textContent = seg;
+          btn.addEventListener('click', function(){ seek(p, s); });
+          el.appendChild(btn);
+        } else { el.appendChild(document.createTextNode(seg)); }
+      });
+    });
+  });
+})();
+
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  document.getElementById('progress').style.width = p + '%';
+});
+
+document.querySelectorAll('.chk li').forEach(function(li){
+  li.addEventListener('click', function(){ li.classList.toggle('done'); });
+});
+
+(function(){
+  var total = document.querySelectorAll('.qz').length, answered = 0, good = 0;
+  document.querySelectorAll('.qz').forEach(function(qz){
+    var g = parseInt(qz.getAttribute('data-g'), 10);
+    var opts = qz.querySelectorAll('.opt');
+    var fb = qz.querySelector('.fb');
+    opts.forEach(function(opt, i){
+      opt.addEventListener('click', function(){
+        if (qz.classList.contains('answered')) return;
+        qz.classList.add('answered');
+        answered++;
+        if (i === g) { opt.classList.add('good'); good++; }
+        else { opt.classList.add('bad'); opts[g].classList.add('good'); }
+        fb.classList.add('show');
+        if (answered === total) {
+          var sc = document.getElementById('score');
+          sc.textContent = 'Score : ' + good + ' / ' + total + (good === total ? ' — parfait.' : ' — relisez les chapitres concernés.');
+          sc.classList.add('show');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

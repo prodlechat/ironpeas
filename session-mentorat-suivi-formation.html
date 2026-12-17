@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session de mentorat individuel — statut, fan base, carrière et transmission</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#6C3AED; --primary-dark:#4C1D95; --primary-light:#EDE9FE;
+  --accent:#F59E0B; --accent-light:#FEF3C7;
+  --success:#10B981; --success-light:#D1FAE5;
+  --danger:#EF4444; --danger-light:#FEE2E2;
+  --info:#3B82F6; --info-light:#DBEAFE;
+  --ink:#1A1523; --muted:#5B5670; --line:#E7E4EF; --bg:#FAF9FC; --card:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(108,58,237,.12);z-index:999}
+#progress{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .1s linear}
+.wrap{max-width:940px;margin:0 auto;padding-inline:20px}
+
+.hero{background:linear-gradient(140deg,#3B1D80 0%,#6C3AED 55%,#8B5CF6 100%);color:#fff;padding-block:60px 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{content:"";position:absolute;left:-60px;bottom:-120px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.05)}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:700;margin-bottom:14px;position:relative;z-index:2}
+.hero .sub{font-size:17px;opacity:.92;max-width:690px;position:relative;z-index:2}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:2}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:10px;font-size:13.5px;font-weight:500}
+
+/* LECTEUR */
+.player-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:-32px;position:relative;z-index:6;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.vid{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chx{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#FBFAFE}
+.chx summary{cursor:pointer;padding:12px 16px;font-weight:650;font-size:14.5px;color:var(--primary-dark);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chx summary::-webkit-details-marker{display:none}
+.chx summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+.chx[open] summary::before{content:"▾ "}
+.chx summary em{font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}
+.chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:2px;max-height:330px;overflow-y:auto;padding:0 10px 12px}
+.chlist button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;line-height:1.45;transition:background .12s}
+.chlist button:hover{background:var(--primary-light);color:var(--primary-dark)}
+.chlist b{flex-shrink:0;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;min-width:54px}
+button.seek{background:var(--primary-light);border:1px solid #DDD3FA;color:var(--primary-dark);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;cursor:pointer;font-variant-numeric:tabular-nums;transition:all .12s}
+button.seek:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.player-wrap + .toc{margin-top:26px}
+
+.toc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:-32px;position:relative;z-index:5;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.toc h2{font-family:'Space Grotesk',sans-serif;font-size:18px;margin-bottom:16px;color:var(--primary-dark)}
+.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+.toc li{counter-increment:toc}
+.toc a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;font-size:14.5px;transition:background .15s}
+.toc a:hover{background:var(--primary-light);color:var(--primary-dark)}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--primary);font-size:13px;flex-shrink:0;padding-top:1px}
+
+section.chap{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+section.chap>.bar{height:5px;background:var(--primary)}
+.chap[data-c="a"]>.bar{background:var(--accent)} .chap[data-c="g"]>.bar{background:var(--success)}
+.chap[data-c="b"]>.bar{background:var(--info)} .chap[data-c="r"]>.bar{background:var(--danger)}
+.chead{padding:26px 28px 0;display:flex;gap:14px;align-items:center}
+.cnum{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.chap[data-c="a"] .cnum{background:var(--accent-light);color:#92400E}
+.chap[data-c="g"] .cnum{background:var(--success-light);color:#065F46}
+.chap[data-c="b"] .cnum{background:var(--info-light);color:#1E40AF}
+.chap[data-c="r"] .cnum{background:var(--danger-light);color:#991B1B}
+.chead h2{font-family:'Space Grotesk',sans-serif;font-size:22px;line-height:1.25;font-weight:700}
+.tc{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-top:3px}
+.cbody{padding:18px 28px 28px}
+.cbody p{margin-bottom:14px}
+.cbody h3{font-family:'Space Grotesk',sans-serif;font-size:16.5px;margin:22px 0 10px;color:var(--primary-dark)}
+.cbody ul,.cbody ol{margin:0 0 14px 20px}
+.cbody li{margin-bottom:7px}
+strong{font-weight:650;color:#2D2540}
+em.q{font-style:italic;color:#413655}
+
+.box{border-radius:12px;padding:16px 18px;margin:18px 0;border-left:4px solid;font-size:15px}
+.box .bt{display:block;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child{margin-bottom:0}
+.b-key{background:var(--primary-light);border-color:var(--primary)} .b-key .bt{color:var(--primary-dark)}
+.b-warn{background:var(--accent-light);border-color:var(--accent)} .b-warn .bt{color:#92400E}
+.b-tip{background:var(--success-light);border-color:var(--success)} .b-tip .bt{color:#065F46}
+.b-info{background:var(--info-light);border-color:var(--info)} .b-info .bt{color:#1E40AF}
+.b-danger{background:var(--danger-light);border-color:var(--danger)} .b-danger .bt{color:#991B1B}
+
+.tbl{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+thead th{background:var(--primary);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13.5px}
+tbody td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#FBFAFE}
+
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.pc>div{border-radius:12px;padding:16px 18px;font-size:14.5px}
+.pc .ok{background:var(--success-light);border:1px solid #A7F3D0}
+.pc .ko{background:var(--danger-light);border:1px solid #FECACA}
+.pc h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.pc .ok h4{color:#065F46} .pc .ko h4{color:#991B1B}
+.pc ul{margin:0 0 0 18px} .pc li{margin-bottom:5px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.card{background:#FBFAFE;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:6px;color:var(--primary-dark)}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.stat h4{font-size:22px;font-family:'Space Grotesk',sans-serif}
+
+.tl{list-style:none;margin:18px 0;padding-left:26px;border-left:2px dashed var(--line)}
+.tl li{position:relative;margin-bottom:16px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 2px var(--primary-light)}
+.tl b{display:block;font-family:'Space Grotesk',sans-serif;color:var(--primary-dark)}
+
+details{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#FBFAFE}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;color:var(--primary-dark);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+details[open] summary::before{content:"▾ "}
+details .dc{padding:0 18px 16px;font-size:14.5px}
+
+.pull{margin:22px 0;padding:20px 24px;border-radius:14px;background:linear-gradient(120deg,#2D1B69,#4C1D95);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.45;font-weight:600}
+.pull span{display:block;margin-top:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;opacity:.7;letter-spacing:.03em}
+
+.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+.faq>.bar{height:5px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.faqhead{padding:26px 28px 0}
+.faqhead h2{font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--primary-dark)}
+.faqhead p{color:var(--muted);font-size:15px;margin-top:4px}
+.faqbody{padding:18px 28px 28px}
+.faqcat{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.faqcat:first-child{margin-top:6px}
+.qa{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:#FDFCFF}
+.qa .q{background:linear-gradient(90deg,var(--primary-light),#F6F3FF);padding:13px 18px;font-weight:650;color:var(--primary-dark);font-size:15.5px;display:flex;gap:10px}
+.qa .q span{flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.qa .a{padding:15px 18px;font-size:15px}
+.qa .a p{margin-bottom:10px} .qa .a p:last-child{margin-bottom:0}
+
+.plan{background:linear-gradient(140deg,#0F172A,#1E1B4B);color:#fff;border-radius:18px;padding:30px 28px;margin-top:26px}
+.plan h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:8px}
+.plan>p{opacity:.8;margin-bottom:20px;font-size:15px}
+.phase{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:22px 0 10px}
+.phase:first-of-type{margin-top:0}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:11px;margin-bottom:9px;font-size:15px;cursor:pointer;transition:background .15s}
+.chk li:hover{background:rgba(255,255,255,.09)}
+.chk .bx{flex-shrink:0;width:20px;height:20px;border:2px solid rgba(255,255,255,.4);border-radius:6px;margin-top:3px;display:grid;place-items:center;font-size:13px;font-weight:700;color:transparent}
+.chk li.done .bx{background:var(--success);border-color:var(--success);color:#fff}
+.chk li.done .tx{opacity:.5;text-decoration:line-through}
+.chk .tx b{display:block;font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;margin-top:26px}
+.quiz h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:6px;color:var(--primary-dark)}
+.quiz>p{color:var(--muted);margin-bottom:22px;font-size:15px}
+.qz{margin-bottom:24px;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+.qz:last-of-type{border-bottom:none}
+.qz .qt{font-weight:650;margin-bottom:12px;font-size:15.5px}
+.opt{display:block;width:100%;text-align:left;background:#FBFAFE;border:1.5px solid var(--line);border-radius:10px;padding:11px 15px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:14.5px;color:var(--ink);transition:all .15s}
+.opt:hover{border-color:var(--primary);background:var(--primary-light)}
+.opt.good{background:var(--success-light);border-color:var(--success);font-weight:600}
+.opt.bad{background:var(--danger-light);border-color:var(--danger)}
+.fb{display:none;margin-top:10px;padding:12px 15px;border-radius:10px;font-size:14.5px;background:var(--info-light);border-left:4px solid var(--info)}
+.fb.show{display:block}
+.score{margin-top:20px;padding:16px;border-radius:12px;background:var(--primary-light);text-align:center;font-weight:650;color:var(--primary-dark);display:none}
+.score.show{display:block}
+
+footer{text-align:center;padding-block:40px 50px;color:var(--muted);font-size:14px}
+footer b{color:var(--primary-dark);font-family:'Space Grotesk',sans-serif}
+
+@media(max-width:640px){
+  .pc{grid-template-columns:1fr}
+  .chead,.faqhead{padding:22px 18px 0} .cbody,.faqbody{padding:16px 18px 22px}
+  .toc{padding:22px 18px} .plan,.quiz{padding:24px 18px}
+  .hero h1{font-size:27px} .pull{font-size:17px;padding:18px}
+  .player-wrap{padding:14px} .chlist{grid-template-columns:1fr;max-height:280px}
+}
+@media print{
+  .progress-wrap{display:none} body{background:#fff}
+  section.chap,.toc,.quiz,.faq{box-shadow:none;break-inside:avoid}
+  .opt{display:none}
+  .vid{display:none} .player-wrap{box-shadow:none;margin-top:20px}
+  .chlist{max-height:none;overflow:visible} .chlist button{padding:3px 0}
+  button.seek{background:none;border:0;padding:0;color:var(--primary-dark)}
+}
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div id="progress"></div></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">Session de mentorat individuel · suivi de formation</div>
+    <h1>De la stratégie<br>à la carrière d'artiste</h1>
+    <p class="sub">Un entretien individuel de suivi, en questions-réponses libres. On y déroule le concret pour un auteur-compositeur qui veut vivre de sa musique : bien choisir son statut (artiste-auteur, société) et sa fiscalité, construire une fan base vraiment engagée plutôt que des abonnés passifs, transformer une audience en liste et en campagnes pub, comprendre l'intermittence sans tomber dans ses pièges, arbitrer entre garder un compte Instagram ou le reconstruire, vendre du physique (vinyle, CD) en objet rare, se différencier par le contenu, recréer du lien entre artistes, sécuriser ses vidéos, s'organiser enfin, puis transmettre à son tour.</p>
+    <div class="meta">
+      <span>⏱ 57 min</span>
+      <span>🎙 Producteur à Succès</span>
+      <span>👤 Entretien individuel</span>
+      <span>📌 139 chapitres</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="player-wrap">
+  <div class="vid">
+    <iframe id="vimeoPlayer"
+      src="https://player.vimeo.com/video/1255169555?h=a3ea2ffac4"
+      title="Session de mentorat individuel — suivi de formation"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <details class="chx" id="chx">
+    <summary><span>Les 139 chapitres de la session</span><em>Cliquez un chapitre pour y aller</em></summary>
+    <div class="chlist" id="chlist"></div>
+  </details>
+</div>
+
+<nav class="toc">
+  <h2>Au programme</h2>
+  <ol>
+    <li><a href="#s1">Comment lire ce support</a></li>
+    <li><a href="#s2">Bien choisir son statut juridique</a></li>
+    <li><a href="#s3">Fiscalité : 2035, BNC réel et TVA</a></li>
+    <li><a href="#s4">Stratégie de contenu et formats</a></li>
+    <li><a href="#s5">Construire une fan base engagée</a></li>
+    <li><a href="#s6">Des contacts aux campagnes publicitaires</a></li>
+    <li><a href="#s7">Intermittence et diversification des revenus</a></li>
+    <li><a href="#s8">Communauté de formation et entraide</a></li>
+    <li><a href="#s9">Instagram : preuve sociale et reconstruction</a></li>
+    <li><a href="#s10">Vendre en physique : vinyle, CD, exclusivité</a></li>
+    <li><a href="#s11">Se différencier et recréer du lien</a></li>
+    <li><a href="#s12">S'organiser, sécuriser et transmettre</a></li>
+  </ol>
+</nav>
+
+<section class="chap" id="s1" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">1</div><div><h2>Comment lire ce support</h2><div class="tc">00:00 — 01:58</div></div></div>
+  <div class="cbody">
+    <p>Cette session est un <b>entretien individuel de suivi</b>, en questions-réponses totalement libres : le temps est réservé à l'artiste pour avancer sur son projet et lever ses blocages.</p>
+    <div class="box b-info">
+      <span class="bt">Ce que ce support ne contient pas</span>
+      <p>Le participant n'est pas nommé, et les passages strictement personnels ont été écartés. Les montants, règles et délais cités (statuts, SACEM, TVA, intermittence) sont des <b>repères donnés à l'oral</b> : chaque cas se vérifie auprès de l'organisme concerné ou d'un professionnel (expert-comptable, juriste).</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s2" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">2</div><div><h2>Bien choisir son statut juridique</h2><div class="tc">01:58 — 03:56</div></div></div>
+  <div class="cbody">
+    <p>Première grande question : faut-il monter une société (SASU, SARL) ou rester en nom propre ? La réponse dépend de la maturité du projet.</p>
+    <div class="box b-key">
+      <span class="bt">Une société, c'est fait pour rester</span>
+      <p>Monter une société engendre des <b>coûts récurrents</b>, et la moindre modification coûte aussi. Tant qu'on n'a pas un <b>modèle d'affaires stable et prédictible</b>, ce n'est pas forcément la meilleure option. La société viendra plus tard, quand les revenus seront réguliers.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Le statut d'artiste-auteur d'abord</span>
+      <p>Pour un auteur-compositeur qui démarre, le <b>statut d'artiste-auteur</b> est souvent le plus adapté. Il permet de déclarer ses revenus de création sans la lourdeur d'une société, en restant concentré sur l'essentiel : produire.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s3" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">3</div><div><h2>Fiscalité : 2035, BNC réel et TVA</h2><div class="tc">03:56 — 05:33</div></div></div>
+  <div class="cbody">
+    <p>Dans le détail du statut artiste-auteur, quelques choix techniques changent beaucoup de choses.</p>
+    <div class="box b-key">
+      <span class="bt">Partir sur une déclaration contrôlée (2035)</span>
+      <p>La <b>déclaration 2035</b>, en BNC au réel, permet de <b>déduire ses frais réels</b> — utile dès qu'on a des dépenses (matériel, prestations). Elle permet aussi de <b>lisser ses revenus</b> sur plusieurs années, ce qui est particulièrement optimal pour une activité irrégulière comme la musique.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Surveiller le plafond de TVA</span>
+      <p>Attention : il existe des <b>plafonds de franchise de TVA</b> (non-assujettissement). On peut les atteindre assez vite. Mais ce jour-là est aussi celui où l'activité devient confortable — et il n'est alors pas compliqué de <b>basculer en société</b>. Le plafond n'est donc pas un mur, mais un signal.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Avec ou sans numéro</span>
+      <p>Le statut peut se prendre de deux façons ; demander le <b>numéro</b> est généralement recommandé. Si l'on a beaucoup de dépenses, se rapprocher d'un expert-comptable ou tenir soi-même une compta propre reste la bonne hygiène.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s4" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">4</div><div><h2>Stratégie de contenu et formats</h2><div class="tc">05:33 — 09:12</div></div></div>
+  <div class="cbody">
+    <p>L'artiste a déjà une chaîne où il parle de musique sur des <b>formats longs très personnels</b>, qui marchent bien et génèrent beaucoup d'engagement. Faut-il changer ?</p>
+    <div class="box b-key">
+      <span class="bt">Ne pas casser ce qui attire la bonne cible</span>
+      <p>Un contenu <b>très personnel</b>, qui peut sembler « de niche » pour le grand public, est au contraire excellent : il <b>filtre</b> et attire précisément les gens susceptibles d'aimer votre musique. On ne changerait de format que si le contenu était très mainstream et tiède, sans accroche. Ici, ça attire la bonne cible : on garde.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Mesurer avant de trancher</span>
+      <p>Pour savoir si un changement a de l'impact, <b>alterner les formats</b> et observer. Par exemple, sur trois vidéos, en consacrer une à son projet musical avec un <b>appel à l'action clair et toujours identique</b>.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">La monétisation n'est pas le sujet du début</span>
+      <p>Une chaîne rapporte très peu au lancement. Il ne faut <b>pas compter sur la monétisation</b> comme source de revenus au début : elle est un bonus, pas un objectif.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s5" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">5</div><div><h2>Construire une fan base engagée</h2><div class="tc">09:12 — 13:05</div></div></div>
+  <div class="cbody">
+    <p>Le cœur de la session : transformer une audience qui commente en une <b>vraie fan base</b> activable.</p>
+    <div class="box b-key">
+      <span class="bt">Recruter un « groupe d'écoute » d'élite</span>
+      <p>Lancez un appel à l'action simple : « Je cherche quelques personnes qui ont de <b>vraies oreilles</b>, à qui je ferai écouter mes titres en exclusivité. En échange, j'attends un <b>retour constructif</b> : m'aider à améliorer les morceaux ou à choisir les bons titres. » On leur vend l'idée de devenir vos <b>premiers adeptes</b> — ceux dont la culture musicale est proche de la vôtre.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Liste de diffusion, pas groupe</span>
+      <p>Collectez les volontaires via un <b>numéro WhatsApp</b> et créez une <b>liste de diffusion</b> (pas un groupe). Différence clé : dans un groupe, tout le monde voit tout ; dans une liste, vous écrivez <b>en direct et en individuel</b> à chacun, même si vous touchez 100 personnes d'un coup.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Une fan base change tout</span>
+      <p>Quand des centaines de personnes entrent dans ce schéma, l'argent n'est plus le premier problème : sur 1000 fans, un crowdfunding peut réunir en moyenne 300 contributeurs. Et cette base vous donne aussi vos <b>indications de marché</b> : sollicitez-la pour vos prochains contenus. Tester ainsi révèle vite si ce que vous faites est bon.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s6" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">6</div><div><h2>Des contacts aux campagnes publicitaires</h2><div class="tc">13:05 — 14:40</div></div></div>
+  <div class="cbody">
+    <p>Deuxième effet, décisif, d'une base construite à la main : elle devient un <b>actif publicitaire</b>.</p>
+    <div class="box b-key">
+      <span class="bt">Importer ses listes et créer des audiences similaires</span>
+      <p>Sur Meta (Facebook, Instagram) et Google, on peut <b>importer une liste de contacts</b> et générer des <b>audiences similaires</b> (lookalike). Rien de plus « clean » qu'une base construite à la main, par des gens qui ont choisi de venir et montré leur valeur dans leurs interactions.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Qualité avant quantité</span>
+      <p>Ceux qui ne répondent jamais, on les écarte — ce n'est pas grave d'en avoir moins. Donner <b>300 contacts bien qualifiés</b> à une régie publicitaire est redoutablement efficace en ciblage.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s7" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">7</div><div><h2>Intermittence et diversification des revenus</h2><div class="tc">14:40 — 17:17</div></div></div>
+  <div class="cbody">
+    <p>L'artiste envisage de revenir sur scène et de découvrir l'intermittence du spectacle.</p>
+    <div class="box b-key">
+      <span class="bt">Un statut qui dépanne — à ne pas subir</span>
+      <p>L'intermittence <b>dépanne bien</b> et crée une sécurité. Le piège : <b>y rester trop longtemps</b>. Certains y passent des décennies, ne savent plus rien faire par eux-mêmes, et paniquent le jour où ils ne renouvellent pas. Elle ne protège pas non plus contre un aléa (une blessure qui empêche de jouer).</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">La vraie règle : diversifier</span>
+      <p>Faire cinq à huit ans dans ce statut n'a rien d'absurde si l'on <b>diversifie ses revenus</b> en parallèle. Travailler seul, en revanche, fait perdre du temps : s'entourer de musiciens pour composer et jouer accélère tout.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s8" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">8</div><div><h2>Communauté de formation et entraide</h2><div class="tc">17:17 — 19:00</div></div></div>
+  <div class="cbody">
+    <p>Constat partagé : dans l'espace communautaire d'une formation, l'activité publique est faible — beaucoup d'échanges se font en privé.</p>
+    <div class="box b-key">
+      <span class="bt">S'approprier l'espace et oser le public</span>
+      <p>Il y a tellement à apprendre les uns des autres : plus d'échanges publics feraient naître des <b>collaborations</b>. L'idée de prendre la parole pour inciter la communauté à sortir de sa réserve est encouragée — quitte à proposer des rendez-vous informels.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Suivre une formation dense</span>
+      <p>Sur des vidéos longues, s'appuyer sur les <b>fiches de cours</b> (qui vont à l'essentiel) et sur une synthèse par IA aide à extraire les bonnes infos et à gagner du temps — un complément aux vidéos, pas un remplacement.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s9" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">9</div><div><h2>Instagram : preuve sociale et reconstruction</h2><div class="tc">19:00 — 24:00</div></div></div>
+  <div class="cbody">
+    <p>Problème classique : un compte à forte audience mais <b>mal ciblée</b> (bâtie sur une nostalgie qui n'écoute pas votre musique). Faut-il repartir à zéro ?</p>
+    <div class="box b-key">
+      <span class="bt">Option 1 — garder le compte pour la preuve sociale</span>
+      <p>On garde le compte (l'audience fait une différence de crédibilité), mais on <b>retravaille la bio, la présentation et l'image</b> pour que votre univers soit clair et que ceux qui n'accrochent pas partent d'eux-mêmes. On reconstruit à partir de là. <b>Mesurez votre reach</b> avec une story : le nombre de vues donne un standard réaliste.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Option 2 — un second compte 100 % ciblé</span>
+      <p>Garder l'ancien pour autre chose et créer un <b>nouveau compte</b> où 100 % des profils sont engagés dans la bonne direction, puis basculer les intéressés vers lui. Peu importe d'avoir des abonnés inactifs ; ce qui nuit, c'est une masse qui <b>dévalorise</b> vos posts (vue de 2 secondes, « ne plus voir »).</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Les abonnés ne suffisent pas pour les aides</span>
+      <p>Une communauté engagée rassure, mais <b>ce n'est pas le premier critère</b> d'attribution d'aides. Les interlocuteurs préfèrent un artiste accompagné par un <b>éditeur, une structure et un tourneur</b> qui vend des dates. Pire : beaucoup d'abonnés avec très peu de likes donne une impression de « faux ».</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s10" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">10</div><div><h2>Vendre en physique : vinyle, CD, exclusivité</h2><div class="tc">27:00 — 32:30</div></div></div>
+  <div class="cbody">
+    <p>Le disque crée un <b>autre rapport à la musique</b> que le streaming, et devient un objet qu'on offre.</p>
+    <div class="box b-key">
+      <span class="bt">Tester la qualité avant de presser</span>
+      <p>Des usines savent faire un <b>vinyle à l'unité</b> en test. Demandez un <b>devis pour 1000</b> et un <b>échantillon</b> pour vérifier la qualité. Souvent, presser 1000 coûte moins cher au total que 500 : si vous êtes sûr d'en vendre 500, mieux vaut en prendre 1000 — le stock s'écoule sur la durée (dates, promos, crowdfunding).</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Vendre d'anciens titres comme une exclu</span>
+      <p>Pour ressortir d'anciens titres : ne les mettez <b>pas tout de suite</b> sur les plateformes. Vendez-les comme une <b>exclu physique rare</b> (« tirage limité, un seul endroit pour l'avoir »). C'est une manière pour le fan de vous soutenir et de s'approprier quelque chose de rare — et seule une vraie fan base achète ce type de réédition.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s11" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">11</div><div><h2>Se différencier et recréer du lien</h2><div class="tc">32:30 — 44:00</div></div></div>
+  <div class="cbody">
+    <p>Ce qui manque le plus souvent : un <b>univers</b> et une <b>différenciation</b>. Une piste puissante tient en un mot — le lien.</p>
+    <div class="box b-key">
+      <span class="bt">Un format chronique / interview d'artistes</span>
+      <p>Mettre en lumière des <b>sorties récentes</b>, même d'artistes peu visibles, en format interview ou chronique de fond. Fait <b>par un artiste</b>, l'échange est bien plus authentique que les interviews purement marketing. Des créateurs qui présentaient chaque semaine de nouveaux artistes — ou décortiquaient des productions — ont fédéré une audience de pairs qui les a massivement soutenus le jour de leur propre sortie.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Aller vers les gens, sans parasiter</span>
+      <p>Le lien entre artistes s'est brisé avec la digitalisation ; aujourd'hui chacun reste dans son coin. La bonne démarche : <b>aller vers les gens naturellement</b> (un échange en commentaire, puis un message privé), jamais le « écoute mon single » qui saoule et ne donne pas envie. Recréer de la <b>solidarité</b> entre artistes, c'est un vrai besoin — et un levier.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s12" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">12</div><div><h2>S'organiser, sécuriser et transmettre</h2><div class="tc">44:00 — 57:00</div></div></div>
+  <div class="cbody">
+    <p>Dernier bloc : la méthode personnelle, la sécurité des contenus, et la suite du parcours.</p>
+    <div class="box b-key">
+      <span class="bt">La méthode qui débloque tout</span>
+      <p>Pour passer de « désorganisé » à productif : <b>objectiver</b>. Lister tout ce qu'il y a à faire, le <b>structurer</b>, le <b>prioriser</b>, et faire <b>une action chaque soir</b>. Relier chaque étape à l'objectif final suffit souvent à se mettre en mouvement. Au départ, l'essentiel est de <b>créer la matière première</b> et de déléguer l'administratif (ex. inscription SACEM) ; on reprendra la main pour optimiser plus tard.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Sécuriser ses vidéos</span>
+      <p>Quand on est exposé, le vol de contenu est un risque réel — et le pire, c'est de ne pas le voir. Bonne pratique : des liens <b>hashés</b> (avec clé) plutôt que de simples liens d'intégration faciles à récupérer. Sans la clé, la vidéo reste inaccessible. L'hébergeur propose en général cette sécurité dans son offre payante.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Se certifier, puis transmettre</span>
+      <p>La fin de formation mène à un <b>examen de certification</b> (une formalité bien préparée, avec un support personnalisable). Au-delà, un chemin se dessine : devenir <b>formateur</b> à son tour, intervenir en centre, et fonctionner en réseau de confiance (apporter les clients, un partenaire évalué délivre, partage équitable). La règle d'or : rester « clean » sur sa propre communication, car les abonnés ne font pas tout — et il n'existe pas de formule magique.</p>
+    </div>
+  </div>
+</section>
+
+<section class="plan">
+  <h2>🎯 Votre plan d'action</h2>
+  <p class="plan-intro">Cochez au fur et à mesure. Les actions sont rangées par ordre logique.</p>
+  <div class="phase">
+    <h3>Statut &amp; fondations</h3>
+    <ul class="chk">
+      <li>Clarifier mon statut : artiste-auteur avant de monter une société</li>
+      <li>Opter pour la déclaration contrôlée (2035, BNC réel) pour déduire mes frais</li>
+      <li>Repérer le plafond de TVA et anticiper la bascule en société le jour venu</li>
+      <li>Déléguer l'administratif (ex. inscription SACEM) pour me concentrer sur la musique</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <h3>Audience &amp; fan base</h3>
+    <ul class="chk">
+      <li>Garder mes formats personnels qui attirent la bonne cible</li>
+      <li>Lancer un appel à l'action pour recruter un groupe d'écoute d'élite</li>
+      <li>Créer une liste de diffusion WhatsApp (pas un groupe)</li>
+      <li>Solliciter cette base pour mes idées de contenus et mes choix de titres</li>
+      <li>Importer mes contacts dans Meta/Google et créer des audiences similaires</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <h3>Instagram &amp; image</h3>
+    <ul class="chk">
+      <li>Mesurer mon reach réel avec une story</li>
+      <li>Retravailler bio, présentation et univers pour clarifier qui je suis</li>
+      <li>Décider : garder le compte (preuve sociale) ou ouvrir un compte 100 % ciblé</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <h3>Produits &amp; différenciation</h3>
+    <ul class="chk">
+      <li>Demander un devis + échantillon à une usine de pressage avant de presser</li>
+      <li>Sortir d'anciens titres en exclu physique rare avant le streaming</li>
+      <li>Tester un format chronique / interview pour me différencier</li>
+      <li>Aller vers les autres artistes naturellement, recréer du lien</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <h3>Méthode &amp; suite</h3>
+    <ul class="chk">
+      <li>Lister, structurer, prioriser et faire une action chaque soir</li>
+      <li>Sécuriser mes vidéos avec des liens hashés (offre payante de l'hébergeur)</li>
+      <li>Préparer la certification, puis envisager de transmettre à mon tour</li>
+    </ul>
+  </div>
+</section>
+
+
+<div class="faq">
+  <div class="bar"></div>
+  <div class="faqhead">
+    <h2>Questions / Réponses</h2>
+    <p>Les points traités pendant l'entretien, regroupés par thème — généralisés, sans noms propres.</p>
+  </div>
+  <div class="faqbody">
+
+    <div class="faqcat">Statut et fiscalité</div>
+    <div class="qa"><div class="q"><span>Q1.</span>Société ou nom propre pour démarrer ?</div><div class="a"><p>Tant que le modèle n'est pas <strong>stable et prédictible</strong>, on évite la société : coûts récurrents, chaque modification coûte. On commence en <strong>artiste-auteur</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q2.</span>Pourquoi la déclaration 2035 ?</div><div class="a"><p>En <strong>BNC au réel</strong>, elle permet de <strong>déduire ses frais réels</strong> et de <strong>lisser ses revenus</strong> sur plusieurs années — idéal pour une activité irrégulière.</p></div></div>
+    <div class="qa"><div class="q"><span>Q3.</span>Le plafond de TVA est-il un problème ?</div><div class="a"><p>Non : l'atteindre signifie que l'activité devient confortable. Ce jour-là, on <strong>bascule en société</strong> sans difficulté. C'est un signal, pas un mur.</p></div></div>
+
+    <div class="faqcat">Contenu et formats</div>
+    <div class="qa"><div class="q"><span>Q4.</span>Faut-il changer un format très personnel ?</div><div class="a"><p>Non s'il attire la <strong>bonne cible</strong>. Un contenu « de niche » filtre les bons profils. On changerait seulement un contenu mainstream et tiède.</p></div></div>
+    <div class="qa"><div class="q"><span>Q5.</span>Comment savoir si un changement marche ?</div><div class="a"><p>En <strong>alternant les formats</strong> et en mesurant. Ex. : une vidéo sur trois dédiée au projet, avec un appel à l'action clair et toujours identique.</p></div></div>
+    <div class="qa"><div class="q"><span>Q6.</span>Peut-on compter sur la monétisation au début ?</div><div class="a"><p>Non. Une chaîne rapporte très peu au lancement : c'est un <strong>bonus</strong>, pas une source de revenus.</p></div></div>
+
+    <div class="faqcat">Fan base</div>
+    <div class="qa"><div class="q"><span>Q7.</span>Comment transformer une audience en fan base ?</div><div class="a"><p>Recruter un <strong>groupe d'écoute d'élite</strong> : écoute en exclu contre un retour constructif. On en fait ses <strong>premiers adeptes</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q8.</span>Groupe ou liste de diffusion WhatsApp ?</div><div class="a"><p><strong>Liste</strong>. Dans un groupe, tout le monde voit tout ; en liste, vous écrivez <strong>en direct et en individuel</strong> à chacun, même à grande échelle.</p></div></div>
+    <div class="qa"><div class="q"><span>Q9.</span>À quoi sert concrètement une fan base ?</div><div class="a"><p>À lancer un <strong>crowdfunding</strong> (sur 1000 fans, ~300 contributeurs), à obtenir ses <strong>indications de marché</strong>, et à tester vite la qualité de ce qu'on fait.</p></div></div>
+
+    <div class="faqcat">Publicité</div>
+    <div class="qa"><div class="q"><span>Q10.</span>Que faire de sa liste de contacts en pub ?</div><div class="a"><p>L'<strong>importer</strong> dans Meta et Google pour créer des <strong>audiences similaires</strong>. Une base construite à la main est la plus « clean » qui soit.</p></div></div>
+    <div class="qa"><div class="q"><span>Q11.</span>Faut-il privilégier le volume ?</div><div class="a"><p>Non, la <strong>qualité</strong> : écarter les inactifs. 300 contacts bien qualifiés suffisent pour un ciblage redoutable.</p></div></div>
+
+    <div class="faqcat">Intermittence</div>
+    <div class="qa"><div class="q"><span>Q12.</span>L'intermittence, bonne idée ?</div><div class="a"><p>Elle <strong>dépanne</strong> et crée une sécurité. Le piège : y rester trop longtemps et ne plus savoir faire autrement. Faire 5 à 8 ans n'a rien d'absurde.</p></div></div>
+    <div class="qa"><div class="q"><span>Q13.</span>La vraie règle de fond ?</div><div class="a"><p><strong>Diversifier ses revenus</strong>. Et ne pas tout faire seul : s'entourer de musiciens accélère la création.</p></div></div>
+
+    <div class="faqcat">Instagram et crédibilité</div>
+    <div class="qa"><div class="q"><span>Q14.</span>Garder un compte mal ciblé ou repartir ?</div><div class="a"><p>Option 1 : le <strong>garder</strong> pour la preuve sociale, retravailler bio/image, reconstruire. Option 2 : ouvrir un <strong>second compte 100 % ciblé</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q15.</span>Comment mesurer son vrai reach ?</div><div class="a"><p>Publier une <strong>story</strong> et regarder le nombre de vues : cela donne un standard réaliste du nombre d'abonnés réellement actifs.</p></div></div>
+    <div class="qa"><div class="q"><span>Q16.</span>Beaucoup d'abonnés suffisent pour des aides ?</div><div class="a"><p>Non. Comptent davantage un <strong>éditeur, une structure et un tourneur</strong>. Beaucoup d'abonnés + peu de likes paraît « faux ».</p></div></div>
+
+    <div class="faqcat">Physique et différenciation</div>
+    <div class="qa"><div class="q"><span>Q17.</span>Comment lancer un vinyle sans se tromper ?</div><div class="a"><p>Demander un <strong>devis pour 1000</strong> et un <strong>échantillon</strong>. Presser 1000 coûte souvent moins cher au total que 500 ; le stock s'écoule sur la durée.</p></div></div>
+    <div class="qa"><div class="q"><span>Q18.</span>Comment ressortir d'anciens titres ?</div><div class="a"><p>En <strong>exclu physique rare</strong>, pas tout de suite sur le streaming : « tirage limité, un seul endroit pour l'avoir ». Seule une fan base achète ça.</p></div></div>
+    <div class="qa"><div class="q"><span>Q19.</span>Comment se différencier par le contenu ?</div><div class="a"><p>Un format <strong>chronique / interview</strong> d'artistes, fait par un artiste : plus authentique, il fédère une audience de pairs qui soutient ensuite vos sorties.</p></div></div>
+
+    <div class="faqcat">Méthode et sécurité</div>
+    <div class="qa"><div class="q"><span>Q20.</span>Comment sécuriser ses vidéos ?</div><div class="a"><p>Avec des liens <strong>hashés</strong> (avec clé) plutôt que des liens d'intégration faciles à récupérer : sans la clé, la vidéo est inaccessible. Option généralement payante chez l'hébergeur.</p></div></div>
+
+  </div>
+</div>
+
+<div class="quiz">
+  <h2>Quiz — 8 questions</h2>
+  <p>Pour vérifier que les mécanismes de la session sont bien assimilés.</p>
+
+  <div class="qz" data-g="1">
+    <p class="qt">1. Quand monter une société (SASU, SARL) ?</p>
+    <div class="opt">Dès le départ, pour faire sérieux</div>
+    <div class="opt">Quand le modèle d'affaires est stable et prédictible</div>
+    <div class="opt">Jamais, l'artiste-auteur suffit toujours</div>
+    <div class="fb">Une société engendre des coûts récurrents. On attend un modèle stable ; l'artiste-auteur est le bon point de départ, la société viendra ensuite.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">2. Quel intérêt de la déclaration 2035 (BNC réel) ?</p>
+    <div class="opt">Payer moins cher qu'une micro-entreprise toujours</div>
+    <div class="opt">Déduire ses frais réels et lisser ses revenus</div>
+    <div class="opt">Éviter toute déclaration de TVA</div>
+    <div class="fb">Le BNC au réel permet de déduire les frais réels et de lisser les revenus sur plusieurs années — optimal pour une activité irrégulière.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">3. Un contenu très personnel qui « filtre » le grand public, c'est…</p>
+    <div class="opt">Un problème, il faut le rendre mainstream</div>
+    <div class="opt">Un atout : il attire la bonne cible</div>
+    <div class="opt">Sans importance</div>
+    <div class="fb">Un contenu de niche écarte le tout-venant et attire précisément ceux qui aimeront votre musique. On ne change que du mainstream tiède.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">4. Pour collecter sa fan base, on privilégie…</p>
+    <div class="opt">Un groupe WhatsApp où tout le monde voit tout</div>
+    <div class="opt">Une liste de diffusion (échange individuel)</div>
+    <div class="opt">Un simple post public</div>
+    <div class="fb">La liste de diffusion permet d'écrire en direct et en individuel à chacun, même en touchant des centaines de personnes.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">5. Que faire d'une liste de contacts qualifiés ?</p>
+    <div class="opt">La garder pour soi</div>
+    <div class="opt">Chercher à tout prix à l'agrandir</div>
+    <div class="opt">L'importer dans Meta/Google pour des audiences similaires</div>
+    <div class="fb">Une base construite à la main, importée en lookalike, offre un ciblage très efficace. On vise la qualité, pas le volume.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">6. Le principal piège de l'intermittence ?</p>
+    <div class="opt">Y rester trop longtemps sans rien construire d'autre</div>
+    <div class="opt">Qu'elle soit trop courte</div>
+    <div class="opt">Qu'elle rapporte trop</div>
+    <div class="fb">Elle dépanne, mais y rester des décennies enferme. La vraie sécurité vient de la diversification des revenus.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">7. Comment ressortir d'anciens titres ?</p>
+    <div class="opt">Les mettre tout de suite partout en streaming</div>
+    <div class="opt">En exclu physique rare, avant le streaming</div>
+    <div class="opt">Ne jamais les ressortir</div>
+    <div class="fb">Les vendre comme une exclu physique rare (tirage limité) crée de la valeur et un lien ; seule une vraie fan base achète ce type d'objet.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">8. Comment mieux sécuriser ses vidéos ?</p>
+    <div class="opt">Les rendre publiques pour tout contrôler</div>
+    <div class="opt">Des liens hashés avec clé, pas un simple embed</div>
+    <div class="opt">Changer de plateforme chaque semaine</div>
+    <div class="fb">Des liens hashés rendent la vidéo inaccessible sans la clé, contrairement à un lien d'intégration facile à récupérer. Option souvent payante.</div>
+  </div>
+
+  <div class="score" id="score"></div>
+</div>
+
+</div>
+
+<script>
+var CH = [[4, "Accueil et prise de contact"], [26, "Déléguer certaines tâches"], [46, "Deux sessions de suivi incluses"], [63, "Pas de pression sur le rythme"], [85, "Session enregistrée, chapitrée, résumée"], [103, "Travailler avec l'IA pour décider"], [123, "Repartir d'une structure inadaptée"], [145, "Entreprise individuelle ou société"], [163, "SASU/SARL : plus de responsabilités"], [179, "Viser le statut d'artiste-auteur"], [198, "Une société = coûts récurrents"], [229, "Micro-entreprise peu optimisée ici"], [247, "Expert-comptable ou compta en autonomie"], [269, "Lisser ses revenus sur cinq ans"], [286, "Basculer en société à partir d'un seuil"], [306, "Concilier salariat et projet musical"], [333, "Les contraintes du salariat sur place"], [371, "Penser monétisation et diversification"], [390, "L'entonnoir de contenu TOFU/MOFU"], [417, "La question de la stratégie de contenu"], [439, "Garder ou changer de format ?"], [464, "Des vidéos à fort nombre de vues"], [501, "La monétisation rapporte peu au début"], [521, "Ne pas forcément changer de format"], [552, "S'intéresser à sa cible, créer des CTA"], [592, "Détecter une fan base déjà là"], [609, "Une vidéo sur trois avec un CTA fort"], [628, "Recruter un groupe d'auditeurs d'élite"], [651, "En faire tes premiers adeptes"], [667, "Un appel à l'action simple"], [689, "L'exemple des démos testées en public"], [708, "Produire une vidéo rapidement"], [726, "Cadrer l'engagement attendu"], [749, "Groupe ou liste : la différence"], [767, "Une fan base règle le nerf de la guerre"], [785, "Tester pour valider la qualité"], [804, "Solliciter la base pour les contenus"], [830, "Importer ses listes dans Meta et Google"], [852, "300 contacts qualifiés = ciblage puissant"], [880, "Objectif : revenir sur scène"], [903, "Découvrir l'intermittence du spectacle"], [937, "Un statut qui dépanne"], [973, "Quand le corps lâche : repenser son modèle"], [992, "Diversifier ses revenus avant tout"], [1009, "Travailler seul fait perdre du temps"], [1037, "Suivre une formation aux vidéos longues"], [1067, "Peu d'activité dans l'espace communautaire"], [1088, "Encourager les échanges publics"], [1112, "Des échanges qui créent des collaborations"], [1157, "Le playback sur les réseaux : utile ?"], [1188, "Quand une tendance est bien exécutée"], [1204, "Relancer un compte mal ciblé"], [1232, "Nouveau compte ou garder l'ancien ?"], [1256, "Garder le compte pour la preuve sociale"], [1279, "Mesurer son reach avec une story"], [1300, "De nouveaux fans engagés font pencher l'algo"], [1329, "Option 2 : créer un compte dédié"], [1346, "Choisir la preuve sociale"], [1372, "Communauté et accès aux aides"], [1389, "La communauté n'est pas le 1er critère"], [1427, "Beaucoup d'abonnés, peu de likes : suspect"], [1444, "Connaître les formats qui font réagir"], [1463, "Aborder des sujets qui touchent le public"], [1534, "Prévenir la dépendance aux écrans"], [1588, "La dépendance, plus que l'outil"], [1701, "Des proches comme bêta-testeurs"], [1726, "Sortir le prochain album en vinyle et CD"], [1744, "Demander un échantillon pour tester"], [1765, "Vendre un tirage via crowdfunding"], [1783, "Un stock qui s'écoule sur la durée"], [1817, "Le disque, un autre rapport à la musique"], [1851, "Ressortir d'anciens titres"], [1884, "Regrouper son catalogue sur le streaming"], [1906, "Ne pas streamer les rééditions tout de suite"], [1928, "Un objet rare pour soutenir l'artiste"], [1957, "Boucler les heures de formation"], [1984, "Les fiches de cours vont à l'essentiel"], [2016, "Les formats conférence se fractionnent bien"], [2045, "Appliquer la formation à son projet"], [2069, "S'inscrire enfin à la SACEM"], [2096, "Déléguer l'administratif"], [2131, "Travailler son univers et son image"], [2153, "Faire des chroniques d'artistes"], [2178, "L'esprit des interviews de fond d'antan"], [2195, "Interviewer en artiste : l'authenticité"], [2227, "Présenter de nouveaux artistes chaque semaine"], [2248, "Un compositeur qui décortique les tubes"], [2280, "Une audience de pairs prête à soutenir"], [2313, "Une expérience d'animateur radio"], [2333, "Sans lien entre artistes, on stagne"], [2351, "Faire revivre la solidarité entre artistes"], [2367, "L'isolement pèse sur les artistes"], [2389, "Aujourd'hui, chacun reste dans son coin"], [2412, "Le besoin vital de lien"], [2434, "Sans algorithme, on allait vers les gens"], [2452, "Le spam « écoute mon single » agace"], [2475, "Recréer du lien, au-delà de la musique"], [2496, "Inciter la communauté à échanger"], [2530, "Prendre la parole en coaching de groupe"], [2564, "Commenter pour relancer la visibilité"], [2580, "Un message mal lu qui va dans ton sens"], [2596, "L'entraide : partager ses compétences"], [2632, "Analyser et accompagner les comptes des autres"], [2655, "Le défi : coupler et organiser"], [2671, "D'un profil désorganisé à structuré"], [2696, "Vouloir sa propre plateforme de formation"], [2724, "Le déclic : lister ce qu'il y a à faire"], [2748, "Avant : se laisser vivre sans méthode"], [2767, "Relier chaque étape à l'objectif"], [2786, "Le lien se trouve dans le code d'intégration"], [2816, "Mieux sécuriser ses vidéos quand on est exposé"], [2847, "Le pire : un piratage qu'on ne voit pas"], [2863, "Une nouvelle plateforme sécurisée"], [2884, "Sans la clé, les liens sont inaccessibles"], [2907, "Des liens exploitables sans téléchargement"], [2930, "Masquer le lien et rediriger"], [2947, "Extraire le contenu pour mieux travailler"], [2966, "Des supports classés et partageables"], [2987, "Les supports, sans les anecdotes"], [3013, "L'objectif : vivre de sa musique"], [3037, "Ne plus passer à côté de sa vocation"], [3058, "Un album pour fêter vingt ans de musique"], [3076, "Poursuivre les questions en coaching de groupe"], [3100, "La dernière session prépare la fin"], [3116, "Un support personnalisable fourni"], [3143, "Utiliser la certification pour transmettre"], [3170, "Être juré professionnel"], [3201, "Diversifier ses sources de revenus"], [3222, "Des domaines : écriture, compo, marketing"], [3242, "Apporter les clients, l'autre délivre"], [3276, "Ne renvoyer que vers des gens évalués"], [3297, "Des méfiances nées de mauvaises expériences"], [3317, "Pourquoi il a quitté un mentorat"], [3335, "Protéger son image et ses compétences"], [3352, "Les abonnés ne font pas tout"], [3370, "Pas de formule magique à vendre"], [3389, "Aider les artistes à ne plus galérer"], [3406, "Envoi du replay chapitré"], [3426, "Récaps en fin de parcours"]];
+
+var frame = document.getElementById('vimeoPlayer');
+
+function fmt(s){ var m = Math.floor(s/60), x = s%60; return m + ':' + (x<10?'0':'') + x; }
+
+function seek(sec){
+  if (!frame || !frame.contentWindow) return;
+  try {
+    frame.contentWindow.postMessage(JSON.stringify({method:'setCurrentTime', value: sec}), '*');
+    frame.contentWindow.postMessage(JSON.stringify({method:'play'}), '*');
+  } catch(e){}
+  var top = frame.getBoundingClientRect().top + window.pageYOffset - 20;
+  window.scrollTo({top: top < 0 ? 0 : top, behavior:'smooth'});
+}
+
+(function(){
+  var host = document.getElementById('chlist');
+  if (!host) return;
+  CH.forEach(function(c){
+    var b = document.createElement('button');
+    var t = document.createElement('b'); t.textContent = fmt(c[0]);
+    var s = document.createElement('span'); s.textContent = c[1];
+    b.appendChild(t); b.appendChild(s);
+    b.addEventListener('click', function(){ seek(c[0]); });
+    host.appendChild(b);
+  });
+})();
+
+(function(){
+  document.querySelectorAll('.tc').forEach(function(el){
+    var parts = el.textContent.split(/(\d+:\d{2})/);
+    if (parts.length < 2) return;
+    el.textContent = '';
+    parts.forEach(function(p){
+      if (/^\d+:\d{2}$/.test(p)) {
+        var mm = p.split(':');
+        var sec = parseInt(mm[0],10)*60 + parseInt(mm[1],10);
+        var btn = document.createElement('button');
+        btn.className = 'seek'; btn.textContent = p;
+        btn.addEventListener('click', function(){ seek(sec); });
+        el.appendChild(btn);
+      } else {
+        el.appendChild(document.createTextNode(p));
+      }
+    });
+  });
+})();
+
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  document.getElementById('progress').style.width = p + '%';
+});
+
+document.querySelectorAll('.chk li').forEach(function(li){
+  li.addEventListener('click', function(){ li.classList.toggle('done'); });
+});
+
+(function(){
+  var total = document.querySelectorAll('.qz').length, answered = 0, good = 0;
+  document.querySelectorAll('.qz').forEach(function(qz){
+    var g = parseInt(qz.getAttribute('data-g'), 10);
+    var opts = qz.querySelectorAll('.opt');
+    var fb = qz.querySelector('.fb');
+    opts.forEach(function(opt, i){
+      opt.addEventListener('click', function(){
+        if (qz.classList.contains('answered')) return;
+        qz.classList.add('answered');
+        answered++;
+        if (i === g) { opt.classList.add('good'); good++; }
+        else { opt.classList.add('bad'); opts[g].classList.add('good'); }
+        fb.classList.add('show');
+        if (answered === total) {
+          var sc = document.getElementById('score');
+          sc.textContent = 'Score : ' + good + ' / ' + total + (good === total ? ' — parfait.' : ' — relisez les chapitres concernés.');
+          sc.classList.add('show');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

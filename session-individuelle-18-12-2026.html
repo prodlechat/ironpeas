@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session de mentorat individuel — statuts, revenus et carrière</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#6C3AED; --primary-dark:#4C1D95; --primary-light:#EDE9FE;
+  --accent:#F59E0B; --accent-light:#FEF3C7;
+  --success:#10B981; --success-light:#D1FAE5;
+  --danger:#EF4444; --danger-light:#FEE2E2;
+  --info:#3B82F6; --info-light:#DBEAFE;
+  --ink:#1A1523; --muted:#5B5670; --line:#E7E4EF; --bg:#FAF9FC; --card:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:4px;background:rgba(108,58,237,.12);z-index:999}
+#progress{height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .1s linear}
+.wrap{max-width:940px;margin:0 auto;padding-inline:20px}
+
+.hero{background:linear-gradient(140deg,#3B1D80 0%,#6C3AED 55%,#8B5CF6 100%);color:#fff;padding-block:60px 52px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;height:320px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{content:"";position:absolute;left:-60px;bottom:-120px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.05)}
+.badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.15;font-weight:700;margin-bottom:14px;position:relative;z-index:2}
+.hero .sub{font-size:17px;opacity:.92;max-width:690px;position:relative;z-index:2}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:2}
+.meta span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:10px;font-size:13.5px;font-weight:500}
+
+/* LECTEUR */
+.player-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:-32px;position:relative;z-index:6;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.vid{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.chx{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#FBFAFE}
+.chx summary{cursor:pointer;padding:12px 16px;font-weight:650;font-size:14.5px;color:var(--primary-dark);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chx summary::-webkit-details-marker{display:none}
+.chx summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+.chx[open] summary::before{content:"▾ "}
+.chx summary em{font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}
+.chlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:2px;max-height:330px;overflow-y:auto;padding:0 10px 12px}
+.chlist button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:8px 10px;font-family:inherit;font-size:14.5px;color:var(--ink);cursor:pointer;line-height:1.45;transition:background .12s}
+.chlist button:hover{background:var(--primary-light);color:var(--primary-dark)}
+.chlist b{flex-shrink:0;font-family:'Space Grotesk',sans-serif;font-size:12.5px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;min-width:54px}
+button.seek{background:var(--primary-light);border:1px solid #DDD3FA;color:var(--primary-dark);font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;cursor:pointer;font-variant-numeric:tabular-nums;transition:all .12s}
+button.seek:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.player-wrap + .toc{margin-top:26px}
+
+.toc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-top:-32px;position:relative;z-index:5;box-shadow:0 12px 40px rgba(26,21,35,.08)}
+.toc h2{font-family:'Space Grotesk',sans-serif;font-size:18px;margin-bottom:16px;color:var(--primary-dark)}
+.toc ol{list-style:none;counter-reset:toc;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px}
+.toc li{counter-increment:toc}
+.toc a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:10px;font-size:14.5px;transition:background .15s}
+.toc a:hover{background:var(--primary-light);color:var(--primary-dark)}
+.toc a::before{content:counter(toc,decimal-leading-zero);font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--primary);font-size:13px;flex-shrink:0;padding-top:1px}
+
+section.chap{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+section.chap>.bar{height:5px;background:var(--primary)}
+.chap[data-c="a"]>.bar{background:var(--accent)} .chap[data-c="g"]>.bar{background:var(--success)}
+.chap[data-c="b"]>.bar{background:var(--info)} .chap[data-c="r"]>.bar{background:var(--danger)}
+.chead{padding:26px 28px 0;display:flex;gap:14px;align-items:center}
+.cnum{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--primary-light);color:var(--primary-dark);display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px}
+.chap[data-c="a"] .cnum{background:var(--accent-light);color:#92400E}
+.chap[data-c="g"] .cnum{background:var(--success-light);color:#065F46}
+.chap[data-c="b"] .cnum{background:var(--info-light);color:#1E40AF}
+.chap[data-c="r"] .cnum{background:var(--danger-light);color:#991B1B}
+.chead h2{font-family:'Space Grotesk',sans-serif;font-size:22px;line-height:1.25;font-weight:700}
+.tc{font-size:12.5px;color:var(--muted);font-weight:600;letter-spacing:.04em;margin-top:3px}
+.cbody{padding:18px 28px 28px}
+.cbody p{margin-bottom:14px}
+.cbody h3{font-family:'Space Grotesk',sans-serif;font-size:16.5px;margin:22px 0 10px;color:var(--primary-dark)}
+.cbody ul,.cbody ol{margin:0 0 14px 20px}
+.cbody li{margin-bottom:7px}
+strong{font-weight:650;color:#2D2540}
+em.q{font-style:italic;color:#413655}
+
+.box{border-radius:12px;padding:16px 18px;margin:18px 0;border-left:4px solid;font-size:15px}
+.box .bt{display:block;font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.box p:last-child{margin-bottom:0}
+.b-key{background:var(--primary-light);border-color:var(--primary)} .b-key .bt{color:var(--primary-dark)}
+.b-warn{background:var(--accent-light);border-color:var(--accent)} .b-warn .bt{color:#92400E}
+.b-tip{background:var(--success-light);border-color:var(--success)} .b-tip .bt{color:#065F46}
+.b-info{background:var(--info-light);border-color:var(--info)} .b-info .bt{color:#1E40AF}
+.b-danger{background:var(--danger-light);border-color:var(--danger)} .b-danger .bt{color:#991B1B}
+
+.tbl{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+thead th{background:var(--primary);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13.5px}
+tbody td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#FBFAFE}
+
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.pc>div{border-radius:12px;padding:16px 18px;font-size:14.5px}
+.pc .ok{background:var(--success-light);border:1px solid #A7F3D0}
+.pc .ko{background:var(--danger-light);border:1px solid #FECACA}
+.pc h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.pc .ok h4{color:#065F46} .pc .ko h4{color:#991B1B}
+.pc ul{margin:0 0 0 18px} .pc li{margin-bottom:5px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.card{background:#FBFAFE;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h4{font-family:'Space Grotesk',sans-serif;font-size:15px;margin-bottom:6px;color:var(--primary-dark)}
+.card p{font-size:14px;color:var(--muted);margin:0}
+.stat h4{font-size:22px;font-family:'Space Grotesk',sans-serif}
+
+.tl{list-style:none;margin:18px 0;padding-left:26px;border-left:2px dashed var(--line)}
+.tl li{position:relative;margin-bottom:16px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 2px var(--primary-light)}
+.tl b{display:block;font-family:'Space Grotesk',sans-serif;color:var(--primary-dark)}
+
+details{border:1px solid var(--line);border-radius:12px;margin:14px 0;background:#FBFAFE}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;font-size:15px;color:var(--primary-dark);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸ ";color:var(--primary);font-weight:700}
+details[open] summary::before{content:"▾ "}
+details .dc{padding:0 18px 16px;font-size:14.5px}
+
+.pull{margin:22px 0;padding:20px 24px;border-radius:14px;background:linear-gradient(120deg,#2D1B69,#4C1D95);color:#fff;font-family:'Space Grotesk',sans-serif;font-size:19px;line-height:1.45;font-weight:600}
+.pull span{display:block;margin-top:8px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;opacity:.7;letter-spacing:.03em}
+
+.faq{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden;box-shadow:0 2px 10px rgba(26,21,35,.04)}
+.faq>.bar{height:5px;background:linear-gradient(90deg,var(--primary),var(--accent))}
+.faqhead{padding:26px 28px 0}
+.faqhead h2{font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--primary-dark)}
+.faqhead p{color:var(--muted);font-size:15px;margin-top:4px}
+.faqbody{padding:18px 28px 28px}
+.faqcat{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--primary);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.faqcat:first-child{margin-top:6px}
+.qa{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;background:#FDFCFF}
+.qa .q{background:linear-gradient(90deg,var(--primary-light),#F6F3FF);padding:13px 18px;font-weight:650;color:var(--primary-dark);font-size:15.5px;display:flex;gap:10px}
+.qa .q span{flex-shrink:0;font-family:'Space Grotesk',sans-serif}
+.qa .a{padding:15px 18px;font-size:15px}
+.qa .a p{margin-bottom:10px} .qa .a p:last-child{margin-bottom:0}
+
+.plan{background:linear-gradient(140deg,#0F172A,#1E1B4B);color:#fff;border-radius:18px;padding:30px 28px;margin-top:26px}
+.plan h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:8px}
+.plan>p{opacity:.8;margin-bottom:20px;font-size:15px}
+.phase{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin:22px 0 10px}
+.phase:first-of-type{margin-top:0}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:11px;margin-bottom:9px;font-size:15px;cursor:pointer;transition:background .15s}
+.chk li:hover{background:rgba(255,255,255,.09)}
+.chk .bx{flex-shrink:0;width:20px;height:20px;border:2px solid rgba(255,255,255,.4);border-radius:6px;margin-top:3px;display:grid;place-items:center;font-size:13px;font-weight:700;color:transparent}
+.chk li.done .bx{background:var(--success);border-color:var(--success);color:#fff}
+.chk li.done .tx{opacity:.5;text-decoration:line-through}
+.chk .tx b{display:block;font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.65;margin-bottom:2px}
+
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;margin-top:26px}
+.quiz h2{font-family:'Space Grotesk',sans-serif;font-size:24px;margin-bottom:6px;color:var(--primary-dark)}
+.quiz>p{color:var(--muted);margin-bottom:22px;font-size:15px}
+.qz{margin-bottom:24px;padding-bottom:22px;border-bottom:1px dashed var(--line)}
+.qz:last-of-type{border-bottom:none}
+.qz .qt{font-weight:650;margin-bottom:12px;font-size:15.5px}
+.opt{display:block;width:100%;text-align:left;background:#FBFAFE;border:1.5px solid var(--line);border-radius:10px;padding:11px 15px;margin-bottom:8px;cursor:pointer;font-family:inherit;font-size:14.5px;color:var(--ink);transition:all .15s}
+.opt:hover{border-color:var(--primary);background:var(--primary-light)}
+.opt.good{background:var(--success-light);border-color:var(--success);font-weight:600}
+.opt.bad{background:var(--danger-light);border-color:var(--danger)}
+.fb{display:none;margin-top:10px;padding:12px 15px;border-radius:10px;font-size:14.5px;background:var(--info-light);border-left:4px solid var(--info)}
+.fb.show{display:block}
+.score{margin-top:20px;padding:16px;border-radius:12px;background:var(--primary-light);text-align:center;font-weight:650;color:var(--primary-dark);display:none}
+.score.show{display:block}
+
+footer{text-align:center;padding-block:40px 50px;color:var(--muted);font-size:14px}
+footer b{color:var(--primary-dark);font-family:'Space Grotesk',sans-serif}
+
+@media(max-width:640px){
+  .pc{grid-template-columns:1fr}
+  .chead,.faqhead{padding:22px 18px 0} .cbody,.faqbody{padding:16px 18px 22px}
+  .toc{padding:22px 18px} .plan,.quiz{padding:24px 18px}
+  .hero h1{font-size:27px} .pull{font-size:17px;padding:18px}
+  .player-wrap{padding:14px} .chlist{grid-template-columns:1fr;max-height:280px}
+}
+@media print{
+  .progress-wrap{display:none} body{background:#fff}
+  section.chap,.toc,.quiz,.faq{box-shadow:none;break-inside:avoid}
+  .opt{display:none}
+  .vid{display:none} .player-wrap{box-shadow:none;margin-top:20px}
+  .chlist{max-height:none;overflow:visible} .chlist button{padding:3px 0}
+  button.seek{background:none;border:0;padding:0;color:var(--primary-dark)}
+}
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div id="progress"></div></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">Session de mentorat individuel · suivi de formation</div>
+    <h1>Statuts, revenus<br>et carrière d'artiste</h1>
+    <p class="sub">Un entretien individuel consacré à la partie la plus floue pour beaucoup d'artistes : les statuts et la fiscalité. On y cartographie toutes les sources de revenus (droits d'auteur, droits voisins, revenus de producteur) et où déclarer chacune, on clarifie l'URSSAF et la caisse de retraite, on explique quand passer en société et l'intérêt du crédit d'impôt, quand déposer ses droits, comment se protéger du vol d'œuvres, comment choisir un distributeur, puis comment s'organiser (rétroplanning, cohérence d'univers) et trouver le bon équilibre entre visibilité et plaisir de créer.</p>
+    <div class="meta">
+      <span>⏱ 1 h 59</span>
+      <span>🎙 Producteur à Succès</span>
+      <span>👤 Entretien individuel</span>
+      <span>📌 146 chapitres</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="player-wrap">
+  <div class="vid">
+    <iframe id="vimeoPlayer"
+      src="https://player.vimeo.com/video/1256439245?h=bb9d2e1a44"
+      title="Session de mentorat individuel — statuts et revenus"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <details class="chx" id="chx">
+    <summary><span>Les 146 chapitres de la session</span><em>Cliquez un chapitre pour y aller</em></summary>
+    <div class="chlist" id="chlist"></div>
+  </details>
+</div>
+
+<nav class="toc">
+  <h2>Au programme</h2>
+  <ol>
+    <li><a href="#s1">Comment lire ce support</a></li>
+    <li><a href="#s2">Statut artiste-auteur : SIRET, code APE, CFE</a></li>
+    <li><a href="#s3">Cartographier ses sources de revenus</a></li>
+    <li><a href="#s4">Où déclarer quoi : BNC, salaire, BIC</a></li>
+    <li><a href="#s5">URSSAF et caisse de retraite</a></li>
+    <li><a href="#s6">Nom propre ou société : quand se structurer</a></li>
+    <li><a href="#s7">SPPF / SCPP : quand déposer ses droits</a></li>
+    <li><a href="#s8">Notes d'auteur et factures : la zone grise</a></li>
+    <li><a href="#s9">Se protéger du vol d'œuvres</a></li>
+    <li><a href="#s10">Choisir un distributeur</a></li>
+    <li><a href="#s11">S'organiser : rétroplanning et cohérence</a></li>
+    <li><a href="#s12">Visibilité, contenu et équilibre</a></li>
+  </ol>
+</nav>
+
+<section class="chap" id="s1" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">1</div><div><h2>Comment lire ce support</h2><div class="tc">00:00 — 05:45</div></div></div>
+  <div class="cbody">
+    <p>Cette session est un <b>entretien individuel</b> de suivi, centré sur un grand besoin : y voir clair dans les statuts, les revenus et les obligations déclaratives.</p>
+    <div class="box b-info">
+      <span class="bt">Ce que ce support ne contient pas</span>
+      <p>Le participant n'est pas nommé et les passages personnels ont été écartés. Tout ce qui suit (cases fiscales, taux, plafonds, noms d'organismes) est un <b>repère donné à l'oral</b> : chaque situation se vérifie auprès de l'organisme concerné ou d'un expert-comptable. Ce n'est pas un conseil fiscal personnalisé.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s2" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">2</div><div><h2>Statut artiste-auteur : SIRET, code APE, CFE</h2><div class="tc">01:18 — 05:20</div></div></div>
+  <div class="cbody">
+    <p>Première mise au point : être artiste-auteur suppose un SIRET (obtenu via l'INPI), et le bon code d'activité.</p>
+    <div class="box b-warn">
+      <span class="bt">Vigilance sur le code APE</span>
+      <p>L'organisme se trompe parfois de code. Pour l'activité de <b>création</b> (auteur-compositeur), le bon code est <b>9003B</b> « autre création artistique ». Un code lié au spectacle vivant ou à la production phonographique peut déclencher une <b>CFE</b> indue. La correction se demande gratuitement.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Deux casquettes distinctes</span>
+      <p>La casquette d'<b>auteur-interprète</b> (création) et celle de <b>producteur</b> (activité commerciale, revenus de vente/stream) ne sont pas la même activité. On ne prend la casquette producteur que lorsqu'on a de vrais revenus commerciaux à gérer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s3" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">3</div><div><h2>Cartographier ses sources de revenus</h2><div class="tc">05:45 — 18:30</div></div></div>
+  <div class="cbody">
+    <p>Les revenus d'un artiste tombent un peu toute l'année et viennent de plusieurs organismes. Trois grandes familles :</p>
+    <div class="box b-key">
+      <span class="bt">1. Droits d'auteur — la SACEM</span>
+      <p>Pour l'auteur-compositeur-arrangeur. Deux grosses répartitions (janvier, juillet) et deux plus petites (avril, octobre, surtout l'international). La SACEM édite chaque année un <b>relevé fiscal</b> qui indique précisément dans quelle case déclarer.</p>
+    </div>
+    <div class="box b-key">
+      <span class="bt">2. Droits voisins — ADAMI et SPEDIDAM</span>
+      <p>Pour l'artiste-interprète. S'inscrire aux <b>deux</b> (l'ADAMI gère plutôt les interprètes principaux, la SPEDIDAM les musiciens d'accompagnement). Vérifier dans son compte le mandat de collecte à l'<b>international</b>. Là aussi, un relevé fiscal est fourni.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">3. Droits voisins de producteur — SCPP / SPPF</span>
+      <p>En autoproduction (pas de label derrière), on encaisse aussi des droits voisins de producteur en adhérant à la SCPP ou à la SPPF. Ces revenus, comme les recettes digitales, relèvent d'une <b>activité commerciale de producteur</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s4" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">4</div><div><h2>Où déclarer quoi : BNC, salaire, BIC</h2><div class="tc">07:49 — 19:12</div></div></div>
+  <div class="cbody">
+    <p>Chaque type de revenu a sa case. C'est la clé pour ne pas se noyer.</p>
+    <div class="box b-key">
+      <span class="bt">La bonne case pour chaque revenu</span>
+      <p><b>Droits d'auteur (SACEM)</b> : au choix en traitement et salaire, ou en <b>BNC</b> (déclaration 2035). <b>Droits voisins (ADAMI/SPEDIDAM)</b> : en <b>traitement et salaire</b>, avec abattement de 10 % ou frais réels. <b>Revenus de producteur et recettes digitales</b> : en <b>BIC</b> (bénéfices industriels et commerciaux), soumis à cotisations sociales.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Pourquoi le BNC au réel</span>
+      <p>La déclaration <b>2035 (BNC au réel)</b> permet de déduire ses frais réels (studio, matériel) et donc de baisser son imposable. Si les frais dépassent les droits, le déficit s'impute sur les autres revenus.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Ne jamais facturer la TVA à tort</span>
+      <p>Sur les relevés producteur, ne pas se laisser inciter à facturer la <b>TVA</b> : sinon il faut la collecter et la reverser, pour rien. Et se faire accompagner d'un comptable (charge déductible) : une liasse mal faite se paie cher trois à quatre ans plus tard.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s5" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">5</div><div><h2>URSSAF et caisse de retraite</h2><div class="tc">29:11 — 35:40</div></div></div>
+  <div class="cbody">
+    <p>Deux prélèvements à distinguer, en plus de l'impôt.</p>
+    <div class="box b-key">
+      <span class="bt">L'URSSAF : cotisations sociales</span>
+      <p>CSG, CRDS, formation, vieillesse… uniquement sur l'activité d'<b>artiste-auteur</b>. Prélèvement par trimestre ; la première année souvent « sans cotisation » puis une régularisation qui peut compter double. Le fiscal (l'impôt), lui, découle de la déclaration de revenus — et le BNC au réel permet de <b>lisser sur cinq ans</b>.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">La caisse de retraite (IRCEC)</span>
+      <p>À part, via l'IRCEC (RAAP/RACL), jusqu'à ~<b>8 %</b> au-dessus des plafonds. Bonne pratique : <b>provisionner ~16 % d'URSSAF + ~8 % de retraite</b> pour ne jamais être pris de court, et demander systématiquement un <b>échéancier</b> (gratuit, sans intérêt). Le trop-perçu est remboursé.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s6" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">6</div><div><h2>Nom propre ou société : quand se structurer</h2><div class="tc">19:12 — 26:30</div></div></div>
+  <div class="cbody">
+    <p>En nom propre, tout ce que l'on dépense part « à fonds perdu » (seule compense la déduction fiscale). Une société change la donne.</p>
+    <div class="box b-key">
+      <span class="bt">Les trois avantages d'un label en société</span>
+      <p>1) L'argent que l'on injecte devient une <b>dette</b> (compte courant) récupérable <b>net</b> le jour où il y a du résultat. 2) Le <b>déficit se reporte</b> sur les années suivantes (plafond élevé). 3) Le <b>crédit d'impôt phonographique (CIPP)</b> amorce près de la <b>moitié</b> des dépenses — un dispositif de soutien à la culture, sans impacter le déficit fiscal.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Quand franchir le pas</span>
+      <p>Le BIC en nom propre n'est intéressant que sur des <b>montants bas et instables</b>. Dès qu'il y a stabilité et croissance (même 300-400 € de pertes/an), mieux vaut une structure. Monter un label coûte ~<b>250 €</b> ; une SAS sans activité n'a pas de charges obligatoires, et on a ~24 mois avant le premier bilan.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s7" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">7</div><div><h2>SPPF / SCPP : quand déposer ses droits</h2><div class="tc">26:30 — 29:10</div></div></div>
+  <div class="cbody">
+    <p>Pas besoin de se précipiter pour adhérer à une société de producteurs.</p>
+    <div class="box b-key">
+      <span class="bt">Attendre un premier projet, puis ne pas traîner</span>
+      <p>Mieux vaut attendre d'avoir <b>cinq titres</b> / un premier projet. Les droits se collectent par <b>boucle de cinq ans</b> (jusqu'à sept avec une bonne gestion). Mais dès qu'un titre marche vraiment, se donner un <b>chrono de 4-5 ans</b> pour tout déposer — sans attendre le dernier trimestre, car un contrat manquant peut faire perdre une année entière de droits.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s8" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">8</div><div><h2>Notes d'auteur et factures : la zone grise</h2><div class="tc">36:00 — 46:00</div></div></div>
+  <div class="cbody">
+    <p>Sur le terrain, on peut être amené à facturer une prestation. Il faut connaître la limite.</p>
+    <div class="box b-warn">
+      <span class="bt">Ce qui relève vraiment du BIC</span>
+      <p>Facturer une recette de producteur (date, recettes digitales) via son <b>statut d'artiste-auteur</b> ou une <b>note d'auteur</b> est une pratique répandue au départ… mais ces revenus relèvent en réalité d'une <b>activité commerciale (BIC)</b> et seraient <b>difficiles à justifier</b> lors d'un contrôle URSSAF. À connaître, mais la bonne trajectoire reste de se structurer dès que l'activité grandit.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Attention aux plafonds de TVA</span>
+      <p>Le statut d'artiste-auteur a un plafond de franchise de TVA (~55 000 €), mais toute <b>activité commerciale</b> a un plafond bien plus bas (~<b>30 000 €</b>). Mélanger les deux expose à un redressement : la prescription fiscale peut remonter plusieurs années. D'où l'intérêt d'être au clair tôt plutôt que de « prendre une habitude » risquée.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s9" data-c="a">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">9</div><div><h2>Se protéger du vol d'œuvres</h2><div class="tc">46:00 — 60:00</div></div></div>
+  <div class="cbody">
+    <p>Un sujet sensible, illustré par plusieurs histoires vécues : le milieu compte des personnes malhonnêtes.</p>
+    <div class="box b-warn">
+      <span class="bt">Le dépôt est déclaratif — il ne prouve rien</span>
+      <p>Déposer une œuvre à la SACEM (ou chez un producteur à la SCPP/SPPF) est un acte <b>déclaratif</b> : l'organisme se contente de la déclaration et ne demande une preuve qu'en cas de conflit. Résultat : un tiers peut déposer vos titres à son nom, et prouver seulement l'<b>antériorité ne suffit pas toujours</b>. Des « irrépartissables » (droits jamais réclamés) sont même détournés ainsi.</p>
+    </div>
+    <div class="box b-key">
+      <span class="bt">Les bons réflexes</span>
+      <p>Exiger et conserver des <b>contrats</b> et des preuves de paternité ; en cas de litige, demander une <b>preuve</b> à la partie adverse et lancer un <b>audit</b> en bonne et due forme (lettre recommandée). Et surtout : lire un contrat plusieurs fois, demander un avis, ne donner sa confiance qu'après que les gens aient fait leurs preuves. Se méfier du classique « je veux un peu de tout » (points d'auteur/compo réclamés en échange d'une vague promesse de promo).</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">La leçon de fond</span>
+      <p>Ces épreuves poussent souvent à se former et à devenir <b>artiste ET entrepreneur</b> de sa musique. On avance en restant vigilant, sans pour autant perdre le plaisir de créer.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s10" data-c="b">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">10</div><div><h2>Choisir un distributeur</h2><div class="tc">81:30 — 92:00</div></div></div>
+  <div class="cbody">
+    <p>Les distributeurs « formels » demandent souvent des stats de streams — difficile quand on débute.</p>
+    <div class="box b-key">
+      <span class="bt">Agrégateur d'abord, distributeur ensuite</span>
+      <p>Commencer par un <b>agrégateur</b> pour mettre un pied dedans et observer comment les titres prennent ; revenir vers un distributeur sélectif plus tard, avec un <b>dossier solide</b> (un EP propre, des stats). Certains acteurs cumulent les deux casquettes.</p>
+    </div>
+    <div class="box b-warn">
+      <span class="bt">Attention aux frais récurrents et aux acteurs douteux</span>
+      <p>Certains distributeurs facturent des <b>frais récurrents</b> (stockage de stock inexistant, services non demandés) qui coûtent vite plus que ce qu'ils rapportent — vérifier le modèle tarifaire. D'autres ont mauvaise réputation (contrats longs, royalties jamais reversées, surtout envers des artistes éloignés) : se renseigner avant de signer.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">La vraie règle : la rigueur</span>
+      <p>Peu importe le partenaire, ce qui compte c'est d'être <b>carré</b> : vérifier son master, sa pochette et ses crédits plusieurs fois. Un artiste rigoureux se passe très bien d'un agrégateur bas de gamme.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s11" data-c="g">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">11</div><div><h2>S'organiser : rétroplanning et cohérence</h2><div class="tc">75:00 — 95:00</div></div></div>
+  <div class="cbody">
+    <p>Le fil rouge d'un projet qui aboutit : l'organisation.</p>
+    <div class="box b-key">
+      <span class="bt">Un rétroplanning daté, de A à Z</span>
+      <p>Poser un calendrier qui couvre <b>tout</b> : administratif, création, concerts, rendez-vous. Chaque action est datée et préparée quelques jours à l'avance. Objectif clair à échéance (ex. un album prêt pour une date donnée), pour ne pas se retrouver au même point faute d'avoir anticipé.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Créer plus, en gardant un univers cohérent</span>
+      <p>Pour un album de 12 titres, il faut en écrire bien plus pour avoir le luxe de <b>choisir</b>. Mais garder un <b>univers cohérent</b> (un même style) pour être identifiable. Et travailler les <b>maquettes</b> avant le studio : on y arrive prêt, chaque prise comme « la prise de sa vie ».</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Amorcer la visibilité</span>
+      <p>Des <b>showcases</b>, des premières parties, des partenariats avec la culture locale : autant de briques, dont certaines ne porteront leurs fruits que dans un ou deux ans. Le but : devenir une <b>évidence</b> pour les programmateurs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="s12" data-c="r">
+  <div class="bar"></div>
+  <div class="chead"><div class="cnum">12</div><div><h2>Visibilité, contenu et équilibre</h2><div class="tc">95:00 — 118:00</div></div></div>
+  <div class="cbody">
+    <p>Dernier bloc : comment gagner en visibilité sans se trahir, et quand chercher un label.</p>
+    <div class="box b-key">
+      <span class="bt">Du contenu qui filtre plutôt que du viral</span>
+      <p>Un contenu très « accrocheur » (gros hook) fait beaucoup de vues mais peu d'engagement. Un contenu plus « de niche », qui <b>filtre</b> la bonne cible, fait moins de vues mais un <b>taux de conversion</b> bien supérieur — pour un résultat équivalent, en restant soi-même. L'exemple d'un projet passé de millions de vues à un contenu ciblé le confirme.</p>
+    </div>
+    <div class="box b-tip">
+      <span class="bt">Produire régulièrement, sortir du perfectionnisme</span>
+      <p>Un artiste est difficilement développable sans <b>au moins un EP ou un album par an</b>. Il faut sortir ses morceaux sans trop attendre (chaque titre a son moment) et lâcher l'autocritique : son public n'a pas le même regard que soi.</p>
+    </div>
+    <div class="box b-info">
+      <span class="bt">Le label vient à vous</span>
+      <p>Au départ, <b>ne pas démarcher</b> de label : c'est le travail de développement qui attire le bon partenaire. Démarcher trop tôt, sans avoir fait ce travail, fait perdre du temps. « L'analyse qui paralyse » : à un moment, il faut agir.</p>
+    </div>
+  </div>
+</section>
+
+<section class="plan">
+  <h2>🎯 Votre plan d'action</h2>
+  <p class="plan-intro">Cochez au fur et à mesure.</p>
+  <div class="phase">
+    <h3>Statut &amp; déclarations</h3>
+    <ul class="chk">
+      <li>Vérifier mon SIRET et mon code APE (9003B pour la création)</li>
+      <li>Cartographier mes revenus : droits d'auteur, droits voisins, producteur</li>
+      <li>Déclarer chacun dans la bonne case (BNC 2035, salaire, BIC)</li>
+      <li>Provisionner ~16 % URSSAF + ~8 % retraite, demander des échéanciers</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <h3>Structure &amp; droits</h3>
+    <ul class="chk">
+      <li>Me structurer en société dès que l'activité devient stable (CIPP, dette, report)</li>
+      <li>Déposer mes droits (SPPF/SCPP) dès qu'un titre marche, sous 4-5 ans</li>
+      <li>Ne jamais facturer la TVA à tort ; m'entourer d'un comptable</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <h3>Protection</h3>
+    <ul class="chk">
+      <li>Exiger et conserver des contrats et preuves de paternité</li>
+      <li>Lire chaque contrat plusieurs fois, demander un avis</li>
+      <li>Ne donner ma confiance qu'après preuves</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <h3>Développement</h3>
+    <ul class="chk">
+      <li>Commencer par un agrégateur, revenir à un distributeur avec un dossier</li>
+      <li>Me faire un rétroplanning daté (administratif + création + scène)</li>
+      <li>Produire régulièrement, créer du contenu qui filtre ma cible</li>
+      <li>Laisser le travail de développement attirer le bon label</li>
+    </ul>
+  </div>
+</section>
+
+
+<div class="faq">
+  <div class="bar"></div>
+  <div class="faqhead">
+    <h2>Questions / Réponses</h2>
+    <p>Les points traités pendant l'entretien, regroupés par thème — généralisés, sans noms propres. Repères, pas un conseil fiscal personnalisé.</p>
+  </div>
+  <div class="faqbody">
+
+    <div class="faqcat">Statut &amp; code APE</div>
+    <div class="qa"><div class="q"><span>Q1.</span>Quel code APE pour un auteur-compositeur ?</div><div class="a"><p><strong>9003B</strong> « autre création artistique ». Un code lié au spectacle vivant ou à la production peut déclencher une <strong>CFE</strong> indue — la correction est gratuite.</p></div></div>
+    <div class="qa"><div class="q"><span>Q2.</span>Auteur et producteur, c'est la même activité ?</div><div class="a"><p>Non. La <strong>création</strong> (auteur-interprète) et la <strong>production</strong> (activité commerciale) sont deux casquettes différentes, déclarées différemment.</p></div></div>
+
+    <div class="faqcat">Sources de revenus</div>
+    <div class="qa"><div class="q"><span>Q3.</span>D'où viennent mes revenus ?</div><div class="a"><p>Droits d'<strong>auteur</strong> (SACEM), droits <strong>voisins d'interprète</strong> (ADAMI + SPEDIDAM), et droits voisins de <strong>producteur</strong> + recettes digitales (SCPP/SPPF).</p></div></div>
+    <div class="qa"><div class="q"><span>Q4.</span>Faut-il s'inscrire à l'ADAMI et à la SPEDIDAM ?</div><div class="a"><p>Oui, aux <strong>deux</strong> : elles captent des droits complémentaires. Vérifier le mandat de collecte à l'international dans son compte.</p></div></div>
+    <div class="qa"><div class="q"><span>Q5.</span>Comment savoir où déclarer chaque revenu ?</div><div class="a"><p>Chaque organisme édite un <strong>relevé fiscal</strong> qui indique la case exacte à chaque déclaration.</p></div></div>
+
+    <div class="faqcat">Déclaration</div>
+    <div class="qa"><div class="q"><span>Q6.</span>Les droits d'auteur, où les déclarer ?</div><div class="a"><p>En traitement et salaire, ou en <strong>BNC</strong> (2035). Le BNC au réel permet de déduire ses frais et de lisser sur cinq ans.</p></div></div>
+    <div class="qa"><div class="q"><span>Q7.</span>Et les droits voisins ?</div><div class="a"><p>En <strong>traitement et salaire</strong>, avec abattement de 10 % ou frais réels.</p></div></div>
+    <div class="qa"><div class="q"><span>Q8.</span>Et les revenus de producteur ?</div><div class="a"><p>En <strong>BIC</strong>, soumis à cotisations sociales. Ne jamais facturer la TVA à tort.</p></div></div>
+
+    <div class="faqcat">URSSAF &amp; retraite</div>
+    <div class="qa"><div class="q"><span>Q9.</span>Que couvre l'URSSAF artiste-auteur ?</div><div class="a"><p>Les <strong>cotisations sociales</strong> (CSG, CRDS…), uniquement sur l'activité d'auteur. L'impôt, lui, découle de la déclaration de revenus.</p></div></div>
+    <div class="qa"><div class="q"><span>Q10.</span>Combien provisionner ?</div><div class="a"><p>Environ <strong>16 % d'URSSAF + 8 % de retraite</strong> (IRCEC). Demander un échéancier, gratuit et sans intérêt ; le trop-perçu est remboursé.</p></div></div>
+
+    <div class="faqcat">Structure</div>
+    <div class="qa"><div class="q"><span>Q11.</span>Pourquoi passer en société ?</div><div class="a"><p>L'argent injecté devient une <strong>dette récupérable net</strong>, le déficit se reporte, et le <strong>CIPP</strong> amorce ~la moitié des dépenses.</p></div></div>
+    <div class="qa"><div class="q"><span>Q12.</span>Quand franchir le pas ?</div><div class="a"><p>Dès que l'activité devient <strong>stable et croissante</strong>. Un label coûte ~250 € ; une SAS sans activité n'a pas de charges obligatoires.</p></div></div>
+    <div class="qa"><div class="q"><span>Q13.</span>Quand déposer ses droits producteur ?</div><div class="a"><p>Dès un premier projet (cinq titres). Puis, si un titre marche, tout déposer sous <strong>4-5 ans</strong>, sans attendre la dernière minute.</p></div></div>
+
+    <div class="faqcat">Zone grise &amp; protection</div>
+    <div class="qa"><div class="q"><span>Q14.</span>Peut-on facturer une recette producteur en note d'auteur ?</div><div class="a"><p>Beaucoup le font au départ, mais ces revenus relèvent du <strong>BIC</strong> et seraient durs à justifier en contrôle. La bonne trajectoire : se structurer.</p></div></div>
+    <div class="qa"><div class="q"><span>Q15.</span>Pourquoi surveiller les plafonds de TVA ?</div><div class="a"><p>L'auteur a un plafond (~55 000 €), mais toute activité commerciale a un plafond bien plus bas (~<strong>30 000 €</strong>). Les mélanger expose à un redressement.</p></div></div>
+    <div class="qa"><div class="q"><span>Q16.</span>Le dépôt d'une œuvre me protège-t-il ?</div><div class="a"><p>Non : c'est un acte <strong>déclaratif</strong>. Un tiers peut déposer vos titres ; l'antériorité ne suffit pas toujours. Conservez contrats et preuves.</p></div></div>
+    <div class="qa"><div class="q"><span>Q17.</span>Comment se protéger ?</div><div class="a"><p>Exiger des contrats, lire plusieurs fois, demander un avis, ne donner sa confiance qu'après preuves, se méfier du « je veux un peu de tout ».</p></div></div>
+
+    <div class="faqcat">Distribution &amp; développement</div>
+    <div class="qa"><div class="q"><span>Q18.</span>Agrégateur ou distributeur pour débuter ?</div><div class="a"><p><strong>Agrégateur d'abord</strong> (les distributeurs demandent des stats), puis un distributeur sélectif avec un dossier solide. Attention aux <strong>frais récurrents cachés</strong>.</p></div></div>
+    <div class="qa"><div class="q"><span>Q19.</span>Viral ou ciblé sur les réseaux ?</div><div class="a"><p>Un contenu qui <strong>filtre</strong> la bonne cible convertit mieux qu'un viral à gros hook, pour un résultat équivalent — en restant soi-même.</p></div></div>
+    <div class="qa"><div class="q"><span>Q20.</span>Quand chercher un label ?</div><div class="a"><p>Ne pas démarcher au départ : c'est le <strong>travail de développement</strong> qui attire le bon label. Démarcher trop tôt fait perdre du temps.</p></div></div>
+
+  </div>
+</div>
+
+<div class="quiz">
+  <h2>Quiz — 8 questions</h2>
+  <p>Pour vérifier que les mécanismes de la session sont bien assimilés.</p>
+
+  <div class="qz" data-g="1">
+    <p class="qt">1. Quel code APE pour l'activité de création d'un auteur-compositeur ?</p>
+    <div class="opt">Un code « spectacle vivant »</div>
+    <div class="opt">9003B « autre création artistique »</div>
+    <div class="opt">Un code de production phonographique</div>
+    <div class="fb">Le 9003B correspond à la création. Un mauvais code peut déclencher une CFE indue ; la correction est gratuite.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">2. Les revenus de producteur (recettes digitales) se déclarent…</p>
+    <div class="opt">En traitement et salaire</div>
+    <div class="opt">En BNC (2035)</div>
+    <div class="opt">En BIC, avec cotisations sociales</div>
+    <div class="fb">Ce sont des revenus d'activité commerciale : BIC, soumis à cotisations sociales.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">3. L'intérêt du BNC au réel (2035) ?</p>
+    <div class="opt">Déduire ses frais réels et lisser sur cinq ans</div>
+    <div class="opt">Éviter toute cotisation</div>
+    <div class="opt">Ne plus déclarer de revenus</div>
+    <div class="fb">Le BNC au réel permet de déduire ses frais (studio, matériel) et de lisser l'imposable sur cinq ans.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">4. Combien provisionner pour les charges sociales + retraite ?</p>
+    <div class="opt">Rien, c'est prélevé automatiquement</div>
+    <div class="opt">Environ 50 %</div>
+    <div class="opt">Environ 16 % URSSAF + 8 % retraite</div>
+    <div class="fb">~24 % au total met à l'abri d'une régularisation. Les échéanciers sont gratuits et le trop-perçu remboursé.</div>
+  </div>
+
+  <div class="qz" data-g="2">
+    <p class="qt">5. Le crédit d'impôt phonographique (CIPP) permet…</p>
+    <div class="opt">De ne jamais payer d'impôt</div>
+    <div class="opt">De facturer la TVA</div>
+    <div class="opt">D'amortir près de la moitié des dépenses (en société)</div>
+    <div class="fb">Le CIPP amorce ~50 % des dépenses, sans impacter le déficit fiscal — un atout majeur de la structuration.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">6. Le dépôt d'une œuvre à la SACEM…</p>
+    <div class="opt">Prouve juridiquement que l'œuvre est à vous</div>
+    <div class="opt">Est déclaratif et ne prouve rien en soi</div>
+    <div class="opt">Est contrôlé avec preuve à l'appui</div>
+    <div class="fb">C'est déclaratif : un tiers peut déposer vos titres. Conservez contrats et preuves de paternité.</div>
+  </div>
+
+  <div class="qz" data-g="0">
+    <p class="qt">7. Pour débuter la distribution, mieux vaut…</p>
+    <div class="opt">Commencer par un agrégateur, puis un distributeur avec un dossier</div>
+    <div class="opt">Viser directement un gros distributeur sélectif</div>
+    <div class="opt">Ne rien distribuer avant un label</div>
+    <div class="fb">Les distributeurs demandent des stats ; l'agrégateur permet de démarrer, puis on revient avec un dossier solide.</div>
+  </div>
+
+  <div class="qz" data-g="1">
+    <p class="qt">8. Quand chercher un label ?</p>
+    <div class="opt">Dès le début, en démarchant un maximum</div>
+    <div class="opt">Jamais</div>
+    <div class="opt">Après un vrai travail de développement, qui l'attire à soi</div>
+    <div class="fb">Démarcher trop tôt fait perdre du temps : c'est le développement qui attire le bon label.</div>
+  </div>
+
+  <div class="score" id="score"></div>
+</div>
+
+</div>
+
+<script>
+var CH = [[19, "Bienvenue dans la session individuelle"], [46, "Un temps dédié à ton projet"], [78, "Se mettre en conformité administrative"], [147, "Un mauvais code APE fait payer la CFE"], [180, "Y voir clair dans revenus et déclarations"], [238, "La tolérance des débuts sur les petits montants"], [278, "Se mettre en conformité au-delà d'un seuil"], [353, "Faire le point sur toutes les sources de revenus"], [410, "Des revenus qui tombent toute l'année"], [449, "Le relevé fiscal de la SACEM"], [493, "Pourquoi le BNC au réel est intéressant"], [524, "2. Les droits voisins (ADAMI, SPEDIDAM)"], [551, "Confier ses droits à l'international"], [661, "Vérifier ses mandats dans son compte"], [766, "Quand tombent les droits voisins"], [812, "Droits voisins : en traitement et salaire"], [851, "L'abattement de 10 % ou les frais réels"], [884, "La déclaration 2035 pour le BNC"], [944, "Se faire accompagner par un comptable"], [973, "Le comptable, une charge déductible"], [1010, "3. Les droits voisins producteur (autoprod)"], [1062, "Producteur et artiste-auteur : deux activités"], [1112, "Recettes digitales : une activité commerciale"], [1136, "Déclarer les revenus producteur en BIC"], [1188, "Ne jamais facturer la TVA à tort"], [1246, "En perso, les dépenses sont à fonds perdu"], [1288, "La société, une nouvelle entité"], [1318, "Reporter son déficit sur les années suivantes"], [1355, "L'argent injecté devient une dette récupérable"], [1379, "Le CIPP amortit la moitié des dépenses"], [1424, "Un dispositif de soutien à la culture"], [1486, "Comprendre l'intérêt pour plus tard"], [1512, "Une SAS sans activité ne coûte presque rien"], [1542, "Le BIC, intéressant sur de petits montants"], [1569, "Créer un label : 250 € de frais"], [1615, "Faut-il adhérer à la SPPF maintenant ?"], [1646, "Les droits se collectent par boucle de 5 ans"], [1673, "Dès qu'un titre marche, déposer sous 4-5 ans"], [1751, "L'URSSAF : cotisations sociales uniquement"], [1779, "CSG, CRDS et cotisations sociales"], [1815, "Lisser ses revenus BNC sur cinq ans"], [1862, "La caisse de retraite (IRCEC)"], [1892, "Les paliers de cotisation retraite"], [1918, "Provisionner 16 % URSSAF + 8 % retraite"], [1949, "L'URSSAF ponctionne par trimestre"], [2005, "La première année sans cotisation"], [2040, "La première ponction compte double"], [2073, "L'appel de la caisse de retraite"], [2117, "Le trop-perçu est remboursé"], [2153, "L'URSSAF ne concerne que l'activité d'auteur"], [2242, "Une zone grise à connaître"], [2279, "Les charges sur une telle facture"], [2314, "Ce qui serait difficile à justifier en contrôle"], [2369, "Se déclarer en nom propre sur la distribution"], [2393, "Nom public ou nom de structure"], [2420, "Quand une facture est demandée"], [2450, "Factures ou notes d'auteur"], [2553, "Un système qui laisse passer beaucoup"], [2586, "Deux plafonds de TVA différents"], [2641, "Des pratiques repérables en contrôle"], [2684, "Une mauvaise habitude prise trop tôt"], [2815, "Les multiples casquettes de l'artiste"], [2847, "Des failles partout dans le système"], [2880, "Le dépôt SACEM, un simple déclaratif"], [3052, "Exiger une preuve au dépôt"], [3080, "Un titre déposé à tort par un tiers"], [3103, "Demander une preuve, lancer un audit"], [3133, "Peu de sanctions, peu de contrôles"], [3179, "L'administratif, une source de stress"], [3238, "Découvrir un nom volé sur ses titres"], [3301, "L'antériorité ne suffit pas toujours"], [3369, "Quand la confiance est trahie"], [3450, "Le dépôt déclaratif ne protège pas d'un conflit"], [3480, "La preuve qu'un dépôt ne prouve rien"], [3548, "La technique du « je veux un peu de tout »"], [3590, "Quand la peur freine l'envie"], [3659, "Le risque de perdre le plaisir dans le business"], [3697, "Le paradoxe : rester soi mais être entendu"], [3739, "Transmettre le plaisir avant tout"], [3793, "Avancer en connaissant les risques"], [3828, "L'envie de tout arrêter"], [3854, "Une épreuve qui pousse à se former"], [3917, "D'autres ont vécu les mêmes déconvenues"], [3950, "Un mal pour un bien"], [3994, "Faut-il souffrir pour se forger ?"], [4106, "Quand une arnaque traumatise durablement"], [4168, "Le talent ne suffit pas à se relever"], [4261, "L'argent sans valeur de ceux qui trichent"], [4324, "Rester vigilant sans renoncer"], [4354, "Prendre le temps de lire un contrat"], [4428, "S'entourer de gens de confiance"], [4502, "Cadrer l'engagement des musiciens"], [4528, "Une échéance claire pour l'album"], [4554, "Des showcases pour amorcer une fan base"], [4625, "Un groupe constitué au feeling"], [4736, "Se faire un rétroplanning daté"], [4789, "Un album de 12 titres à planifier"], [4819, "Garder un univers cohérent"], [4852, "Créer plus pour pouvoir choisir"], [4898, "Démarcher un distributeur"], [4927, "Commencer par un agrégateur"], [4967, "Revenir avec un dossier solide ensuite"], [5008, "Comparer les distributeurs"], [5043, "Un distributeur racheté par une major"], [5070, "Un distributeur peu recommandable"], [5134, "Les distributeurs ouverts aux inconnus"], [5209, "Attention aux coûts récurrents"], [5237, "Des frais de stockage pour rien"], [5306, "Un distributeur qui facture tout"], [5383, "La solution de l'agrégateur en attendant"], [5419, "Un agrégateur qui fait le job"], [5466, "Vérifier master, pochette et crédits"], [5558, "Tout planifier : administratif et créatif"], [5594, "Planifier la partie créative"], [5651, "Arriver prêt en studio"], [5679, "Refuser la facilité de l'autotune"], [5711, "Planifier concerts et rendez-vous"], [5733, "Décrocher les premières parties"], [5811, "L'objectif : un album prêt et de la visibilité"], [5859, "Viser à devenir une évidence"], [5917, "Un travail de long terme"], [5964, "Retrouver l'envie d'y croire"], [6054, "Croire en soi à fond"], [6077, "Un déclic récent"], [6137, "Se structurer pour aboutir"], [6180, "La feuille de route : showcases puis visibilité"], [6254, "Quel sera le déclencheur ?"], [6277, "Les trois secondes du hook"], [6311, "Créer du contenu qui filtre la bonne cible"], [6400, "Un exemple : viralité contre ciblage"], [6435, "La viralité ne change pas tout"], [6495, "Rester soi-même et honnête"], [6553, "Patience : construire des fondations"], [6593, "Sortir au moins un projet par an"], [6630, "Sortir du perfectionnisme"], [6655, "Sortir ses morceaux sans trop attendre"], [6683, "Chaque morceau a son moment"], [6729, "S'améliorer d'une sortie à l'autre"], [6822, "Lâcher l'autocritique"], [6877, "Son public n'a pas le même regard que soi"], [6903, "Un bon état d'esprit pour avancer"], [6965, "L'analyse qui paralyse"], [7019, "Faut-il chercher un label ?"], [7047, "Ne pas démarcher un label trop tôt"], [7097, "Démarcher trop tôt fait perdre du temps"], [7126, "Clôture de la session"]];
+
+var frame = document.getElementById('vimeoPlayer');
+
+function fmt(s){ var m = Math.floor(s/60), x = s%60; return m + ':' + (x<10?'0':'') + x; }
+
+function seek(sec){
+  if (!frame || !frame.contentWindow) return;
+  try {
+    frame.contentWindow.postMessage(JSON.stringify({method:'setCurrentTime', value: sec}), '*');
+    frame.contentWindow.postMessage(JSON.stringify({method:'play'}), '*');
+  } catch(e){}
+  var top = frame.getBoundingClientRect().top + window.pageYOffset - 20;
+  window.scrollTo({top: top < 0 ? 0 : top, behavior:'smooth'});
+}
+
+(function(){
+  var host = document.getElementById('chlist');
+  if (!host) return;
+  CH.forEach(function(c){
+    var b = document.createElement('button');
+    var t = document.createElement('b'); t.textContent = fmt(c[0]);
+    var s = document.createElement('span'); s.textContent = c[1];
+    b.appendChild(t); b.appendChild(s);
+    b.addEventListener('click', function(){ seek(c[0]); });
+    host.appendChild(b);
+  });
+})();
+
+(function(){
+  document.querySelectorAll('.tc').forEach(function(el){
+    var parts = el.textContent.split(/(\d+:\d{2})/);
+    if (parts.length < 2) return;
+    el.textContent = '';
+    parts.forEach(function(p){
+      if (/^\d+:\d{2}$/.test(p)) {
+        var mm = p.split(':');
+        var sec = parseInt(mm[0],10)*60 + parseInt(mm[1],10);
+        var btn = document.createElement('button');
+        btn.className = 'seek'; btn.textContent = p;
+        btn.addEventListener('click', function(){ seek(sec); });
+        el.appendChild(btn);
+      } else {
+        el.appendChild(document.createTextNode(p));
+      }
+    });
+  });
+})();
+
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  document.getElementById('progress').style.width = p + '%';
+});
+
+document.querySelectorAll('.chk li').forEach(function(li){
+  li.addEventListener('click', function(){ li.classList.toggle('done'); });
+});
+
+(function(){
+  var total = document.querySelectorAll('.qz').length, answered = 0, good = 0;
+  document.querySelectorAll('.qz').forEach(function(qz){
+    var g = parseInt(qz.getAttribute('data-g'), 10);
+    var opts = qz.querySelectorAll('.opt');
+    var fb = qz.querySelector('.fb');
+    opts.forEach(function(opt, i){
+      opt.addEventListener('click', function(){
+        if (qz.classList.contains('answered')) return;
+        qz.classList.add('answered');
+        answered++;
+        if (i === g) { opt.classList.add('good'); good++; }
+        else { opt.classList.add('bad'); opts[g].classList.add('good'); }
+        fb.classList.add('show');
+        if (answered === total) {
+          var sc = document.getElementById('score');
+          sc.textContent = 'Score : ' + good + ' / ' + total + (good === total ? ' — parfait.' : ' — relisez les chapitres concernés.');
+          sc.classList.add('show');
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
